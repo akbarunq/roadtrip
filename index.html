@@ -156,6 +156,7 @@ footer{color:var(--soft);font-size:14px;padding-top:30px;padding-bottom:20px}
 .quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .chipb{min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--line);background:var(--bg);font-weight:600;font-size:15px}
 .chipb.sos{border-color:#d62828;color:#d62828}
+.chipb[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 /* day sheet extras */
 .card{border:1.5px solid var(--line);border-radius:18px;padding:14px 16px;margin:16px 0}
 .card .hand{font-size:22px;color:var(--road);line-height:1}
@@ -211,7 +212,7 @@ h5{font-size:17px;margin:20px 0 4px}
  </div>
 
  <div class="urgent" id="urgent"></div>
- <div class="quick"><button class="chipb" data-tab="bbm">⛽ Isi diesel</button><button class="chipb" data-tab="uang">£ Anggaran</button><button class="chipb sos" data-tab="sos">Darurat 999</button></div>
+ <div class="quick"><button class="chipb" data-tab="bbm">⛽ Isi diesel</button><button class="chipb" data-tab="uang">£ Anggaran</button><button class="chipb sos" data-tab="sos">Darurat 999</button><button class="chipb" id="hideP" aria-pressed="false">Sembunyikan harga</button></div>
 
  <h2>Pilih rute</h2>
  <p class="lead">Dua konsep yang muat di anggaran £1.000–1.500. Ketuk untuk mengganti peta dan jadwal.</p>
@@ -586,9 +587,16 @@ $("prev").addEventListener("click",()=>setSel(sel-1));
 $("next").addEventListener("click",()=>setSel(sel+1));
 $("np").addEventListener("click",openSheet);
 
+const MONEY=/£\s?[\d.,]+(\s?[–-]\s?[\d.,]+)?/g;
+function mask(){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const v=n.nodeValue;if(n._o===undefined||(v!==n._o&&v!==n._o.replace(MONEY,"£•••"))){if(!/£/.test(v)){delete n._o;continue}n._o=v}n.nodeValue=st.hide?n._o.replace(MONEY,"£•••"):n._o}
+ $("hideP").setAttribute("aria-pressed",!!st.hide);$("hideP").textContent=st.hide?"Tampilkan harga":"Sembunyikan harga"}
+new MutationObserver(()=>{if(st.hide&&!masking){masking=true;mask();masking=false}}).observe(document.body,{childList:true,subtree:true});
+var masking=false;
+$("hideP").addEventListener("click",()=>{st.hide=!st.hide;save();masking=true;mask();masking=false});
 function renderAll(){drawConcepts();drawUrgent();drawDays();drawMap();drawBar()}
 sel=startIdx();
 renderAll();
+mask();
 
 addEventListener("claude:export",e=>e.detail.setRows("#days",R().days.map((x,i)=>({Hari:i+1,Tanggal:dlong(x.d),Rencana:x.t,Mil:x.m,Nyetir:x.h,Tidur:x.s,Jadwal:x.tl.map(([t,s])=>t+" "+s).join("; "),"Kalau berubah":x.b,"Misi anak":x.k,Biaya:gbp(dayCost(x))}))));
 }
