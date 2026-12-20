@@ -186,6 +186,12 @@ footer{color:var(--soft);font-size:14px;padding-top:30px;padding-bottom:20px}
 .rule{list-style:none;margin:10px 0;padding:0;display:grid;gap:8px}
 .rule li{padding:10px 14px;border-radius:14px;background:var(--chip);font-size:15px}
 h5{font-size:17px;margin:20px 0 4px}
+.meal{display:grid;gap:12px;margin-top:10px}
+.meal .mh{display:flex;justify-content:space-between;gap:8px;font-size:15px}
+.meal .mh small{color:var(--soft)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.seg button{min-height:40px;padding:0 12px;border-radius:20px;border:1.5px solid var(--line);background:var(--bg);font-size:14px;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 [hidden]{display:none!important}
 @media(min-width:900px){#map{height:640px}}
 @media(prefers-reduced-motion:reduce){.sheet,.drawer,.veil{transition:none}}
@@ -261,16 +267,16 @@ h5{font-size:17px;margin:20px 0 4px}
 const PL={
  gla:[55.86,-4.25,"Glasgow"],tyn:[56.43,-4.71,"Tyndrum"],glc:[56.68,-5.10,"Glencoe"],fw:[56.82,-5.11,"Fort William"],gfn:[56.87,-5.44,"Glenfinnan"],
  fa:[57.14,-4.68,"Fort Augustus"],urq:[57.32,-4.44,"Urquhart"],inv:[57.48,-4.22,"Inverness"],dor:[57.88,-4.03,"Dornoch"],thu:[58.59,-3.52,"Thurso"],
- dun:[58.67,-3.38,"Dunnet Head"],jog:[58.64,-3.07,"John o’ Groats"],rein:[57.17,-3.69,"Rusa kutub"],avi:[57.19,-3.83,"Aviemore"],pit:[56.70,-3.73,"Pitlochry"],
+ dun:[58.67,-3.38,"Dunnet Head"],jog:[58.64,-3.07,"John o’ Groats"],rein:[57.17,-3.69,"Rusa kutub"],nep:[56.85,-5.13,"Neptune’s Staircase"],avi:[57.19,-3.83,"Aviemore"],pit:[56.70,-3.73,"Pitlochry"],
  per:[56.40,-3.43,"Perth"],edi:[55.95,-3.19,"Edinburgh"],ncl:[54.97,-1.61,"Newcastle"],liv:[53.41,-2.98,"Liverpool"],teb:[54.43,-2.59,"Tebay"]
 };
-const MQ={gla:"Glasgow",tyn:"Tyndrum",glc:"Glencoe",fw:"Fort William",gfn:"Glenfinnan Monument",fa:"Fort Augustus",urq:"Urquhart Castle",inv:"Inverness",dor:"Dornoch",thu:"Thurso",dun:"Dunnet Head",jog:"John o' Groats",rein:"Cairngorm Reindeer Centre",avi:"Aviemore",pit:"Pitlochry",per:"Perth",edi:"Edinburgh",ncl:"Newcastle upon Tyne",liv:"Royal Albert Dock Liverpool",teb:"Tebay Services",hex:"Hexham",anf:"Anfield"};
+const MQ={gla:"Glasgow",tyn:"Tyndrum",glc:"Three Sisters viewpoint Glencoe",nep:"Neptune's Staircase Banavie",fw:"Fort William",gfn:"Glenfinnan Monument",fa:"Fort Augustus",urq:"Urquhart Castle",inv:"Inverness",dor:"Dornoch",thu:"Thurso",dun:"Dunnet Head",jog:"John o' Groats",rein:"Cairngorm Reindeer Centre",avi:"Aviemore",pit:"Pitlochry",per:"Perth",edi:"Edinburgh",ncl:"Newcastle upon Tyne",liv:"Royal Albert Dock Liverpool",teb:"Tebay Services",hex:"Hexham",anf:"Anfield"};
 
 /* ---------- shared days ---------- */
 const D24={d:"2026-12-24",t:"Ke Glencoe dan Fort William",r:["gla","tyn","glc","fw"],m:105,h:"2¾ jam",s:"Premier Inn Fort William",c:[75,30,4,0],
  tl:[["Pagi","Belanja bekal Natal di Glasgow. Toko di Fort William tutup lebih awal"],["09.30","Berangkat lewat A82. Jalan ramai musim mudik"],["11.15","Istirahat dan makan di Tyndrum"],["13.15","Three Sisters di Glencoe dari lay-by resmi"],["14.30","Check-in, daftarkan mobil di resepsionis supaya parkir gratis, isi BBM"]],
  b:"Hujan deras atau angin kencang: lewati lay-by, langsung ke Fort William.",k:"Beri nama ketiga puncak Three Sisters versi keluarga kita."};
-const D25={d:"2026-12-25",t:"Natal pelan-pelan",r:["fw"],m:8,h:"¼ jam",s:"Premier Inn Fort William",c:[75,35,0,0],
+const D25={d:"2026-12-25",t:"Natal pelan-pelan",r:["fw","nep","fw"],m:8,h:"¼ jam",s:"Premier Inn Fort William",c:[75,35,0,0],
  tl:[["Siang","Bangun santai, makan dari bekal"],["13.00","Kalau cerah: Neptune’s Staircase di Banavie, gratis, 10 menit dari hotel"],["15.00","Kembali sebelum gelap"]],
  b:"Hampir semua tempat tutup. Tanyakan ke resepsionis jam buka restoran hotel.",k:"Hitung pintu kanal di Neptune’s Staircase, lalu tulis kartu pos Natal."};
 const D26={d:"2026-12-26",t:"Glenfinnan dan Loch Ness",r:["fw","gfn","fw","fa","inv"],m:106,h:"3 jam",s:"Premier Inn Inverness East",c:[54,30,9,0],
@@ -342,6 +348,7 @@ const ST={
 };
 const LEGS={
  "2026-12-24":[[57,"1 j 20 m"],[25,"35 m"],[23,"30 m"]],
+ "2026-12-25":[[3,"10 m"],[3,"10 m"]],
  "2026-12-26":[[17,"25 m"],[17,"25 m"],[32,"45 m"],[38,"55 m"]],
  "2026-12-27":[[18,"25 m"],[16,"25 m"],[43,"55 m"],[67,"1 j 30 m"]],
  "2026-12-28":[[12,"20 m"],[14,"25 m"],[20,"30 m"]],
@@ -366,6 +373,7 @@ Object.values(ROUTES).forEach(Rt=>Rt.days.forEach(d=>{if(!d.lg&&LEGS[d.d])d.lg=L
 
 const INFO={
  gla:"Titik awal dan akhir.",
+ nep:"Parkir kecil gratis di Banavie, tanpa toilet.",
  tyn:"Green Welly Stop: parkir gratis, toilet, kafe dan SPBU.",
  glc:"Lay-by resmi Three Sisters di A82, gratis, tanpa toilet. Toilet terdekat di desa Glencoe.",
  fw:"Parkir hotel gratis setelah nomor mobil didaftarkan. Toilet umum di pusat kota.",
@@ -404,6 +412,21 @@ const HOSP=[
  ["Royal Victoria Infirmary","Newcastle, NE1 4LP · IGD 24 jam","Royal Victoria Infirmary Newcastle","st"],
  ["Royal Liverpool University Hospital","Liverpool, L7 8YE · IGD 24 jam","Royal Liverpool University Hospital","st"]
 ];
+const MEAL={b:["Sarapan",[["Di kamar",8],["Hotel",22]],["Roti, yoghurt, buah dan sereal dari supermarket","Prasmanan Premier Inn ±£11 per dewasa, anak gratis"]],
+ l:["Siang",[["Bekal",10],["Kafe",18],["Restoran",28]],["Meal deal atau sandwich dari supermarket","Sup, sandwich, jacket potato","Fish and chips atau menu pub"]],
+ d:["Malam",[["Bekal",12],["Restoran",32],["Di rumah",0]],["Makan di kamar dari supermarket","Menu pub. Di restoran Premier Inn anak makan gratis","Sudah pulang"]]};
+const WHERE={
+ "2026-12-24":["Kafe Green Welly Stop, Tyndrum","Restoran hotel atau pub di Fort William"],
+ "2026-12-25":["Bekal dari Glasgow, hampir semua tutup","Restoran hotel kalau buka, tanyakan resepsionis"],
+ "2026-12-26":["Kafe atau pub dekat kanal Fort Augustus","Dekat hotel Inverness East"],
+ "2026-12-27":["Kafe di Tain atau Golspie","Thyme, restoran di hotel Thurso"],
+ "2026-12-28":["Fish and chips di Thurso","Thyme, restoran di hotel Thurso"],
+ "2026-12-29":["Kafe di Dornoch","Dekat hotel Inverness East"]};
+hlD[6].w=["Kafe di Glenmore atau Aviemore","Restoran di Aviemore"];hlD[7].w=["Kafe di Pitlochry","Di rumah"];
+stD[6].w=["Services di sekitar Perth","Restoran dekat hotel Newcastle"];stD[7].w=["Hexham atau services M6","Restoran dekat hotel Liverpool"];
+stD[8].w=["Royal Albert Dock","Restoran dekat hotel. 1 Jan banyak tutup"];stD[9].w=["Farm shop kitchen di Tebay Services","Di rumah"];
+Object.values(ROUTES).forEach(Rt=>Rt.days.forEach(d=>{if(!d.w)d.w=WHERE[d.d]}));
+const mealDef=d=>({b:0,l:d.d==="2026-12-25"?0:1,d:d.s==="Rumah"?2:1});
 const gq=q=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q);
 const near=k=>"https://www.google.com/maps/search/"+encodeURIComponent("petrol station diesel near "+MQ[k]);
 const wx=k=>"https://www.google.com/search?q="+encodeURIComponent("weather "+MQ[k]);
@@ -420,7 +443,9 @@ const gbp=n=>"£"+Math.round(n).toLocaleString("id-ID");
 const MPG=45,PPL=1.81;
 const fuel=m=>m*4.54609/MPG*PPL;
 const litres=m=>m*4.54609/MPG;
-const dayCost=x=>x.c[0]+x.c[1]+x.c[2]+x.c[3]+fuel(x.m);
+const mealPick=x=>({...mealDef(x),...((st.meal||{})[x.d]||{})});
+const food=x=>{const p=mealPick(x);return ["b","l","d"].reduce((t,k)=>t+MEAL[k][1][p[k]][1],0)};
+const dayCost=x=>x.c[0]+food(x)+x.c[2]+x.c[3]+fuel(x.m);
 const RES=100;
 const total=R=>R.days.reduce((s,x)=>s+dayCost(x),0)+RES;
 const miles=R=>R.days.reduce((s,x)=>s+x.m,0);
@@ -431,7 +456,7 @@ const dnum=s=>pd(s).getDate();
 const dlong=s=>pd(s).toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long"});
 const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
 const tkey=today.getFullYear()+"-"+String(today.getMonth()+1).padStart(2,"0")+"-"+String(today.getDate()).padStart(2,"0");
-const maps=r=>{const q=new URLSearchParams({api:1,origin:MQ[r[0]],destination:MQ[r[r.length-1]],travelmode:"driving"});const w=r.slice(1,-1).map(k=>MQ[k]);if(w.length)q.set("waypoints",w.join("|"));return "https://www.google.com/maps/dir/?"+q};
+const maps=(r,dest)=>{const q=new URLSearchParams({api:1,origin:MQ[r[0]],destination:dest||MQ[r[r.length-1]],travelmode:"driving"});const w=r.slice(1,-1).map(k=>MQ[k]);if(w.length)q.set("waypoints",w.join("|"));return "https://www.google.com/maps/dir/?"+q};
 
 /* ---------- state ---------- */
 const SK="roadtrip-hl-v1";
@@ -495,7 +520,7 @@ function drawBar(){
  $("npK").textContent=diff===0?`Hari ini · hari ${sel+1} dari ${n}`:diff>0?`Hari ${sel+1} dari ${n} · ${diff} hari lagi`:`Hari ${sel+1} dari ${n} · sudah lewat`;
  $("npT").textContent=d.t;
  $("npM").textContent=`${d.m} mil · ${d.h} · tidur: ${d.s}`;
- $("npGo").href=maps(d.r);
+ $("npGo").href=maps(d.r,HOTEL[d.s]?d.s+", "+HOTEL[d.s].a:"");
  $("npP").style.width=((sel+1)/n*100)+"%";
  $("prev").disabled=sel===0;$("next").disabled=sel===n-1;
  $("prev").style.opacity=sel===0?.4:1;$("next").style.opacity=sel===n-1?.4:1;
@@ -511,18 +536,21 @@ function fillSheet(){
  <ul class="tl">${d.tl.map(([t,x])=>`<li><time>${esc(t)}</time><span>${esc(x)}</span></li>`).join("")}</ul>
  <div class="mission"><div class="hand">Misi anak</div><p>${esc(d.k)}</p></div>
  ${legCard(d)}
+ ${mealCard(d)}
  ${hotelCard(Rt,sel)}
  ${fuelCard(d)}
  <details class="tg" open><summary>Kalau kondisi berubah</summary><div>${esc(d.b)}</div></details>
- <details class="tg"><summary>Biaya hari ini · ${gbp(dayCost(d))}</summary><div class="costs"><div><span>Hotel</span><span>${gbp(d.c[0])}</span></div><div><span>Makan</span><span>${gbp(d.c[1])}</span></div><div><span>Parkir</span><span>${gbp(d.c[2])}</span></div><div><span>Tiket</span><span>${gbp(d.c[3])}</span></div><div><span>Diesel (${litres(d.m).toFixed(0)} liter)</span><span>${gbp(fuel(d.m))}</span></div><div><span>Total</span><span>${gbp(dayCost(d))}</span></div></div></details>
- <div class="acts"><a class="btn r" href="${esc(maps(d.r))}">Buka rute di Maps</a>${sel>0?`<button class="btn o" id="shP">Hari sebelumnya</button>`:""}${sel<n-1?`<button class="btn o" id="shN">Hari berikutnya</button>`:""}</div>`;
+ <details class="tg"><summary>Biaya hari ini · ${gbp(dayCost(d))}</summary><div class="costs"><div><span>Hotel</span><span>${gbp(d.c[0])}</span></div><div><span>Makan</span><span>${gbp(food(d))}</span></div><div><span>Parkir</span><span>${gbp(d.c[2])}</span></div><div><span>Tiket</span><span>${gbp(d.c[3])}</span></div><div><span>Diesel (${litres(d.m).toFixed(0)} liter)</span><span>${gbp(fuel(d.m))}</span></div><div><span>Total</span><span>${gbp(dayCost(d))}</span></div></div></details>
+ <div class="acts"><a class="btn r" href="${esc(maps(d.r,HOTEL[d.s]?d.s+", "+HOTEL[d.s].a:""))}">Buka rute di Maps</a>${sel>0?`<button class="btn o" id="shP">Hari sebelumnya</button>`:""}${sel<n-1?`<button class="btn o" id="shN">Hari berikutnya</button>`:""}</div>`;
  $("shX").addEventListener("click",closeAll);
+ $("sheetBody").querySelectorAll("[data-mk]").forEach(b=>b.addEventListener("click",()=>{st.meal=st.meal||{};st.meal[d.d]={...mealPick(d),[b.dataset.mk]:+b.dataset.mv};save();drawConcepts();drawDays();fillSheet()}));
  $("shP")?.addEventListener("click",()=>setSel(sel-1));
  $("shN")?.addEventListener("click",()=>setSel(sel+1));
 }
 function sunCard(d){const k=d.r[d.r.length-1],[a,b]=PL[k],[up,dn,len]=sun(a,b,d.d);return `<div class="card"><div class="sun"><span>🌅 Terbit <b>${up}</b></span><span>🌇 Terbenam <b>${dn}</b></span><span>Siang ${Math.floor(len/60)} j ${len%60} m</span></div><p class="note" style="margin-top:6px">Di ${esc(PL[k][2])}. Usahakan sudah sampai sebelum ${dn}.</p><div class="acts"><a class="btn o s" href="${esc(wx(k))}">Cuaca ${esc(PL[k][2])}</a><a class="btn o s" href="https://weather.metoffice.gov.uk/warnings-and-advice/uk-warnings">Peringatan Met Office</a><a class="btn o s" href="https://www.traffic.gov.scot/">Kondisi jalan</a></div></div>`}
 function legCard(d){const r=d.r;const li=r.map((k,i)=>{const g=d.lg&&i>0?d.lg[i-1]:null;return `${g?`<div class="gap">↓ ±${g[0]} mil · ${esc(g[1])}</div>`:""}<b>${esc(PL[k][2])}</b><small>${esc(INFO[k]||"")}</small> <a class="note" href="${esc(gq(MQ[k]))}">Peta</a>`});return `<details class="tg" open><summary>Rute per titik · parkir dan toilet</summary><div><ul class="legs">${li.map(x=>`<li>${x}</li>`).join("")}</ul></div></details>`}
 function hotelCard(Rt,i){const d=Rt.days[i],H=HOTEL[d.s];if(!H)return `<div class="card"><div class="hand">Malam ini</div><h4>Pulang, tidur di rumah 🏠</h4></div>`;const y=stay(Rt,i),first=Rt.days[y.a];return `<div class="card"><div class="hand">Tidur malam ini</div><h4>${esc(d.s)}</h4><p>${esc(H.a)}</p><p class="note">Check-in mulai 15.00 · check-out 12.00 · Parkir: ${esc(H.p)}</p><p><b>${gbp(y.cost)}</b> <span class="note">kamar keluarga, ${y.n} malam${y.n>1?` (ini malam ke-${y.k})`:""}</span></p><div class="acts">${y.k===1?`<a class="btn r s" href="${esc(bookUrl(H.u,first.d,y.n))}">Pesan ${y.n} malam</a>`:`<span class="note">Sudah satu pemesanan dengan malam sebelumnya.</span>`}<a class="btn o s" href="${esc(gq(d.s+" "+H.a))}">Arah ke hotel</a></div></div>`}
+function mealCard(d){const p=mealPick(d);return `<div class="card"><div class="hand">Makan hari ini · ${gbp(food(d))}</div><p class="note">Pilih sesuai kondisi hari itu. Anggaran langsung ikut berubah.</p><div class="meal">${["b","l","d"].map(k=>{const[lab,opts,tips]=MEAL[k],w=k==="l"?d.w[0]:k==="d"?d.w[1]:"";return `<div><div class="mh"><b>${lab}</b><small>${esc(tips[p[k]])}</small></div><div class="seg" role="group" aria-label="${lab}">${opts.map(([n,c],i)=>`<button data-mk="${k}" data-mv="${i}" aria-pressed="${p[k]===i}">${esc(n)} ${c?gbp(c):""}</button>`).join("")}</div>${w?`<small class="note">Saran: ${esc(w)}</small>`:""}</div>`}).join("")}</div></div>`}
 function fuelCard(d){if(!d.f)return "";const[ks,tip]=d.f,end=d.r[d.r.length-1];return `<div class="card"><div class="hand">Isi diesel</div><p>${esc(tip)}</p><ul class="fuel">${ks.map(k=>{const[n,x,q]=ST[k];return `<li><span>${esc(n)}<small>${esc(x)}</small></span><a class="btn o s" href="${esc(gq(q))}">Arah</a></li>`}).join("")}</ul><div class="acts"><a class="btn o s" href="${esc(near(end))}">Cari SPBU terdekat</a></div><p class="note">±${litres(d.m).toFixed(0)} liter hari ini, ±${gbp(fuel(d.m))}.</p></div>`}
 let lastFocus=null;
 function openSheet(){lastFocus=document.activeElement;fillSheet();$("sheet").classList.add("open");$("veil").classList.add("open");$("sheet").scrollTop=0;$("shX").focus()}
@@ -532,9 +560,9 @@ function closeAll(){$("sheet").classList.remove("open");$("drawer").classList.re
 /* ---------- drawer ---------- */
 function fillDrawer(){
  const Rt=R(),ds=Rt.days;
- const cat=[["Hotel",ds.reduce((s,x)=>s+x.c[0],0)],["Makan",ds.reduce((s,x)=>s+x.c[1],0)],["BBM",ds.reduce((s,x)=>s+fuel(x.m),0)],["Tiket",ds.reduce((s,x)=>s+x.c[3],0)],["Parkir",ds.reduce((s,x)=>s+x.c[2],0)],["Cadangan",RES]];
+ const cat=[["Hotel",ds.reduce((s,x)=>s+x.c[0],0)],["Makan",ds.reduce((s,x)=>s+food(x),0)],["BBM",ds.reduce((s,x)=>s+fuel(x.m),0)],["Tiket",ds.reduce((s,x)=>s+x.c[3],0)],["Parkir",ds.reduce((s,x)=>s+x.c[2],0)],["Cadangan",RES]];
  const mx=Math.max(...cat.map(c=>c[1])),t=total(Rt);
- $("p-uang").innerHTML=`<div class="big">${gbp(t)}</div><p class="note">${esc(Rt.name)} · sisa ${gbp(1500-t)} dari batas £1.500</p><div class="rows">${cat.map(([n,v])=>`<div class="row"><span>${n}</span><div><i style="width:${v/mx*100}%"></i></div><b>${gbp(v)}</b></div>`).join("")}</div><p class="note">Hotel memakai harga kamar keluarga Premier Inn per 20 Des 2026. BBM: diesel ${MPG} mpg, £${PPL.toFixed(2).replace(".",",")} per liter.</p>`;
+ $("p-uang").innerHTML=`<div class="big">${gbp(t)}</div><p class="note">${esc(Rt.name)} · sisa ${gbp(1500-t)} dari batas £1.500</p><div class="rows">${cat.map(([n,v])=>`<div class="row"><span>${n}</span><div><i style="width:${v/mx*100}%"></i></div><b>${gbp(v)}</b></div>`).join("")}</div><p class="note">Hotel memakai harga kamar keluarga Premier Inn per 20 Des 2026. BBM: diesel ${MPG} mpg, £${PPL.toFixed(2).replace(".",",")} per liter. Makan mengikuti pilihanmu di tiap hari.</p>`;
  const L=litres(miles(Rt));
  $("p-bbm").innerHTML=`<div class="big">${gbp(fuel(miles(Rt)))}</div><p class="note">±${Math.round(L)} liter diesel untuk ${miles(Rt).toLocaleString("id-ID")} mil (${MPG} mpg, £${PPL.toFixed(2).replace(".",",")}/liter)</p><ul class="rule"><li>Isi penuh sore 24 Des di Fort William. 25 Des hampir semua SPBU tutup.</li><li>Utara Inverness SPBU jarang dan tutup ±18.00. Isi penuh setiap lewat Inverness.</li><li>Jangan biarkan tangki di bawah setengah. Salju bisa menutup jalan berjam-jam dan mesin perlu tetap hidup untuk pemanas.</li><li>Pastikan nozzle hitam atau tulisan Diesel. Hijau itu bensin.</li></ul>${ds.map((d,i)=>d.f&&d.f[0].length?`<h5>${esc(dlong(d.d))}</h5><ul class="fuel">${d.f[0].map(k=>{const[n,x,q]=ST[k];return `<li><span>${esc(n)}<small>${esc(x)}</small></span><a class="btn o s" href="${esc(gq(q))}">Arah</a></li>`}).join("")}</ul>`:"").join("")}<div class="links"><a class="btn o" href="${esc("https://www.google.com/maps/search/"+encodeURIComponent("petrol station diesel"))}">Cari SPBU di sekitarku</a></div>`;
  $("p-sos").innerHTML=`<a class="tel" href="tel:999"><strong>999</strong><span><b>Darurat</b><small>Ambulans, polisi, pemadam, tim SAR gunung</small></span></a><a class="tel" href="tel:111"><strong>111</strong><span><b>NHS 24</b><small>Sakit tapi bukan darurat, 24 jam</small></span></a><a class="tel" href="tel:101"><strong>101</strong><span><b>Polisi non-darurat</b><small>Lapor kehilangan atau kecelakaan kecil</small></span></a><h5>Nomor breakdown mobil</h5><p class="note">Tersimpan di HP ini saja, jadi isi juga di HP istri.</p><div class="field"><input id="bdNum" type="tel" inputmode="tel" placeholder="Contoh: nomor RAC atau AA" value="${esc(st.bd||"")}" aria-label="Nomor breakdown"><a class="btn r" id="bdCall" href="${st.bd?"tel:"+esc(st.bd.replace(/[^0-9+]/g,"")):"#"}">Telepon</a></div><h5>Rumah sakit di sepanjang rute</h5><ul class="fuel">${HOSP.filter(h=>h[3]==="all"||h[3]===st.route).map(([n,x,q])=>`<li><span>${esc(n)}<small>${esc(x)}</small></span><a class="btn o s" href="${esc(gq(q))}">Arah</a></li>`).join("")}</ul><p class="note" style="margin-top:12px">Mogok di jalan: nyalakan hazard, semua keluar lewat sisi kiri, berdiri di balik pagar pembatas, lalu telepon. Di daerah tanpa sinyal, 999 tetap bisa lewat jaringan lain.</p>`;
