@@ -588,15 +588,15 @@ $("next").addEventListener("click",()=>setSel(sel+1));
 $("np").addEventListener("click",openSheet);
 
 const MONEY=/£\s?[\d.,]+(\s?[–-]\s?[\d.,]+)?/g;
-function mask(){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const v=n.nodeValue;if(n._o===undefined||(v!==n._o&&v!==n._o.replace(MONEY,"£•••"))){if(!/£/.test(v)){delete n._o;continue}n._o=v}n.nodeValue=st.hide?n._o.replace(MONEY,"£•••"):n._o}
- $("hideP").setAttribute("aria-pressed",!!st.hide);$("hideP").textContent=st.hide?"Tampilkan harga":"Sembunyikan harga"}
-new MutationObserver(()=>{if(st.hide&&!masking){masking=true;mask();masking=false}}).observe(document.body,{childList:true,subtree:true});
-var masking=false;
-$("hideP").addEventListener("click",()=>{st.hide=!st.hide;save();masking=true;mask();masking=false});
+function mask(){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName)?2:1});let n;while(n=w.nextNode()){const v=n.nodeValue;if(n._o===undefined||(v!==n._o&&v!==n._o.replace(MONEY,"£•••"))){if(!/£/.test(v)){delete n._o;continue}n._o=v}const nv=st.hide?n._o.replace(MONEY,"£•••"):n._o;if(nv!==v)n.nodeValue=nv}}
+const OBS=new MutationObserver(()=>{if(st.hide)runMask()});
+function runMask(){OBS.disconnect();try{mask()}finally{OBS.observe(document.body,{childList:true,subtree:true})}}
+function hideBtn(){$("hideP").setAttribute("aria-pressed",!!st.hide);$("hideP").textContent=st.hide?"Tampilkan harga":"Sembunyikan harga"}
+$("hideP").addEventListener("click",()=>{st.hide=!st.hide;save();hideBtn();runMask()});
 function renderAll(){drawConcepts();drawUrgent();drawDays();drawMap();drawBar()}
 sel=startIdx();
 renderAll();
-mask();
+hideBtn();runMask();
 
 addEventListener("claude:export",e=>e.detail.setRows("#days",R().days.map((x,i)=>({Hari:i+1,Tanggal:dlong(x.d),Rencana:x.t,Mil:x.m,Nyetir:x.h,Tidur:x.s,Jadwal:x.tl.map(([t,s])=>t+" "+s).join("; "),"Kalau berubah":x.b,"Misi anak":x.k,Biaya:gbp(dayCost(x))}))));
 }
