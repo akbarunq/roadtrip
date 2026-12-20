@@ -150,6 +150,42 @@ details.tg>div{padding:0 0 14px}
 .ck input:checked+span{color:var(--soft);text-decoration:line-through}
 .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 footer{color:var(--soft);font-size:14px;padding-top:30px;padding-bottom:20px}
+/* urgent strip */
+.urgent{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;margin-top:14px;padding:14px 16px;border-radius:18px;background:light-dark(#fff1ec,#2a1712);border:1.5px solid var(--road)}
+.urgent b{display:block;font-size:17px}.urgent span{font-size:14px;color:var(--soft)}
+.quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.chipb{min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--line);background:var(--bg);font-weight:600;font-size:15px}
+.chipb.sos{border-color:#d62828;color:#d62828}
+/* day sheet extras */
+.card{border:1.5px solid var(--line);border-radius:18px;padding:14px 16px;margin:16px 0}
+.card .hand{font-size:22px;color:var(--road);line-height:1}
+.card h4{margin:2px 0 4px;font-size:18px;line-height:1.25}
+.card p{margin:2px 0;font-size:15px}
+.card .acts{margin-top:12px}
+.sun{display:flex;gap:16px;flex-wrap:wrap;font-size:15px}
+.legs{list-style:none;margin:8px 0 0;padding:0}
+.legs li{position:relative;padding:0 0 12px 22px}
+.legs li::before{content:"";position:absolute;left:5px;top:8px;width:9px;height:9px;border-radius:5px;background:var(--bg);border:2px solid var(--coast)}
+.legs li::after{content:"";position:absolute;left:10px;top:19px;bottom:-2px;border-left:2px dotted var(--muted)}
+.legs li:last-child::after{display:none}
+.legs b{display:block;font-size:16px}
+.legs small{display:block;color:var(--soft);font-size:14px}
+.legs .gap{color:var(--road);font-weight:600;font-size:14px;margin:2px 0}
+.fuel{list-style:none;margin:6px 0 0;padding:0}
+.fuel li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.fuel li:last-child{border-bottom:0}
+.fuel small{display:block;color:var(--soft);font-size:14px}
+.btn.s{min-height:40px;padding:0 14px;font-size:14px}
+.tabs{overflow-x:auto;scrollbar-width:none}
+.tabs button{flex:1 0 auto;padding:0 10px;font-size:14px}
+.tel{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.tel strong{font-size:26px;font-weight:800;min-width:2.2em;color:#d62828}
+.tel small{display:block;color:var(--soft);font-size:14px}
+.field{display:flex;gap:8px;margin-top:8px}
+.field input{flex:1;min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;padding:0 12px}
+.rule{list-style:none;margin:10px 0;padding:0;display:grid;gap:8px}
+.rule li{padding:10px 14px;border-radius:14px;background:var(--chip);font-size:15px}
+h5{font-size:17px;margin:20px 0 4px}
 [hidden]{display:none!important}
 @media(min-width:900px){#map{height:640px}}
 @media(prefers-reduced-motion:reduce){.sheet,.drawer,.veil{transition:none}}
@@ -159,7 +195,7 @@ footer{color:var(--soft);font-size:14px;padding-top:30px;padding-bottom:20px}
 <div class="pad"><div class="wrap">
  <header class="top">
   <div><h1>Highlands bersama keluarga</h1><p id="sub">24–31 Des 2026 · Glasgow pulang-pergi</p></div>
-  <button class="icon" id="openDrawer" aria-label="Anggaran, pemesanan dan barang bawaan"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+  <button class="icon" id="openDrawer" aria-label="Menu: pesan, anggaran, BBM, darurat, bawaan"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
  </header>
 
  <div class="mapbox">
@@ -167,6 +203,9 @@ footer{color:var(--soft);font-size:14px;padding-top:30px;padding-bottom:20px}
   <div class="compass" aria-hidden="true">U<br>↑</div>
   <div class="maphint">Ketuk titik untuk membuka harinya</div>
  </div>
+
+ <div class="urgent" id="urgent"></div>
+ <div class="quick"><button class="chipb" data-tab="bbm">⛽ Isi diesel</button><button class="chipb" data-tab="uang">£ Anggaran</button><button class="chipb sos" data-tab="sos">Darurat 999</button></div>
 
  <h2>Pilih rute</h2>
  <p class="lead">Dua konsep yang muat di anggaran £1.000–1.500. Ketuk untuk mengganti peta dan jadwal.</p>
@@ -178,7 +217,7 @@ footer{color:var(--soft);font-size:14px;padding-top:30px;padding-bottom:20px}
  <ul class="days" id="days"></ul>
 
  <footer>
-  <p>Harga hotel dan tiket dicek 20 Des 2026. BBM dihitung 40 mpg dan bensin £1,48 per liter. Cuaca dan jalan berubah cepat di musim dingin: cek tiap pagi.</p>
+  <p>Harga hotel dan tiket dicek 20 Des 2026. BBM dihitung diesel 45 mpg dan £1,81 per liter. Jarak antar titik dan jam matahari adalah perkiraan. Cuaca dan jalan berubah cepat di musim dingin: cek tiap pagi.</p>
  </footer>
 </div></div>
 
@@ -201,14 +240,18 @@ footer{color:var(--soft);font-size:14px;padding-top:30px;padding-bottom:20px}
 </section>
 
 <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drT">
- <div class="dh"><h3 id="drT">Perlengkapan</h3><button class="icon" id="closeDrawer" aria-label="Tutup"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+ <div class="dh"><h3 id="drT">Menu</h3><button class="icon" id="closeDrawer" aria-label="Tutup"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
  <div class="tabs" role="tablist">
-  <button role="tab" id="t-uang" aria-selected="true">Anggaran</button>
-  <button role="tab" id="t-pesan" aria-selected="false">Pesan</button>
+  <button role="tab" id="t-pesan" aria-selected="true">Pesan</button>
+  <button role="tab" id="t-uang" aria-selected="false">Anggaran</button>
+  <button role="tab" id="t-bbm" aria-selected="false">BBM</button>
+  <button role="tab" id="t-sos" aria-selected="false">Darurat</button>
   <button role="tab" id="t-bawa" aria-selected="false">Bawa</button>
  </div>
- <div id="p-uang"></div>
- <div id="p-pesan" hidden></div>
+ <div id="p-pesan"></div>
+ <div id="p-uang" hidden></div>
+ <div id="p-bbm" hidden></div>
+ <div id="p-sos" hidden></div>
  <div id="p-bawa" hidden></div>
 </aside>
 
@@ -288,13 +331,95 @@ const ROUTES={
 };
 PL.hex=[54.97,-2.10,"Hexham"];
 
+/* ---------- legs, fuel, stop info, hotels, hospitals ---------- */
+const ST={
+ gw:["The Green Welly Stop, Tyndrum","Diesel ±177p. Ada toilet dan kafe","The Green Welly Stop Filling Station FK20 8RY"],
+ mfw:["Morrisons Fort William","Di An Aird, sebelah hotel","Morrisons Fort William petrol station"],
+ tinv:["Tesco Inverness Inshes Extra","Culloden Road, dekat hotel Inverness East","Tesco Inverness Inshes Extra petrol station"],
+ jthu:["Jet Bridgend, Thurso","KW14 8PP","Jet Bridgend Thurso Filling Station KW14 8PP"],
+ gthu:["Gulf Wm Dunnet & Co, Thurso","Mansons Lane, KW14 8EP","Gulf Wm Dunnet Thurso KW14 8EP"],
+ teb:["Tebay Services, M6","SPBU di area istirahat","Tebay Services petrol station"]
+};
+const LEGS={
+ "2026-12-24":[[57,"1 j 20 m"],[25,"35 m"],[23,"30 m"]],
+ "2026-12-26":[[17,"25 m"],[17,"25 m"],[32,"45 m"],[38,"55 m"]],
+ "2026-12-27":[[18,"25 m"],[16,"25 m"],[43,"55 m"],[67,"1 j 30 m"]],
+ "2026-12-28":[[12,"20 m"],[14,"25 m"],[20,"30 m"]],
+ "2026-12-29":[[67,"1 j 30 m"],[45,"55 m"]]
+};
+const FUEL={
+ "2026-12-24":[["gw","mfw"],"Isi penuh di Fort William sore ini. Besok Natal, hampir semua SPBU tutup."],
+ "2026-12-25":[[],"SPBU tutup. Tangki masih penuh dari kemarin, tidak perlu isi."],
+ "2026-12-26":[["tinv"],"Tangki masih ±¾. Isi penuh di Inverness sore ini, sebelum ke utara besok."],
+ "2026-12-27":[["jthu"],"Utara Inverness SPBU jarang dan tutup lebih awal. Jangan biarkan di bawah setengah tangki."],
+ "2026-12-28":[["gthu","jthu"],"Isi di Thurso sore ini supaya besok tidak perlu mampir di jalan."],
+ "2026-12-29":[["tinv"],"Isi penuh di Inverness. Cukup sampai hari terakhir."]
+};
+const hlD=ROUTES.hl.days,stD=ROUTES.st.days;
+hlD[6].lg=[[40,"55 m"],[7,"15 m"]];hlD[6].f=[[],"Tidak perlu isi. Tangki masih cukup dari Inverness."];
+hlD[7].lg=[[55,"1 j 5 m"],[85,"1 j 45 m"]];hlD[7].f=[[],"Cukup sampai Glasgow. Mau top-up, cari di Pitlochry."];
+stD[6].lg=[[113,"2 j 15 m"],[44,"55 m"],[120,"2 j 30 m"]];stD[6].f=[["tinv"],"Isi penuh di Inverness sebelum berangkat, top-up di sekitar Perth atau Edinburgh."];
+stD[7].lg=[[22,"35 m"],[150,"2 j 50 m"]];stD[7].f=[[],"Top-up di Newcastle sebelum masuk A69."];
+stD[8].f=[[],"Tidak perlu isi hari ini."];
+stD[9].lg=[[85,"1 j 30 m"],[135,"2 j 15 m"]];stD[9].f=[["teb"],"Isi di Tebay kalau tangki di bawah setengah."];
+Object.values(ROUTES).forEach(Rt=>Rt.days.forEach(d=>{if(!d.lg&&LEGS[d.d])d.lg=LEGS[d.d];if(!d.f&&FUEL[d.d])d.f=FUEL[d.d]}));
+
+const INFO={
+ gla:"Titik awal dan akhir.",
+ tyn:"Green Welly Stop: parkir gratis, toilet, kafe dan SPBU.",
+ glc:"Lay-by resmi Three Sisters di A82, gratis, tanpa toilet. Toilet terdekat di desa Glencoe.",
+ fw:"Parkir hotel gratis setelah nomor mobil didaftarkan. Toilet umum di pusat kota.",
+ gfn:"Parkir £5. Toilet £1 karena visitor centre tutup 24–26 Des.",
+ fa:"Parkir berbayar di pusat desa, toilet umum dekat pintu kanal.",
+ urq:"Parkir hanya dijamin kalau dipesan online bareng tiket. Toilet dan kafe di visitor centre.",
+ inv:"Parkir hotel gratis.",
+ dor:"Parkir pantai gratis, toilet umum dekat pantai.",
+ thu:"Parkir hotel gratis.",
+ dun:"Parkir gratis di mercusuar, tanpa toilet. Toilet terdekat di Dunnet Bay.",
+ jog:"Parkir gratis, toilet umum dan kafe dekat papan.",
+ rein:"Parkir di Reindeer Centre Glenmore (±£5). Toilet di centre.",
+ avi:"Parkir hotel gratis.",
+ pit:"Parkir berbayar di pusat kota, toilet umum.",
+ per:"Lewat saja. Istirahat di services terdekat.",
+ edi:"Lewat bypass A720, tidak masuk kota.",
+ ncl:"Parkir hotel di Q-Park Stowell Street, berbayar.",
+ hex:"Lewat saja, toilet di pusat kota.",
+ liv:"Parkir hotel £6 per malam.",
+ teb:"Tebay Services: parkir gratis, toilet, SPBU, farm shop."
+};
+const PI="https://www.premierinn.com/gb/en/hotels/";
+const HOTEL={
+ "Premier Inn Fort William":{a:"Loch Iall, An Airds Way, PH33 6AN",p:"Gratis, daftarkan nomor mobil di resepsionis",u:PI+"scotland/highland/fort-william/fort-william.html"},
+ "Premier Inn Inverness East":{a:"Beechwood Business Park, IV2 3BW",p:"Gratis",u:PI+"scotland/highland/inverness/inverness-east.html"},
+ "Premier Inn Thurso":{a:"Ormlie Road, KW14 7DL",p:"Gratis",u:PI+"scotland/highland/thurso/thurso.html"},
+ "Premier Inn Aviemore":{a:"Grampian Road, PH22 1PX",p:"Gratis",u:PI+"scotland/highland/aviemore/aviemore.html"},
+ "Premier Inn Newcastle The Gate":{a:"Newgate Street, pusat kota Newcastle",p:"Q-Park Stowell Street, berbayar",u:PI+"england/tyne-and-wear/newcastle/newcastle-city-centre-the-gate.html"},
+ "Premier Inn Liverpool West Derby":{a:"West Derby, Liverpool",p:"£6 per malam",u:PI+"england/merseyside/liverpool/liverpool-west-derby.html"}
+};
+const HOSP=[
+ ["Belford Hospital","Fort William, PH33 6BS · IGD 24 jam","Belford Hospital Fort William","all"],
+ ["Raigmore Hospital","Inverness, IV2 3UJ · IGD 24 jam, terdekat dari Aviemore juga","Raigmore Hospital Inverness","all"],
+ ["Caithness General Hospital","Wick, KW1 5NS · IGD, ±35 menit dari Thurso","Caithness General Hospital Wick","all"],
+ ["Dunbar Hospital","Thurso · luka ringan saja","Dunbar Hospital Thurso","all"],
+ ["Royal Victoria Infirmary","Newcastle, NE1 4LP · IGD 24 jam","Royal Victoria Infirmary Newcastle","st"],
+ ["Royal Liverpool University Hospital","Liverpool, L7 8YE · IGD 24 jam","Royal Liverpool University Hospital","st"]
+];
+const gq=q=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q);
+const near=k=>"https://www.google.com/maps/search/"+encodeURIComponent("petrol station diesel near "+MQ[k]);
+const wx=k=>"https://www.google.com/search?q="+encodeURIComponent("weather "+MQ[k]);
+const sun=(lat,lon,ds)=>{const r=Math.PI/180,[y,m,dd]=ds.split("-").map(Number);const N=Math.round((Date.UTC(y,m-1,dd)-Date.UTC(y,0,0))/864e5);const g=2*Math.PI/365*(N-.5);const eq=229.18*(.000075+.001868*Math.cos(g)-.032077*Math.sin(g)-.014615*Math.cos(2*g)-.040849*Math.sin(2*g));const de=.006918-.399912*Math.cos(g)+.070257*Math.sin(g)-.006758*Math.cos(2*g)+.000907*Math.sin(2*g)-.002697*Math.cos(3*g)+.00148*Math.sin(3*g);const ha=Math.acos(Math.cos(90.833*r)/(Math.cos(lat*r)*Math.cos(de))-Math.tan(lat*r)*Math.tan(de))/r;const f=x=>{x=Math.round(x);return String(Math.floor(x/60)).padStart(2,"0")+"."+String(x%60).padStart(2,"0")};const a=720-4*(lon+ha)-eq,b=720-4*(lon-ha)-eq;return[f(a),f(b),Math.round(b-a)]};
+const stay=(Rt,i)=>{const ds=Rt.days,s=ds[i].s;let a=i;while(a>0&&ds[a-1].s===s)a--;let b=i;while(b<ds.length-1&&ds[b+1].s===s)b++;return{a,n:b-a+1,k:i-a+1,cost:ds.slice(a,b+1).reduce((t,x)=>t+x.c[0],0)}};
+const bookUrl=(base,ds,n)=>{const[y,m,d]=ds.split("-").map(Number);return `${base}?ARRdd=${d}&ARRmm=${m}&ARRyyyy=${y}&NIGHTS=${n}&ROOMS=1&ADULT1=2&CHILD1=1&COT1=0&INTTYP1=FAM`};
+
 const PACK=["Ban, lampu, wiper dan cairan washer musim dingin","Scraper, selimut, senter, power bank","Child seat terpasang","Jaket tahan air, sarung tangan, sepatu anti licin","Baju ganti anak dan kantong baju basah","Obat rutin dan P3K","Bekal dan termos untuk 25 Des","Peta offline Google Maps sudah diunduh","Nomor bantuan breakdown dan asuransi disimpan"];
 
 /* ---------- helpers ---------- */
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const gbp=n=>"£"+Math.round(n).toLocaleString("id-ID");
-const fuel=m=>m*4.54609/40*1.48;
+const MPG=45,PPL=1.81;
+const fuel=m=>m*4.54609/MPG*PPL;
+const litres=m=>m*4.54609/MPG;
 const dayCost=x=>x.c[0]+x.c[1]+x.c[2]+x.c[3]+fuel(x.m);
 const RES=100;
 const total=R=>R.days.reduce((s,x)=>s+dayCost(x),0)+RES;
@@ -379,21 +504,29 @@ function setSel(i){sel=Math.max(0,Math.min(R().days.length-1,i));drawMap();drawB
 
 /* ---------- sheet ---------- */
 function fillSheet(){
- const d=R().days[sel],n=R().days.length;
+ const Rt=R(),d=Rt.days[sel],n=Rt.days.length;
  $("sheetBody").innerHTML=`<div class="sh"><div><div class="kick">Hari ${sel+1} · ${esc(dlong(d.d))}</div><h3 id="shT">${esc(d.t)}</h3></div><button class="icon" id="shX" aria-label="Tutup"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
  <div class="facts"><span>${d.m} mil</span><span>${esc(d.h)} nyetir</span><span>Tidur: ${esc(d.s)}</span></div>
+ ${sunCard(d)}
  <ul class="tl">${d.tl.map(([t,x])=>`<li><time>${esc(t)}</time><span>${esc(x)}</span></li>`).join("")}</ul>
  <div class="mission"><div class="hand">Misi anak</div><p>${esc(d.k)}</p></div>
+ ${legCard(d)}
+ ${hotelCard(Rt,sel)}
+ ${fuelCard(d)}
  <details class="tg" open><summary>Kalau kondisi berubah</summary><div>${esc(d.b)}</div></details>
- <details class="tg"><summary>Biaya hari ini · ${gbp(dayCost(d))}</summary><div class="costs"><div><span>Hotel</span><span>${gbp(d.c[0])}</span></div><div><span>Makan</span><span>${gbp(d.c[1])}</span></div><div><span>Parkir</span><span>${gbp(d.c[2])}</span></div><div><span>Tiket</span><span>${gbp(d.c[3])}</span></div><div><span>BBM</span><span>${gbp(fuel(d.m))}</span></div><div><span>Total</span><span>${gbp(dayCost(d))}</span></div></div></details>
+ <details class="tg"><summary>Biaya hari ini · ${gbp(dayCost(d))}</summary><div class="costs"><div><span>Hotel</span><span>${gbp(d.c[0])}</span></div><div><span>Makan</span><span>${gbp(d.c[1])}</span></div><div><span>Parkir</span><span>${gbp(d.c[2])}</span></div><div><span>Tiket</span><span>${gbp(d.c[3])}</span></div><div><span>Diesel (${litres(d.m).toFixed(0)} liter)</span><span>${gbp(fuel(d.m))}</span></div><div><span>Total</span><span>${gbp(dayCost(d))}</span></div></div></details>
  <div class="acts"><a class="btn r" href="${esc(maps(d.r))}">Buka rute di Maps</a>${sel>0?`<button class="btn o" id="shP">Hari sebelumnya</button>`:""}${sel<n-1?`<button class="btn o" id="shN">Hari berikutnya</button>`:""}</div>`;
  $("shX").addEventListener("click",closeAll);
  $("shP")?.addEventListener("click",()=>setSel(sel-1));
  $("shN")?.addEventListener("click",()=>setSel(sel+1));
 }
+function sunCard(d){const k=d.r[d.r.length-1],[a,b]=PL[k],[up,dn,len]=sun(a,b,d.d);return `<div class="card"><div class="sun"><span>🌅 Terbit <b>${up}</b></span><span>🌇 Terbenam <b>${dn}</b></span><span>Siang ${Math.floor(len/60)} j ${len%60} m</span></div><p class="note" style="margin-top:6px">Di ${esc(PL[k][2])}. Usahakan sudah sampai sebelum ${dn}.</p><div class="acts"><a class="btn o s" href="${esc(wx(k))}">Cuaca ${esc(PL[k][2])}</a><a class="btn o s" href="https://weather.metoffice.gov.uk/warnings-and-advice/uk-warnings">Peringatan Met Office</a><a class="btn o s" href="https://www.traffic.gov.scot/">Kondisi jalan</a></div></div>`}
+function legCard(d){const r=d.r;const li=r.map((k,i)=>{const g=d.lg&&i>0?d.lg[i-1]:null;return `${g?`<div class="gap">↓ ±${g[0]} mil · ${esc(g[1])}</div>`:""}<b>${esc(PL[k][2])}</b><small>${esc(INFO[k]||"")}</small> <a class="note" href="${esc(gq(MQ[k]))}">Peta</a>`});return `<details class="tg" open><summary>Rute per titik · parkir dan toilet</summary><div><ul class="legs">${li.map(x=>`<li>${x}</li>`).join("")}</ul></div></details>`}
+function hotelCard(Rt,i){const d=Rt.days[i],H=HOTEL[d.s];if(!H)return `<div class="card"><div class="hand">Malam ini</div><h4>Pulang, tidur di rumah 🏠</h4></div>`;const y=stay(Rt,i),first=Rt.days[y.a];return `<div class="card"><div class="hand">Tidur malam ini</div><h4>${esc(d.s)}</h4><p>${esc(H.a)}</p><p class="note">Check-in mulai 15.00 · check-out 12.00 · Parkir: ${esc(H.p)}</p><p><b>${gbp(y.cost)}</b> <span class="note">kamar keluarga, ${y.n} malam${y.n>1?` (ini malam ke-${y.k})`:""}</span></p><div class="acts">${y.k===1?`<a class="btn r s" href="${esc(bookUrl(H.u,first.d,y.n))}">Pesan ${y.n} malam</a>`:`<span class="note">Sudah satu pemesanan dengan malam sebelumnya.</span>`}<a class="btn o s" href="${esc(gq(d.s+" "+H.a))}">Arah ke hotel</a></div></div>`}
+function fuelCard(d){if(!d.f)return "";const[ks,tip]=d.f,end=d.r[d.r.length-1];return `<div class="card"><div class="hand">Isi diesel</div><p>${esc(tip)}</p><ul class="fuel">${ks.map(k=>{const[n,x,q]=ST[k];return `<li><span>${esc(n)}<small>${esc(x)}</small></span><a class="btn o s" href="${esc(gq(q))}">Arah</a></li>`}).join("")}</ul><div class="acts"><a class="btn o s" href="${esc(near(end))}">Cari SPBU terdekat</a></div><p class="note">±${litres(d.m).toFixed(0)} liter hari ini, ±${gbp(fuel(d.m))}.</p></div>`}
 let lastFocus=null;
 function openSheet(){lastFocus=document.activeElement;fillSheet();$("sheet").classList.add("open");$("veil").classList.add("open");$("sheet").scrollTop=0;$("shX").focus()}
-function openDrawer(){lastFocus=document.activeElement;fillDrawer();$("drawer").classList.add("open");$("veil").classList.add("open");$("closeDrawer").focus()}
+function openDrawer(tab){lastFocus=document.activeElement;fillDrawer();showTab(typeof tab==="string"?tab:"pesan");$("drawer").classList.add("open");$("veil").classList.add("open");$("closeDrawer").focus()}
 function closeAll(){$("sheet").classList.remove("open");$("drawer").classList.remove("open");$("veil").classList.remove("open");lastFocus?.focus?.()}
 
 /* ---------- drawer ---------- */
@@ -401,15 +534,23 @@ function fillDrawer(){
  const Rt=R(),ds=Rt.days;
  const cat=[["Hotel",ds.reduce((s,x)=>s+x.c[0],0)],["Makan",ds.reduce((s,x)=>s+x.c[1],0)],["BBM",ds.reduce((s,x)=>s+fuel(x.m),0)],["Tiket",ds.reduce((s,x)=>s+x.c[3],0)],["Parkir",ds.reduce((s,x)=>s+x.c[2],0)],["Cadangan",RES]];
  const mx=Math.max(...cat.map(c=>c[1])),t=total(Rt);
- $("p-uang").innerHTML=`<div class="big">${gbp(t)}</div><p class="note">${esc(Rt.name)} · sisa ${gbp(1500-t)} dari batas £1.500</p><div class="rows">${cat.map(([n,v])=>`<div class="row"><span>${n}</span><div><i style="width:${v/mx*100}%"></i></div><b>${gbp(v)}</b></div>`).join("")}</div><p class="note">Hotel memakai harga kamar keluarga Premier Inn per 20 Des 2026. Kalau mobil diesel, BBM naik ±${gbp(miles(Rt)*4.54609/40*(1.81-1.48))}.</p>`;
- $("p-pesan").innerHTML=`<ul class="bk">${Rt.book.map(([n,s,h,u])=>`<li><span>${esc(n)}<small class="${h?"hot":""}">${esc(s)}</small></span><a class="btn o" href="${esc(u)}">Pesan</a></li>`).join("")}</ul><p class="note" style="margin-top:12px">Merah: paling mendesak. Semi-Flex bisa dibatalkan gratis sampai 3 hari sebelum tiba.</p>`;
+ $("p-uang").innerHTML=`<div class="big">${gbp(t)}</div><p class="note">${esc(Rt.name)} · sisa ${gbp(1500-t)} dari batas £1.500</p><div class="rows">${cat.map(([n,v])=>`<div class="row"><span>${n}</span><div><i style="width:${v/mx*100}%"></i></div><b>${gbp(v)}</b></div>`).join("")}</div><p class="note">Hotel memakai harga kamar keluarga Premier Inn per 20 Des 2026. BBM: diesel ${MPG} mpg, £${PPL.toFixed(2).replace(".",",")} per liter.</p>`;
+ const L=litres(miles(Rt));
+ $("p-bbm").innerHTML=`<div class="big">${gbp(fuel(miles(Rt)))}</div><p class="note">±${Math.round(L)} liter diesel untuk ${miles(Rt).toLocaleString("id-ID")} mil (${MPG} mpg, £${PPL.toFixed(2).replace(".",",")}/liter)</p><ul class="rule"><li>Isi penuh sore 24 Des di Fort William. 25 Des hampir semua SPBU tutup.</li><li>Utara Inverness SPBU jarang dan tutup ±18.00. Isi penuh setiap lewat Inverness.</li><li>Jangan biarkan tangki di bawah setengah. Salju bisa menutup jalan berjam-jam dan mesin perlu tetap hidup untuk pemanas.</li><li>Pastikan nozzle hitam atau tulisan Diesel. Hijau itu bensin.</li></ul>${ds.map((d,i)=>d.f&&d.f[0].length?`<h5>${esc(dlong(d.d))}</h5><ul class="fuel">${d.f[0].map(k=>{const[n,x,q]=ST[k];return `<li><span>${esc(n)}<small>${esc(x)}</small></span><a class="btn o s" href="${esc(gq(q))}">Arah</a></li>`}).join("")}</ul>`:"").join("")}<div class="links"><a class="btn o" href="${esc("https://www.google.com/maps/search/"+encodeURIComponent("petrol station diesel"))}">Cari SPBU di sekitarku</a></div>`;
+ $("p-sos").innerHTML=`<a class="tel" href="tel:999"><strong>999</strong><span><b>Darurat</b><small>Ambulans, polisi, pemadam, tim SAR gunung</small></span></a><a class="tel" href="tel:111"><strong>111</strong><span><b>NHS 24</b><small>Sakit tapi bukan darurat, 24 jam</small></span></a><a class="tel" href="tel:101"><strong>101</strong><span><b>Polisi non-darurat</b><small>Lapor kehilangan atau kecelakaan kecil</small></span></a><h5>Nomor breakdown mobil</h5><p class="note">Tersimpan di HP ini saja, jadi isi juga di HP istri.</p><div class="field"><input id="bdNum" type="tel" inputmode="tel" placeholder="Contoh: nomor RAC atau AA" value="${esc(st.bd||"")}" aria-label="Nomor breakdown"><a class="btn r" id="bdCall" href="${st.bd?"tel:"+esc(st.bd.replace(/[^0-9+]/g,"")):"#"}">Telepon</a></div><h5>Rumah sakit di sepanjang rute</h5><ul class="fuel">${HOSP.filter(h=>h[3]==="all"||h[3]===st.route).map(([n,x,q])=>`<li><span>${esc(n)}<small>${esc(x)}</small></span><a class="btn o s" href="${esc(gq(q))}">Arah</a></li>`).join("")}</ul><p class="note" style="margin-top:12px">Mogok di jalan: nyalakan hazard, semua keluar lewat sisi kiri, berdiri di balik pagar pembatas, lalu telepon. Di daerah tanpa sinyal, 999 tetap bisa lewat jaringan lain.</p>`;
+ $("bdNum").addEventListener("input",e=>{st.bd=e.target.value.trim();save();const t=st.bd.replace(/[^0-9+]/g,"");$("bdCall").href=t?"tel:"+t:"#"});
+ $("p-pesan").innerHTML=`<p class="note">Semua harga untuk 2 dewasa + 1 anak. Tombol Pesan membuka halaman resmi dengan tanggal sudah terisi.</p><ul class="bk">${Rt.book.map(([n,s,h,u])=>`<li><span>${esc(n)}<small class="${h?"hot":""}">${esc(s)}</small></span><a class="btn o" href="${esc(u)}">Pesan</a></li>`).join("")}</ul><p class="note" style="margin-top:12px">Merah: paling mendesak. Semi-Flex bisa dibatalkan gratis sampai 3 hari sebelum tiba.</p>`;
  $("p-bawa").innerHTML=`<ul class="ck">${PACK.map((t,i)=>`<li><label><input type="checkbox" id="pk${i}"${st.pack["pk"+i]?" checked":""}><span>${esc(t)}</span></label></li>`).join("")}</ul><div class="links"><a class="btn o" href="https://weather.metoffice.gov.uk/warnings-and-advice/uk-warnings">Peringatan cuaca</a><a class="btn o" href="https://www.traffic.gov.scot/">Traffic Scotland</a><a class="btn o" href="https://www.traffic.gov.scot/winter-driving">Nyetir musim dingin</a></div>`;
  $("p-bawa").querySelectorAll("input").forEach(c=>c.addEventListener("change",()=>{st.pack[c.id]=c.checked;save()}));
 }
-["uang","pesan","bawa"].forEach(k=>$("t-"+k).addEventListener("click",()=>{["uang","pesan","bawa"].forEach(j=>{$("t-"+j).setAttribute("aria-selected",j===k);$("p-"+j).hidden=j!==k})}));
+const TABS=["pesan","uang","bbm","sos","bawa"];
+function showTab(k){TABS.forEach(j=>{$("t-"+j).setAttribute("aria-selected",j===k);$("p-"+j).hidden=j!==k});$("drawer").scrollTop=0}
+TABS.forEach(k=>$("t-"+k).addEventListener("click",()=>showTab(k)));
+document.querySelectorAll(".quick [data-tab]").forEach(b=>b.addEventListener("click",()=>openDrawer(b.dataset.tab)));
+function drawUrgent(){const hot=R().book.filter(b=>b[2]);$("urgent").innerHTML=`<div><b>${hot.length} hal harus dipesan sekarang</b><span>${hot.map(b=>esc(b[0].split(",")[0])).join(" · ")}. Sisa kamar tinggal sedikit.</span></div><button class="btn r s" id="urgGo">Lihat</button>`;$("urgGo").addEventListener("click",()=>openDrawer("pesan"))}
 
 /* ---------- wire ---------- */
-$("openDrawer").addEventListener("click",openDrawer);
+$("openDrawer").addEventListener("click",()=>openDrawer("pesan"));
 $("closeDrawer").addEventListener("click",closeAll);
 $("veil").addEventListener("click",closeAll);
 addEventListener("keydown",e=>{if(e.key==="Escape")closeAll()});
@@ -417,7 +558,7 @@ $("prev").addEventListener("click",()=>setSel(sel-1));
 $("next").addEventListener("click",()=>setSel(sel+1));
 $("np").addEventListener("click",openSheet);
 
-function renderAll(){drawConcepts();drawDays();drawMap();drawBar()}
+function renderAll(){drawConcepts();drawUrgent();drawDays();drawMap();drawBar()}
 sel=startIdx();
 renderAll();
 
