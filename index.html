@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-title" content="Road trip">
 <title>Road trip Highlands</title>
-<meta name="claude:search" content="Web app panduan road trip keluarga musim dingin di Skotlandia: peta Britania bergaya gambar tangan dengan rute yang bisa diketuk, bar perjalanan hari ini di bawah layar, halaman per hari dengan jadwal, rencana cadangan dan misi anak, serta laci anggaran, pemesanan dan barang bawaan. Bisa memilih tiga konsep rute. Mirip buku perjalanan atau peta sketsa interaktif.">
+<meta name="claude:search" content="Web app panduan road trip keluarga musim dingin di Skotlandia: peta Britania bergaya gambar tangan dengan rute yang bisa diketuk, bar perjalanan hari ini di bawah layar, halaman per hari dengan jadwal, rencana cadangan dan misi anak, serta laci pembagian tugas ayah dan ibu, anggaran, pemesanan dan barang bawaan. Bisa memilih tiga konsep rute. Mirip buku perjalanan atau peta sketsa interaktif.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -158,6 +158,11 @@ footer{color:var(--soft);font-size:14px;padding-top:30px;padding-bottom:20px}
 .chipb.sos{border-color:#d62828;color:#d62828}
 .chipb[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 /* day sheet extras */
+.who{display:inline-block;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700;margin-top:12px}
+.who.a{background:var(--ink);color:var(--bg)}.who.i{background:var(--road);color:#fff}.who.b{background:var(--chip);color:var(--ink)}
+.role{border-radius:16px;background:var(--chip);padding:12px 14px;margin:10px 0}
+.role p{margin:6px 0 0;font-size:15px}.role .who{margin-top:0}
+.card .ck li:last-child label{border-bottom:0}
 .card{border:1.5px solid var(--line);border-radius:18px;padding:14px 16px;margin:16px 0}
 .card .hand{font-size:22px;color:var(--road);line-height:1}
 .card h4{margin:2px 0 4px;font-size:18px;line-height:1.25}
@@ -202,7 +207,7 @@ h5{font-size:17px;margin:20px 0 4px}
 <div class="pad"><div class="wrap">
  <header class="top">
   <div><h1>Highlands bersama keluarga</h1><p id="sub">24–31 Des 2026 · Glasgow pulang-pergi</p></div>
-  <button class="icon" id="openDrawer" aria-label="Menu: pesan, anggaran, BBM, darurat, bawaan"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+  <button class="icon" id="openDrawer" aria-label="Menu: pesan, tugas, anggaran, BBM, darurat, bawaan"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
  </header>
 
  <div class="mapbox">
@@ -212,7 +217,7 @@ h5{font-size:17px;margin:20px 0 4px}
  </div>
 
  <div class="urgent" id="urgent"></div>
- <div class="quick"><button class="chipb" data-tab="bbm">⛽ Isi diesel</button><button class="chipb" data-tab="uang">£ Anggaran</button><button class="chipb sos" data-tab="sos">Darurat 999</button><button class="chipb" id="hideP" aria-pressed="false">Sembunyikan harga</button></div>
+ <div class="quick"><button class="chipb" data-tab="tugas">✅ Tugas kami</button><button class="chipb" data-tab="bbm">⛽ Isi diesel</button><button class="chipb" data-tab="uang">£ Anggaran</button><button class="chipb sos" data-tab="sos">Darurat 999</button><button class="chipb" id="hideP" aria-pressed="false">Sembunyikan harga</button></div>
 
  <h2>Pilih rute</h2>
  <p class="lead">Tiga konsep yang muat di anggaran £1.000–1.500. Ketuk untuk mengganti peta dan jadwal.</p>
@@ -250,12 +255,14 @@ h5{font-size:17px;margin:20px 0 4px}
  <div class="dh"><h3 id="drT">Menu</h3><button class="icon" id="closeDrawer" aria-label="Tutup"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
  <div class="tabs" role="tablist">
   <button role="tab" id="t-pesan" aria-selected="true">Pesan</button>
+  <button role="tab" id="t-tugas" aria-selected="false">Tugas</button>
   <button role="tab" id="t-uang" aria-selected="false">Anggaran</button>
   <button role="tab" id="t-bbm" aria-selected="false">BBM</button>
   <button role="tab" id="t-sos" aria-selected="false">Darurat</button>
   <button role="tab" id="t-bawa" aria-selected="false">Bawa</button>
  </div>
  <div id="p-pesan"></div>
+ <div id="p-tugas" hidden></div>
  <div id="p-uang" hidden></div>
  <div id="p-bbm" hidden></div>
  <div id="p-sos" hidden></div>
@@ -585,6 +592,7 @@ function fillSheet(){
  ${sunCard(d)}
  <ul class="tl">${d.tl.map(([t,x])=>`<li><time>${esc(t)}</time><span>${esc(x)}</span></li>`).join("")}</ul>
  <div class="mission"><div class="hand">Misi anak</div><p>${esc(d.k)}</p></div>
+ ${jobCard(d)}
  ${legCard(d)}
  ${mealCard(d)}
  ${hotelCard(Rt,sel)}
@@ -593,6 +601,7 @@ function fillSheet(){
  <details class="tg"><summary>Biaya hari ini · ${gbp(dayCost(d))}</summary><div class="costs"><div><span>Hotel</span><span>${gbp(d.c[0])}</span></div><div><span>Makan</span><span>${gbp(food(d))}</span></div><div><span>Parkir</span><span>${gbp(d.c[2])}</span></div><div><span>Tiket</span><span>${gbp(d.c[3])}</span></div><div><span>Diesel (${litres(d.m).toFixed(0)} liter)</span><span>${gbp(fuel(d.m))}</span></div><div><span>Total</span><span>${gbp(dayCost(d))}</span></div></div></details>
  <div class="acts"><a class="btn r" href="${esc(maps(d.r,HOTEL[d.s]?d.s+", "+HOTEL[d.s].a:""))}">Buka rute di Maps</a>${sel>0?`<button class="btn o" id="shP">Hari sebelumnya</button>`:""}${sel<n-1?`<button class="btn o" id="shN">Hari berikutnya</button>`:""}</div>`;
  $("shX").addEventListener("click",closeAll);
+ wireTicks($("sheetBody"));$("jobAll")?.addEventListener("click",()=>{closeAll();openDrawer("tugas")});
  $("sheetBody").querySelectorAll("[data-mk]").forEach(b=>b.addEventListener("click",()=>{st.meal=st.meal||{};st.meal[d.d]={...mealPick(d),[b.dataset.mk]:+b.dataset.mv};save();drawConcepts();drawDays();fillSheet()}));
  $("shP")?.addEventListener("click",()=>setSel(sel-1));
  $("shN")?.addEventListener("click",()=>setSel(sel+1));
@@ -607,9 +616,71 @@ function openSheet(){lastFocus=document.activeElement;fillSheet();$("sheet").cla
 function openDrawer(tab){lastFocus=document.activeElement;fillDrawer();showTab(typeof tab==="string"?tab:"pesan");$("drawer").classList.add("open");$("veil").classList.add("open");$("closeDrawer").focus()}
 function closeAll(){$("sheet").classList.remove("open");$("drawer").classList.remove("open");$("veil").classList.remove("open");lastFocus?.focus?.()}
 
+
+/* ---------- pembagian tugas ---------- */
+const WHO={a:"Ayah",i:"Ibu",b:"Berdua"};
+const ROLE=[["a","Nyetir dan mobil. Di luar mobil, pegang anak: digandeng di parkiran, tepi air, jalan licin dan area sledge."],
+ ["i","Dokumentasi foto dan video. Di dalam mobil, urus navigasi, camilan dan anak. Di lokasi, urus tiket di loket."]];
+const PREP=[
+ {t:"Pesan dan sepakati",g:"23 Des malam",o:"23 Des malam",x:[["b","Sepakati rute dan tanggal berangkat"]],book:1},
+ {t:"Mobil dan belanja",g:"24 Des",o:"23 Des malam atau 24 Des pagi",x:[
+  ["a","Isi diesel penuh"],["a","Cek alur dan tekanan 4 ban, plus kit tambal ban di bawah lantai bagasi"],["a","Cek semua lampu, karet wiper, dan isi screenwash tahan beku"],["a","Taruh scraper, selimut, senter dan kabel charger di mobil"],
+  ["i","Belanja bekal: roti, buah, sereal, susu, camilan anak dan isi termos"],["i","Cek obat rutin, obat demam anak dan P3K"],["i","Cek sepatu anti licin, jaket tahan air dan sarung tangan bertiga"]]},
+ {t:"Koper dan kamera",g:"25 Des",o:"23 Des malam",x:[
+  ["a","Unduh peta offline Highlands di Google Maps"],["a","Simpan nomor breakdown dan asuransi di HP berdua"],["a","Siapkan tas anak: baju ganti, mainan favorit, camilan, kantong baju basah"],["a","Ceritakan rencana perjalanan ke anak pakai foto tempatnya"],
+  ["i","Packing baju, satu kantong per orang"],["i","Isi baterai HP dan kamera, kosongkan memori, siapkan power bank"],["i","Foto persiapan: bagasi terbuka, bekal di meja, tangan mengerok es"],["i","Rekam layar web app untuk reel, harga disembunyikan dulu"]]},
+ {t:"Pagi berangkat",g:"26 Des",o:"24 Des",x:[
+  ["a","Kerok es di kaca, cek peringatan cuaca dan kondisi jalan"],["a","Muat koper, pasang anak di child seat"],
+  ["i","Siapkan sarapan dan bekal di kursi depan"],["i","Cek kompor, pemanas, jendela dan kunci rumah"],["i","Cek info tujuan pertama: jam buka, angin, tiket"]]}];
+const ROUT=[
+ ["Pagi",["Cek mobil, kerok es, muat koper","Pakaikan jaket dan sepatu anak"],["Sarapan, cek barang tertinggal di kamar","Cek jam buka dan tiket hari itu"]],
+ ["Di jalan",["Nyetir saja, tidak pegang HP","Istirahat tiap ±2 jam"],["Navigasi dan pantau jam gelap","Camilan dan hiburan anak","Video pendek dari kursi penumpang"]],
+ ["Baru sampai",["Parkir dan bayar parkir, anak tunggu di mobil","Turunkan anak, langsung digandeng"],["Tetap di mobil dengan anak sampai parkir beres","Ambil tiket dan tas, siapkan kamera"]],
+ ["Di lokasi",["Pegang anak penuh, kerjakan misi anak bareng","Bawa anak ke toilet"],["Foto dan video 10–15 menit pertama","Lalu pegang anak ±10 menit supaya ayah istirahat"]],
+ ["Sore",["Check-in, bawa koper, isi diesel","Temani anak main sebentar"],["Mandikan anak, pilih makan malam","Pindahkan foto hari itu, isi baterai"]],
+ ["Malam, 10 menit",["Cek cuaca dan jalan besok, putuskan rencana A atau B"],["Catat pengeluaran hari ini","Siapkan baju dan bekal besok"]]];
+const DEAL=["Kalau gantian pegang anak, ucapkan jelas: “sekarang sama kamu ya”. Jangan saling mengira.","Kalau Ibu sedang memotret, Ayah yang pegang anak. Tidak ada yang memotret sambil menggandeng di tepi air.","Siapa pun boleh membatalkan satu tujuan karena cuaca atau capek, tanpa debat.","Anak capek: satu orang temani di mobil atau kafe, yang lain lihat sebentar, lalu gantian.","Masing-masing dapat ±1 jam bebas selama perjalanan.","Foto tanpa plat nomor dan nomor kamar. Wajah anak dari belakang atau samping saja.","Upload foto lokasi setelah pulang, bukan saat rumah kosong."];
+const JOB={
+ "gb2026-12-26":[["Naik chairlift duduk bersama anak, tangan anak selalu dipegang","Main sledge bareng anak dan berhenti sebelum anak kedinginan","Gandeng anak di lay-by Three Sisters, dekat jalan raya"],["Cek status chairlift jam 07.30, sebelum berangkat","Beli tiket chairlift dan ambil sledge","Video anak meluncur dari bawah, 5–10 detik","Foto lebar Three Sisters dengan mobil kecil di pinggir"]],
+ "gb2026-12-27":[["Gandeng anak keliling Lochan, terutama di tepi air","Cari pantulan gunung bareng anak","Jaga jarak anak dari pintu kanal di Neptune’s Staircase"],["Foto pantulan gunung di Glencoe Lochan","Foto rumah turf di visitor centre","Foto tangga kanal dengan Ben Nevis kalau cerah"]],
+ "gb2026-12-28":[["Gandeng anak di jalur viaduct, bisa licin","Temani anak cari Nessie dari tepi loch","Isi diesel penuh di Inverness"],["Cek jadwal kereta lewat viaduct sebelum jalan","Foto viaduct dari titik pandang, lalu Loch Shiel","Foto pintu kanal Fort Augustus","Rekam anak mencari Nessie"]],
+ "gb2026-12-29":[["Gandeng anak di tangga dan menara castle","Ajak anak lari-lari di tepi River Ness"],["Siapkan tiket dan bukti parkir Urquhart di HP","Foto castle pagi dengan Loch Ness di belakang","Foto kota dan River Ness sebelum gelap"]],
+ "gb2026-12-30":[["Dampingi anak di paddock: lihat saja, tidak mengelus rusa","Jaga anak di tepi Loch Morlich"],["Siapkan tiket paddock, datang 15 menit lebih awal","Foto rusa kutub dari dekat dan papan namanya","Foto Loch Morlich dengan gunung di belakang"]],
+ "gb2026-12-31":[["Gandeng anak di bendungan dan tangga ikan","Turunkan koper dan rapikan mobil di rumah"],["Foto tangga ikan dan kota Pitlochry","Foto odometer dan mobil kotor sesampai rumah","Pindahkan semua foto ke laptop"]],
+ "2026-12-24":[["Gandeng anak di lay-by Three Sisters, dekat jalan raya","Isi diesel penuh di Fort William, besok SPBU tutup","Daftarkan nomor mobil di resepsionis"],["Foto lebar Three Sisters dengan mobil kecil di pinggir","Video 5 detik jalan A82 dari kursi penumpang","Foto dashboard jam 15.30 saat langit mulai gelap","Tanya jam buka restoran hotel untuk besok"]],
+ "2026-12-25":[["Hitung pintu kanal bareng anak, jaga jarak dari air","Temani anak tulis kartu pos"],["Atur bekal makan siang dan malam","Foto anak menghitung pintu kanal, dari belakang","Foto jalanan Fort William yang kosong"]],
+ "2026-12-26":[["Gandeng anak di jalur viaduct, bisa licin","Temani anak cari Nessie dari tepi loch","Isi diesel penuh di Inverness"],["Foto viaduct dari jalur pendek, lalu Loch Shiel","Foto pintu kanal Fort Augustus","Rekam anak mencari Nessie"]],
+ "2026-12-27":[["Gandeng anak di tangga dan menara castle","Isi diesel di Thurso, jangan di bawah setengah tangki"],["Siapkan tiket dan bukti parkir Urquhart di HP","Foto castle pagi dengan Loch Ness di belakang","Foto matahari terbenam di Thurso"]],
+ "2026-12-28":[["Gandeng anak terus di Dunnet Head, angin kencang dan tebing","Isi diesel di Thurso sore ini"],["Foto mercusuar dengan Orkney di belakang, jauh dari tepi","Foto papan John o’ Groats","Video 5 detik angin kencang"]],
+ "2026-12-29":[["Cari kerang bareng anak, jaga dari ombak","Isi diesel penuh di Inverness"],["Foto kerang di telapak tangan anak","Foto jejak kaki di pantai Dornoch"]],
+ "hl2026-12-30":[["Dampingi anak di dekat rusa: lihat saja, tidak mengelus","Jaga anak di tepi Loch Morlich"],["Siapkan tiket rusa kutub, datang 15 menit lebih awal","Foto rusa kutub dari dekat","Foto Loch Morlich sore"]],
+ "hl2026-12-31":[["Gandeng anak di bendungan dan tangga ikan","Turunkan koper dan rapikan mobil di rumah"],["Foto tangga ikan salmon","Foto odometer dan mobil kotor sesampai rumah","Pindahkan semua foto ke laptop"]],
+ "st2026-12-30":[["Istirahat tiap ±2 jam, hari ini nyetir 5½ jam","Gandeng anak di sekitar St James’ Park, ramai karena laga"],["Siapkan hiburan dan camilan untuk perjalanan panjang","Bayar parkir Q-Park lewat aplikasi atau mesin","Foto St James’ Park saat lampu menyala"]],
+ "st2026-12-31":[["Pegang anak selama tur stadion","Parkir di hotel, bayar parkir malam"],["Siapkan tiket tur Anfield di HP","Foto gerbang Anfield dan ruang ganti"]],
+ "st2027-01-01":[["Gandeng anak di tepi dermaga dan sungai"],["Bawa bekal, banyak toko tutup","Foto Royal Albert Dock dan patung The Beatles"]],
+ "st2027-01-02":[["Berangkat 08.30 sebelum ramai laga","Turunkan koper dan rapikan mobil di rumah"],["Foto papan Welcome to Scotland dari kursi penumpang","Foto odometer sesampai rumah","Pindahkan semua foto ke laptop"]]
+};
+const jobOf=d=>JOB[st.route+d.d]||JOB[d.d];
+const tick=(id,t)=>`<li><label><input type="checkbox" data-task="${id}"${(st.task||{})[id]?" checked":""}><span>${esc(t)}</span></label></li>`;
+const grp=(w,items)=>items.length?`<span class="who ${w}">${WHO[w]}</span><ul class="ck">${items.map(([id,t])=>tick(id,t)).join("")}</ul>`:"";
+function wireTicks(el){el.querySelectorAll("[data-task]").forEach(c=>c.addEventListener("change",()=>{st.task=st.task||{};st.task[c.dataset.task]=c.checked;save();const n=$("prepN");if(n)n.textContent=prepCount()}))}
+const prepList=()=>PREP.map((P,i)=>{const it=P.x.map(([w,t],j)=>[w,`p${i}-${j}`,t]);if(P.book)R().book.forEach(b=>it.push([b[3].includes("premierinn")?"a":"i",`b-${st.route}-${b[0].replace(/[^a-z0-9]+/gi,"")}`,"Pesan "+b[0]+(b[2]?" (mendesak)":"")]));return{...P,it}});
+const prepCount=()=>{const a=prepList().flatMap(P=>P.it),n=a.filter(x=>(st.task||{})[x[1]]).length;return `${n} dari ${a.length} persiapan selesai`};
+function jobCard(d){const J=jobOf(d);if(!J)return "";return `<div class="card"><div class="hand">Tugas hari ini</div>${["a","i"].map((w,n)=>grp(w,J[n].map((t,j)=>[`d-${st.route}-${d.d}-${w}${j}`,t]))).join("")}<button class="btn o s" id="jobAll">Lihat semua pembagian tugas</button></div>`}
+function fillTugas(){
+ $("p-tugas").innerHTML=`${ROLE.map(([w,x])=>`<div class="role"><span class="who ${w}">${WHO[w]}</span><p>${esc(x)}</p></div>`).join("")}
+ <h5>Persiapan</h5><p class="note" id="prepN">${prepCount()}</p>${prepList().map((P,i)=>`<details class="tg"${i===0?" open":""}><summary>${esc(P.t)} · ${esc(st.route==="gb"?P.g:P.o)}</summary><div>${["b","a","i"].map(w=>grp(w,P.it.filter(x=>x[0]===w).map(x=>[x[1],x[2]]))).join("")}</div></details>`).join("")}
+ <h5>Ritme setiap hari</h5>${ROUT.map(([h,a,i])=>`<details class="tg"><summary>${esc(h)}</summary><div>${[["a",a],["i",i]].map(([w,l])=>`<span class="who ${w}">${WHO[w]}</span><ul class="rule">${l.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`).join("")}</div></details>`).join("")}
+ <h5>Tugas per hari</h5><p class="note">Ketuk hari untuk melihat tugas khusus di tempat itu.</p><div class="links">${R().days.map((d,i)=>`<button class="btn o s" data-day="${i}">${dnum(d.d)} ${esc(dname(d.d))}</button>`).join("")}</div>
+ <h5>Kesepakatan kita</h5><ul class="rule">${DEAL.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><p class="note">Centangan tersimpan di HP ini saja, jadi tidak ikut muncul di HP satunya.</p>`;
+ wireTicks($("p-tugas"));
+ $("p-tugas").querySelectorAll("[data-day]").forEach(b=>b.addEventListener("click",()=>{closeAll();setSel(+b.dataset.day);openSheet()}));
+}
+
 /* ---------- drawer ---------- */
 function fillDrawer(){
  const Rt=R(),ds=Rt.days;
+ fillTugas();
  const cat=[["Hotel",ds.reduce((s,x)=>s+x.c[0],0)],["Makan",ds.reduce((s,x)=>s+food(x),0)],["BBM",ds.reduce((s,x)=>s+fuel(x.m),0)],["Tiket",ds.reduce((s,x)=>s+x.c[3],0)],["Parkir",ds.reduce((s,x)=>s+x.c[2],0)],["Cadangan",RES]];
  const mx=Math.max(...cat.map(c=>c[1])),t=total(Rt);
  $("p-uang").innerHTML=`<div class="big">${gbp(t)}</div><p class="note">${esc(Rt.name)} · sisa ${gbp(1500-t)} dari batas £1.500</p><div class="rows">${cat.map(([n,v])=>`<div class="row"><span>${n}</span><div><i style="width:${v/mx*100}%"></i></div><b>${gbp(v)}</b></div>`).join("")}</div><p class="note">Hotel memakai harga kamar keluarga Premier Inn per ${Rt.cek||"20 Des 2026"}. BBM: diesel ${MPG} mpg, £${PPL.toFixed(2).replace(".",",")} per liter. Makan mengikuti pilihanmu di tiap hari.</p>`;
@@ -621,7 +692,7 @@ function fillDrawer(){
  $("p-bawa").innerHTML=`<ul class="ck">${PACK.map((t,i)=>`<li><label><input type="checkbox" id="pk${i}"${st.pack["pk"+i]?" checked":""}><span>${esc(st.route==="gb"?t.replace("untuk 25 Des","untuk di jalan"):t)}</span></label></li>`).join("")}</ul><div class="links"><a class="btn o" href="https://weather.metoffice.gov.uk/warnings-and-advice/uk-warnings">Peringatan cuaca</a><a class="btn o" href="https://www.traffic.gov.scot/">Traffic Scotland</a><a class="btn o" href="https://www.traffic.gov.scot/winter-driving">Nyetir musim dingin</a></div>`;
  $("p-bawa").querySelectorAll("input").forEach(c=>c.addEventListener("change",()=>{st.pack[c.id]=c.checked;save()}));
 }
-const TABS=["pesan","uang","bbm","sos","bawa"];
+const TABS=["pesan","tugas","uang","bbm","sos","bawa"];
 function showTab(k){TABS.forEach(j=>{$("t-"+j).setAttribute("aria-selected",j===k);$("p-"+j).hidden=j!==k});$("drawer").scrollTop=0}
 TABS.forEach(k=>$("t-"+k).addEventListener("click",()=>showTab(k)));
 document.querySelectorAll(".quick [data-tab]").forEach(b=>b.addEventListener("click",()=>openDrawer(b.dataset.tab)));
