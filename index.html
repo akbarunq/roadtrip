@@ -165,7 +165,10 @@ footer{color:var(--soft);font-size:14px;padding-top:30px;padding-bottom:20px}
 .card .ck li:last-child label{border-bottom:0}
 .phs{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:14px -16px 0;padding:0 16px 6px;scrollbar-width:none}
 .phs figure{flex:0 0 min(82%,340px);scroll-snap-align:center;margin:0}
-.phg figure{margin:0 0 18px}
+.phg{margin-top:12px}.phg figure{margin:0 0 18px}
+.pt{margin-top:8px}.pt summary{display:inline-flex;gap:6px;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--line);font-weight:600;font-size:15px;cursor:pointer;list-style:none}
+.pt summary::-webkit-details-marker{display:none}.pt .c,.pt[open] .o{display:none}.pt[open] .c{display:inline}
+.pt.big1{margin-top:14px}.pt.big1 summary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 figure img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:16px;background:var(--chip)}
 figcaption{font-size:15px;margin-top:6px}figcaption span,figcaption a{display:block;font-size:13px;color:var(--soft)}
 .card{border:1.5px solid var(--line);border-radius:18px;padding:14px 16px;margin:16px 0}
@@ -275,7 +278,7 @@ h5{font-size:17px;margin:20px 0 4px}
  <div id="p-bbm" hidden></div>
  <div id="p-sos" hidden></div>
  <div id="p-bawa" hidden></div>
-<p class="note" id="ver" style="margin-top:16px">Versi 13 · 23 Des 2026</p>
+<p class="note" id="ver" style="margin-top:16px">Versi 14 · 23 Des 2026</p>
 </aside>
 
 <script>
@@ -287,7 +290,7 @@ const PL={
  dun:[58.67,-3.38,"Dunnet Head"],jog:[58.64,-3.07,"John o’ Groats"],rein:[57.17,-3.69,"Rusa kutub"],nep:[56.85,-5.13,"Neptune’s Staircase"],avi:[57.19,-3.83,"Aviemore"],pit:[56.70,-3.73,"Pitlochry"],
  gmr:[56.63,-4.83,"Glencoe resort"],gvc:[56.67,-5.08,"Glencoe Visitor Centre"],loc:[56.69,-5.09,"Glencoe Lochan"],kin:[56.715,-4.964,"Kinlochleven"],fge:[57.584,-4.07,"Fort George"]
 };
-const MQ={gla:"Glasgow",tyn:"Tyndrum",glc:"Three Sisters viewpoint Glencoe",nep:"Neptune's Staircase Banavie",fw:"Fort William",gfn:"Glenfinnan Monument",fa:"Fort Augustus",urq:"Urquhart Castle",inv:"Inverness",dor:"Dornoch",thu:"Thurso",dun:"Dunnet Head",jog:"John o' Groats",rein:"Cairngorm Reindeer Centre",avi:"Aviemore",pit:"Pitlochry",per:"Perth",edi:"Edinburgh",ncl:"Newcastle upon Tyne",liv:"Royal Albert Dock Liverpool",teb:"Tebay Services",hex:"Hexham",anf:"Anfield",gmr:"Glencoe Mountain Resort PH49 4HZ",gvc:"Glencoe Visitor Centre PH49 4HX",loc:"Glencoe Lochan car park PH49 4HT",kin:"Tailrace Inn Kinlochleven PH50 4QH",fge:"Fort George Ardersier IV2 7TD"};
+const MQ={gla:"Glasgow",tyn:"Tyndrum",glc:"Three Sisters viewpoint Glencoe",nep:"Neptune's Staircase Banavie",fw:"Fort William",gfn:"Glenfinnan Monument",fa:"Fort Augustus",urq:"Urquhart Castle",inv:"Inverness",dor:"Dornoch",thu:"Thurso",dun:"Dunnet Head Lighthouse KW14 8XS",jog:"John o' Groats",rein:"Cairngorm Reindeer Centre",avi:"Aviemore",pit:"Pitlochry",per:"Perth",edi:"Edinburgh",ncl:"Newcastle upon Tyne",liv:"Royal Albert Dock Liverpool",teb:"Tebay Services",hex:"Hexham",anf:"Anfield",gmr:"Glencoe Mountain Resort PH49 4HZ",gvc:"Glencoe Visitor Centre PH49 4HX",loc:"Glencoe Lochan car park PH49 4HT",kin:"Tailrace Inn Kinlochleven PH50 4QH",fge:"Fort George Ardersier IV2 7TD"};
 
 /* ---------- routes ---------- */
 const ROUTES={
@@ -296,32 +299,32 @@ const ROUTES={
   view:[52,-6,198,262],
   fr:["Isi penuh di Glasgow paling lambat 24 Des sore. 25 Des hampir semua SPBU tutup, dan 26 Des jam bukanya bisa lebih pendek.","Isi penuh di Inverness 27 Des sore, sebelum ke ujung utara. Isi lagi di Inverness 30 Des untuk pulang.","Utara Inverness SPBU jarang dan tutup lebih awal."],
   days:[
-   {d:"2026-12-26",t:"Glencoe resort, Three Sisters dan Lochan",r:["gla","tyn","gmr","glc","loc","fw"],m:104,h:"2¾ jam",s:"Premier Inn Fort William",c:[134,30,3,55],vw:[54,78,148,192],ph:["gmr","glc","loc","fw"],
+   {d:"2026-12-26",t:"Glencoe resort, Three Sisters dan Lochan",r:["gla","tyn","gmr","glc","loc","fw"],m:104,h:"2¾ jam",s:"Premier Inn Fort William",c:[134,30,3,55],vw:[54,78,148,192],
     tl:[["08.00","Berangkat dari Glasgow lewat A82. Cek dulu info angin dan salju di situs Glencoe Mountain"],["09.20","Istirahat dan toilet di Green Welly Stop, Tyndrum"],["10.15","Glencoe Mountain Resort: main sledge kalau dibuka. Chairlift ke Plateau opsional"],["12.15","Makan hangat di kafe resort"],["13.15","Foto Three Sisters dari lay-by resmi"],["14.00","Glencoe Lochan: jalan keliling danau, 1 mil, datar, ±30–45 menit"],["15.30","Check-in Fort William sebelum gelap. Daftarkan mobil di resepsionis"]],
     b:"Chairlift atau sledging tutup: tetap mampir sebentar untuk lihat gunung, lalu lebih lama di Lochan. Hujan deras: langsung ke Fort William, Lochan dipindah ke besok pagi setelah visitor centre.",k:"Cari pantulan gunung di air Glencoe Lochan dan foto dua-duanya.",
     lg:[[57,"1 j 20 m"],[17,"25 m"],[8,"15 m"],[5,"10 m"],[17,"30 m"]],f:[["gw","mfw"],"Berangkat dengan tangki penuh dari Glasgow. Kalau perlu, top-up di Tyndrum."],
     w:["Kafe Glencoe Mountain Resort","Restoran hotel atau pub di Fort William"]},
-   {d:"2026-12-27",t:"Viaduct Glenfinnan dan Loch Ness",r:["fw","gvc","gfn","fa","inv"],m:136,h:"3½ jam",s:"Premier Inn Inverness East",c:[69,30,9,0],vw:[54,78,148,192],ph:["gvc","gfn","fa"],
+   {d:"2026-12-27",t:"Viaduct Glenfinnan dan Loch Ness",r:["fw","gvc","gfn","fa","inv"],m:136,h:"3½ jam",s:"Premier Inn Inverness East",c:[69,30,9,0],vw:[54,78,148,192],
     tl:[["09.00","Check-out, balik sebentar ke Glencoe"],["09.30","Glencoe Visitor Centre pas buka: pameran, rumah turf dan kafe"],["10.40","Ke Glenfinnan lewat Fort William dan A830"],["11.45","Glenfinnan: jalur pendek ke titik pandang viaduct, tepi Loch Shiel, makan siang di kafe visitor centre"],["13.15","Lanjut A82 menyusuri Great Glen"],["14.30","Fort Augustus: pintu kanal dan tepi Loch Ness, ±30 menit selagi terang"],["16.15","Tiba di Inverness. Bagian terakhir gelap, pelan saja. Isi diesel penuh"]],
     b:"Telat atau hujan deras: visitor centre dipersingkat dan Fort Augustus dilewati. Viaduct tetap jadi prioritas, selesai sebelum 14.00.",k:"Cari Nessie! Foto apa pun yang muncul di permukaan Loch Ness.",
     lg:[[16,"30 m"],[33,"55 m"],[49,"1 j 10 m"],[38,"55 m"]],f:[["mfw","tinv"],"Isi penuh di Inverness sore ini. Besok ke ujung utara, SPBU di sana jarang."],
     w:["Kafe di visitor centre Glenfinnan","Restoran di hotel Inverness East"]},
-   {d:"2026-12-28",t:"Ujung utara: John o’ Groats dan Dunnet Head",r:["inv","jog","dun","thu","inv"],m:256,h:"6 jam",s:"Premier Inn Inverness East",c:[68,30,0,0],vw:[108,-20,125,160],ph:["jog","dun","thu"],
+   {d:"2026-12-28",t:"Ujung utara: John o’ Groats dan Dunnet Head",r:["inv","jog","dun","thu","inv"],m:256,h:"6 jam",s:"Premier Inn Inverness East",c:[68,30,0,0],vw:[108,-20,125,160],
     tl:[["07.00","Cek gerbang salju A9 dan A99. Tutup atau peringatan salju: tukar dengan 29 Des"],["07.30","Berangkat lewat A9 lalu A99. Satu jam pertama masih gelap, awas rusa menyeberang"],["09.00","Istirahat ±15 menit di sekitar Golspie atau Brora"],["10.30","John o’ Groats: foto papan penunjuk arah dan toilet"],["11.30","Dunnet Head, titik paling utara daratan Britania. Foto dekat parkiran saja, tebing dan angin kencang"],["12.30","Thurso: makan siang dan lihat pantainya"],["13.30","Pulang lewat A9, istirahat sekali. Bagian terakhir gelap"],["16.30","Tiba di hotel Inverness"]],
     b:"Angin atau salju: tukar dengan rencana 29 Des. Sudah di jalan dan capek: cukup sampai John o’ Groats, lalu pulang.",k:"Siapa yang pertama melihat pulau Orkney di seberang laut?",
     lg:[[120,"2 j 40 m"],[14,"25 m"],[12,"20 m"],[110,"2 j 25 m"]],f:[["jthu","gthu"],"Berangkat dengan tangki penuh dari Inverness. Top-up di Thurso kalau di bawah setengah."],
     w:["Fish and chips atau kafe di Thurso","Restoran di hotel Inverness East"]},
-   {d:"2026-12-29",t:"Fort George, Urquhart Castle dan Inverness",r:["inv","fge","urq","inv"],m:57,h:"1¾ jam",s:"Premier Inn Inverness East",c:[68,30,3,12],vw:[85,60,115,160],ph:["fge","urq","inv"],
+   {d:"2026-12-29",t:"Fort George, Urquhart Castle dan Inverness",r:["inv","fge","urq","inv"],m:57,h:"1¾ jam",s:"Premier Inn Inverness East",c:[68,30,3,12],vw:[85,60,115,160],
     tl:[["09.15","Bangun lebih santai, berangkat ke Fort George"],["10.00","Fort George pas buka: tembok benteng dan pemandangan laut. Tutup 14.00, masuk terakhir 13.00"],["11.45","Kembali ke arah Inverness, makan siang"],["13.30","Urquhart Castle di tepi Loch Ness, selesai sebelum gelap"],["15.30","Tepi River Ness dan Inverness Castle dari luar, saat lampu kota menyala"],["17.00","Makan malam dan istirahat"]],
     b:"Capek setelah kemarin: lewati Fort George, langsung Urquhart siang. Kalau hari ini dipakai ke ujung utara, castle pindah ke 28 Des, tapi Fort George tutup hari itu.",k:"Jadi penjaga castle: temukan menara tertinggi Urquhart.",
     lg:[[12,"25 m"],[28,"50 m"],[17,"30 m"]],f:[["tinv"],"Cek tangki setelah perjalanan kemarin, isi kalau di bawah setengah."],
     w:["Kafe di Inverness","Restoran di pusat kota Inverness"]},
-   {d:"2026-12-30",t:"Rusa kutub, Loch Morlich dan Aviemore",r:["inv","rein","avi","inv"],m:79,h:"2 jam",s:"Premier Inn Inverness East",c:[68,30,6,19],vw:[95,60,115,160],ph:["rein","lmo","avi"],
+   {d:"2026-12-30",t:"Rusa kutub, Loch Morlich dan Aviemore",r:["inv","rein","avi","inv"],m:79,h:"2 jam",s:"Premier Inn Inverness East",c:[68,30,6,19],vw:[95,60,115,160],
     tl:[["09.15","Dari Inverness ke Glenmore lewat A9"],["10.30","Paddock Cairngorm Reindeer Centre: lihat rusa kutub dari dekat, ±30–45 menit"],["11.30","Jalan di pantai Loch Morlich, ±5 menit dari paddock"],["13.00","Makan siang di Aviemore, lalu jalan di pusat kotanya"],["15.00","Kembali ke Inverness, isi diesel penuh dan rapikan koper"]],
     b:"Salju tebal di A9: berangkat lebih siang dan minta pindah slot. Angin kencang: lewati pantai, lebih lama di Aviemore.",k:"Kenalan dengan satu rusa kutub dan catat namanya.",
     lg:[[40,"55 m"],[7,"15 m"],[32,"45 m"]],f:[["tinv"],"Isi penuh di Inverness sore ini untuk perjalanan pulang."],
     w:["Kafe atau restoran di Aviemore","Restoran di hotel Inverness East"]},
-   {d:"2026-12-31",t:"Pitlochry, pulang untuk tahun baru",r:["inv","pit","gla"],m:171,h:"3½ jam",s:"Rumah",c:[0,25,3,0],ph:["pit"],
+   {d:"2026-12-31",t:"Pitlochry, pulang untuk tahun baru",r:["inv","pit","gla"],m:171,h:"3½ jam",s:"Rumah",c:[0,25,3,0],
     tl:[["09.15","Check-out, A9 ke selatan lewat Drumochter"],["11.00","Pitlochry: jalan ke bendungan dan tangga ikan salmon"],["12.15","Makan dan lihat toko-toko di Pitlochry"],["13.15","Lanjut ke Glasgow"],["15.00","Tiba di rumah sebelum gelap. Malam tahun baru di rumah"]],
     b:"Salju di Drumochter: tunggu jalan dibuka. 1–4 Jan masih kosong sebagai cadangan.",k:"Hitung anak tangga di tangga ikan Pitlochry.",
     lg:[[86,"1 j 45 m"],[85,"1 j 45 m"]],f:[[],"Cukup sampai Glasgow kalau kemarin sudah diisi penuh. Mau top-up, cari di Pitlochry."],
@@ -377,13 +380,12 @@ const ROUTES={
 const NOTE={"2026-12-26": {"t": ["Hujan di lembah, 5–8°C. Di puncak gunung diperkirakan salju lebat pagi hari, tapi embusan angin bisa 55 mph.", "Resort buka 09.00, chairlift dan sledging tergantung angin dan salju. Per 23 Des area sledging masih tutup.", "Lampu lalu lintas sementara di A82 dekat Kingshouse. Siapkan tambahan ±10 menit.", "Visitor centre Glencoe tutup hari ini."], "l": [["Tiket Glencoe", "https://glencoe.axess.shop/en/Products/Tickets/"], ["Laporan salju", "https://www.glencoemountain.co.uk/snow-report/"], ["Jalan A82", "https://www.traffic.gov.scot/traffic-information/incidents"]]}, "2026-12-27": {"t": ["Hujan, 11–12°C, embusan sampai 38 mph di Kinlochleven. Pakai jaket tahan air.", "Visitor centre dan kafe Glencoe buka 09.30–16.00.", "Sungai bisa tinggi setelah hujan: jalur air terjun dilewati kalau licin atau tergenang."], "l": [["Peringatan banjir", "https://scottishfloodforecast.sepa.org.uk/public"]]}, "2026-12-28": {"t": ["Hujan ringan, 8–10°C, embusan ±35 mph.", "Ada lampu lalu lintas sementara di Onich, Loch Lochy, Grotaig, Drumnadrochit dan Dochgarroch. Siapkan tambahan ±30 menit.", "Glenfinnan buka 09.30–16.00. Kafe dekat viaduct tutup, pakai kafe di visitor centre."], "l": [["Pekerjaan jalan", "https://www.traffic.gov.scot/traffic-information/roadworks"]]}, "2026-12-29": {"t": ["Hujan, 7°C, terasa 3°C.", "Urquhart Castle buka 09.30–16.30, masuk terakhir 15.30.", "Inverness Castle Experience buka 10.00–18.00, masuk terakhir 16.00. Cocok kalau hujan."], "l": []}, "2026-12-30": {"t": ["Hujan bercampur salju, 4–5°C. Jalan bisa licin pagi hari.", "Paddock rusa kutub buka 10.00–16.00. Slot 10.30 masih ada per 23 Des."], "l": [["Pesan paddock", "https://www.cairngormreindeer.co.uk/paddocks/"]]}, "2026-12-31": {"t": ["Dingin, 2–4°C, ada peluang salju ringan di Aviemore. Cek gerbang salju A9 sebelum berangkat.", "Pitlochry Dam biasanya buka Rabu–Minggu 10.00–16.30. Jam khusus 31 Des belum ada, telepon 01796 484111."], "l": [["Gerbang salju", "https://www.traffic.gov.scot/traffic-information/snowgates"]]}};
 const NOTEU={
  "2026-12-26":{t:["Hujan di lembah, 5–8°C. Di puncak gunung diperkirakan salju lebat pagi hari, tapi embusan angin bisa 55 mph.","Resort buka 09.00, chairlift dan sledging tergantung angin dan salju. Per 23 Des area sledging masih tutup.","Lampu lalu lintas sementara di A82 dekat Kingshouse. Siapkan tambahan ±10 menit.","Visitor centre Glencoe tutup hari ini, jadi dikunjungi besok."],l:NOTE["2026-12-26"].l},
- "2026-12-27":{t:["Hujan, 11–12°C, embusan sampai 38 mph di sekitar Glencoe. Pakai jaket tahan air.","Visitor centre Glencoe dan Glenfinnan buka 09.30–16.00.","Ada pekerjaan jalan di A82: Onich, Loch Lochy, Drumnadrochit dan Dochgarroch. Siapkan tambahan ±30 menit."],l:[["Pekerjaan jalan","https://www.traffic.gov.scot/traffic-information/roadworks"],["Peringatan banjir","https://scottishfloodforecast.sepa.org.uk/public"]]},
- "2026-12-28":{t:["John o’ Groats: gerimis, 5–7°C, embusan sampai 41 mph. Di Dunnet Head cukup foto dekat parkiran.","29 Des anginnya sedikit lebih pelan, ±32 mph. Itu hari cadangan untuk ujung utara.","A9 dan A99 di utara bisa ditutup kalau salju. Cek gerbang salju sebelum berangkat."],l:[["Cuaca John o’ Groats","https://weather.metoffice.gov.uk/forecast/gfmv918st"],["Gerbang salju","https://www.traffic.gov.scot/traffic-information/snowgates"],["Pekerjaan jalan","https://www.traffic.gov.scot/traffic-information/roadworks"]]},
+ "2026-12-27":{t:["Hujan, 11–12°C, embusan sampai 38 mph di sekitar Glencoe. Pakai jaket tahan air.","Visitor centre Glencoe dan Glenfinnan buka 09.30–16.00.","Ada pekerjaan jalan di A82 (Onich, Loch Lochy, Drumnadrochit, Dochgarroch) dan beberapa titik A830 ke Glenfinnan. Siapkan tambahan ±30 menit."],l:[["Pekerjaan jalan","https://www.traffic.gov.scot/traffic-information/roadworks"],["Peringatan banjir","https://scottishfloodforecast.sepa.org.uk/public"]]},
+ "2026-12-28":{t:["John o’ Groats: gerimis, 5–7°C, embusan sampai 41 mph. Di Dunnet Head cukup foto dekat parkiran.","29 Des anginnya sedikit lebih pelan, ±32 mph. Itu hari cadangan, tapi ada pekerjaan jalan di dekat Thurso.","Tidak ada penutupan A99 yang terdaftar. Pekerjaan kecil di A9 sekitar Golspie masih berjalan.","A9 dan A99 di utara bisa ditutup kalau salju. Cek gerbang salju sebelum berangkat."],l:[["Cuaca John o’ Groats","https://weather.metoffice.gov.uk/forecast/gfmv918st"],["Gerbang salju","https://www.traffic.gov.scot/traffic-information/snowgates"],["Pekerjaan jalan","https://www.traffic.gov.scot/traffic-information/roadworks"]]},
  "2026-12-29":{t:["Hujan, 7°C, terasa 3°C.","Fort George buka 10.00–14.00, masuk terakhir 13.00. Masih markas militer aktif, jadi bisa ada suara keras dan helikopter.","Urquhart Castle buka 09.30–16.30, masuk terakhir 15.30."],l:[]},
  "2026-12-30":{t:["Hujan bercampur salju, 4–5°C. Jalan bisa licin pagi hari.","Paddock rusa kutub buka 10.00–16.00. Slot 10.30 masih ada per 23 Des."],l:NOTE["2026-12-30"].l},
- "2026-12-31":NOTE["2026-12-31"]};
+ "2026-12-31":{t:[...NOTE["2026-12-31"].t,"Pekerjaan pelebaran A9 di sekitar Pitlochry masih berjalan. Siapkan tambahan ±15 menit."],l:[...NOTE["2026-12-31"].l,["Pekerjaan jalan","https://www.traffic.gov.scot/traffic-information/roadworks"]]}};
 ROUTES.gb.days.forEach(d=>d.n=NOTE[d.d]);ROUTES.ut.days.forEach(d=>d.n=NOTEU[d.d]);
-[["gmr","glc","kin"],["gvc","loc","wf"],["gfn","fa"],["urq","inv"],["rein","lmo","avi"],["pit"]].forEach((p,i)=>ROUTES.gb.days[i].ph=p);
 PL.hex=[54.97,-2.10,"Hexham"];
 
 /* ---------- legs, fuel, stop info, hotels, hospitals ---------- */
@@ -407,7 +409,7 @@ const INFO={
  dor:"Parkir pantai gratis, toilet umum dekat pantai.",
  thu:"Parkir di dekat pantai atau pusat kota. Toilet terdekat di pusat kota.",
  dun:"Parkir gratis di mercusuar, tanpa toilet. Toilet terdekat di Dunnet Bay.",
- jog:"Parkir dekat papan, cek tarif di lokasi. Toilet umum di dekatnya.",
+ jog:"Parkir gratis dekat papan. Toilet umum ±20p, siapkan koin.",
  rein:"Parkiran kecil di seberang Reindeer Centre, berbayar. Tidak ada toilet di centre, toilet umum ±200 m dekat halte bus.",
  avi:"Parkir hotel gratis.",
  pit:"Pitlochry Dam: parkir maks 2 jam. Pusat kota: 1 jam £1,50, 2 jam £2,50. Toilet umum di kota.",
@@ -445,7 +447,10 @@ const bookUrl=(base,ds,n)=>{const[y,m,d]=ds.split("-").map(Number);if(base.inclu
 
 const PACK=["Ban, lampu, wiper dan cairan washer musim dingin","Scraper, selimut, senter, power bank","Child seat terpasang","Jaket tahan air, sarung tangan, sepatu anti licin","Baju ganti anak dan kantong baju basah","Obat rutin dan P3K","Bekal dan termos untuk di jalan","Peta offline Google Maps sudah diunduh","Nomor bantuan breakdown dan asuransi disimpan"];
 
-const PH={"gmr":[["9/91","White_Corries_chairlift_-_geograph.org.uk_-_1731810.jpg","Carol Walker","CC BY-SA 2.0",0],["8/8a","All_change%5E_-_geograph.org.uk_-_1731800.jpg","Carol Walker","CC BY-SA 2.0",0]],
+const PH={"tyn":[["f/fb","The_Green_Welly_Stop_at_Tyndrum_-_geograph.org.uk_-_2723954.jpg","Darrin Antrobus","CC BY-SA 2.0",1]],
+ "lsh":[["d/d2","Glenfinnan_monument_20211024.jpg","Daniel Kraft","CC BY-SA 3.0",1]],
+ "dam":[["e/e1","Fish_ladder_and_dam_at_Pitlochry_-_geograph.org.uk_-_7603868.jpg","Andrew Abbott","CC BY-SA 2.0",1]],
+ "gmr":[["9/91","White_Corries_chairlift_-_geograph.org.uk_-_1731810.jpg","Carol Walker","CC BY-SA 2.0",0],["8/8a","All_change%5E_-_geograph.org.uk_-_1731800.jpg","Carol Walker","CC BY-SA 2.0",0]],
  "glc":[["1/17","The_Three_Sisters_of_Glen_Coe%2C_the_classic_view_-_geograph.org.uk_-_350853.jpg","Tom Pennington","CC BY-SA 2.0",0],["9/90","Three_Sisters_of_Glencoe%2C_Scotland.jpg","Saadtowheed","CC BY-SA 4.0",1]],
  "loc":[["c/c4","Glencoe_Lochan_reflections_1_20211022.jpg","Daniel Kraft","CC BY-SA 3.0",1],["f/f4","Glencoe_Lochan_-_Scotland.jpg","Jonathan Combe","CC BY 2.0",1]],
  "gvc":[["6/68","Glencoe_Visitor_Centre_-_geograph.org.uk_-_7362222.jpg","peter thackeray","CC BY-SA 2.0",1]],
@@ -464,11 +469,14 @@ const PH={"gmr":[["9/91","White_Corries_chairlift_-_geograph.org.uk_-_1731810.jp
  "pit":[["6/62","Atholl_Road%2C_Pitlochry_%28geograph_3577221%29.jpg","Bill Boaden","CC BY-SA 2.0",1]],
  "kin":[["9/9c","Kinlochleven.JPG","Rmaclean3","Public domain",1]],
  "wf":[["a/a7","Grey_Mare%27s_Tail_-_geograph.org.uk_-_6925972.jpg","Scott Cormie","CC BY-SA 2.0",1]]};
-const PHN={wf:"Air terjun Grey Mare’s Tail",lmo:"Loch Morlich"},PHC={gfn:"Kereta uapnya tidak jalan di musim dingin"};
+const PHN={wf:"Air terjun Grey Mare’s Tail",lmo:"Pantai Loch Morlich",lsh:"Loch Shiel, Glenfinnan",dam:"Bendungan dan tangga ikan Pitlochry",gvc:"Rumah turf di Glencoe Visitor Centre",rein:"Rusa kutub Cairngorm"},PHX={gfn:["lsh"],rein:["lmo"],pit:["dam"],kin:["wf"]},PHC={gfn:"Kereta uapnya tidak jalan di musim dingin"};
 const phU=([p,n,,,big])=>big?`https://thumb.wikimedia.org/wikipedia/commons/thumb/${p}/${n}/960px-${n}`:`https://upload.wikimedia.org/wikipedia/commons/${p}/${n}`;
 const phName=k=>PHN[k]||PL[k][2];
 const phFig=(k,x)=>`<figure><img loading="lazy" src="${esc(phU(x))}" alt="${esc(phName(k))}"><figcaption><b>${esc(phName(k))}</b>${PHC[k]?`<span>${esc(PHC[k])}</span>`:""}<a href="${esc("https://commons.wikimedia.org/wiki/File:"+x[1])}">Foto: ${esc(x[2])}, ${esc(x[3])}</a></figcaption></figure>`;
-const phDay=d=>`<div class="phs" tabindex="0" role="group" aria-label="Foto tempat hari ini">${d.ph.flatMap(k=>PH[k].map(x=>phFig(k,x))).join("")}</div>`;
+const phPt=k=>[k,...(PHX[k]||[])].flatMap(j=>(PH[j]||[]).map(x=>[j,x]));
+const phBtn=k=>{const L=phPt(k);return L.length?`<details class="pt"><summary>📷 <span class="o">Tampilkan foto</span><span class="c">Tutup foto</span> (${L.length})</summary><div class="phg">${L.map(([j,x])=>phFig(j,x)).join("")}</div></details>`:""};
+const phList=d=>[...new Set(d.r.slice(1).filter((k,i,a)=>PH[k]&&!(k==="inv"&&d.r[0]!=="inv")))].flatMap(phPt);
+const phDay=d=>`<div class="phs" tabindex="0" role="group" aria-label="Foto tempat hari ini">${phList(d).map(([k,x])=>phFig(k,x)).join("")}</div>`;
 
 /* ---------- helpers ---------- */
 const $=id=>document.getElementById(id);
@@ -568,7 +576,7 @@ function fillSheet(){
  const Rt=R(),d=Rt.days[sel],n=Rt.days.length;
  $("sheetBody").innerHTML=`<div class="sh"><div><div class="kick">Hari ${sel+1} · ${esc(dlong(d.d))}</div><h3 id="shT">${esc(d.t)}</h3></div><button class="icon" id="shX" aria-label="Tutup"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
  <div class="facts"><span>${d.m} mil</span><span>${esc(d.h)} nyetir</span><span>Tidur: ${esc(d.s)}</span></div>
- ${phDay(d)}
+ <details class="pt big1"><summary>📷 <span class="o">Tampilkan foto hari ini</span><span class="c">Tutup foto</span> (${phList(d).length})</summary>${phDay(d)}</details>
  ${sunCard(d)}
  ${noteCard(d)}
  <ul class="tl">${d.tl.map(([t,x])=>`<li><time>${esc(t)}</time><span>${esc(x)}</span></li>`).join("")}</ul>
@@ -589,7 +597,7 @@ function fillSheet(){
 }
 function sunCard(d){const k=d.r[d.r.length-1],[a,b]=PL[k],[up,dn,len]=sun(a,b,d.d);return `<div class="card"><div class="sun"><span>🌅 Terbit <b>${up}</b></span><span>🌇 Terbenam <b>${dn}</b></span><span>Siang ${Math.floor(len/60)} j ${len%60} m</span></div><p class="note" style="margin-top:6px">Di ${esc(PL[k][2])}. Selesaikan wisata luar ruangan sebelum ${dn}.</p><div class="acts"><a class="btn o s" href="${esc(wx(k))}">Cuaca ${esc(PL[k][2])}</a><a class="btn o s" href="https://weather.metoffice.gov.uk/warnings-and-advice/uk-warnings">Peringatan Met Office</a><a class="btn o s" href="https://www.traffic.gov.scot/">Kondisi jalan</a></div></div>`}
 function noteCard(d){if(!d.n)return "";return `<div class="card"><div class="hand">Kondisi · dicek 23 Des</div><ul class="rule">${d.n.t.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><p class="note">Prakiraan bisa berubah. Cek lagi malam sebelumnya dan pagi hari itu.</p>${d.n.l.length?`<div class="acts">${d.n.l.map(([n,u])=>`<a class="btn o s" href="${esc(u)}">${esc(n)}</a>`).join("")}</div>`:""}</div>`}
-function legCard(d){const r=d.r;const li=r.map((k,i)=>{const g=d.lg&&i>0?d.lg[i-1]:null;return `${g?`<div class="gap">↓ ±${g[0]} mil · ${esc(g[1])}</div>`:""}<b>${esc(PL[k][2])}</b><small>${esc(INFO[k]||"")}</small> <a class="note" href="${esc(gq(MQ[k]))}">Peta</a> · <a class="note" href="${esc(foto(k))}">Foto</a>`});return `<details class="tg" open><summary>Rute per titik · parkir dan toilet</summary><div><ul class="legs">${li.map(x=>`<li>${x}</li>`).join("")}</ul></div></details>`}
+function legCard(d){const r=d.r;const li=r.map((k,i)=>{const g=d.lg&&i>0?d.lg[i-1]:null;return `${g?`<div class="gap">↓ ±${g[0]} mil · ${esc(g[1])}</div>`:""}<b>${esc(PL[k][2])}</b><small>${esc(INFO[k]||"")}</small> <a class="note" href="${esc(gq(MQ[k]))}">Peta</a> · <a class="note" href="${esc(foto(k))}">Foto lain</a>${phBtn(k)}`});return `<details class="tg" open><summary>Rute per titik · parkir dan toilet</summary><div><ul class="legs">${li.map(x=>`<li>${x}</li>`).join("")}</ul></div></details>`}
 function hotelCard(Rt,i){const d=Rt.days[i],H=HOTEL[d.s];if(!H)return `<div class="card"><div class="hand">Malam ini</div><h4>Pulang, tidur di rumah 🏠</h4></div>`;const y=stay(Rt,i),first=Rt.days[y.a];return `<div class="card"><div class="hand">Tidur malam ini</div><h4>${esc(d.s)}</h4><p>${esc(H.a)}</p><p class="note">${H.io||"Check-in mulai 15.00 · check-out 12.00"} · Parkir: ${esc(H.p)}</p><p><b>${gbp(y.cost)}</b> <span class="note">${H.km||"kamar keluarga"}, ${y.n} malam${y.n>1?` (ini malam ke-${y.k})`:""}</span></p><div class="acts">${y.k===1?`<a class="btn r s" href="${esc(bookUrl(H.u,first.d,y.n))}">Pesan ${y.n} malam</a>`:`<span class="note">Sudah satu pemesanan dengan malam sebelumnya.</span>`}<a class="btn o s" href="${esc(gq(d.s+" "+H.a))}">Arah ke hotel</a></div></div>`}
 function mealCard(d){const p=mealPick(d);return `<div class="card"><div class="hand">Makan hari ini · ${gbp(food(d))}</div><p class="note">Pilih sesuai kondisi hari itu. Anggaran langsung ikut berubah.</p><div class="meal">${["b","l","d"].map(k=>{const[lab,opts,tips]=MEAL[k],w=k==="l"?d.w[0]:k==="d"?d.w[1]:"";return `<div><div class="mh"><b>${lab}</b><small>${esc((d.tip||{})[k+p[k]]||tips[p[k]])}</small></div><div class="seg" role="group" aria-label="${lab}">${opts.map(([n,c],i)=>`<button data-mk="${k}" data-mv="${i}" aria-pressed="${p[k]===i}">${esc(n)} ${c?gbp(c):""}</button>`).join("")}</div>${w?`<small class="note">Saran: ${esc(w)}</small>`:""}</div>`}).join("")}</div></div>`}
 function fuelCard(d){if(!d.f)return "";const[ks,tip]=d.f,end=d.r[d.r.length-1];return `<div class="card"><div class="hand">Isi diesel</div><p>${esc(tip)}</p><ul class="fuel">${ks.map(k=>{const[n,x,q]=ST[k];return `<li><span>${esc(n)}<small>${esc(x)}</small></span><a class="btn o s" href="${esc(gq(q))}">Arah</a></li>`}).join("")}</ul><div class="acts"><a class="btn o s" href="${esc(near(end))}">Cari SPBU terdekat</a></div><p class="note">±${litres(d.m).toFixed(0)} liter hari ini, ±${gbp(fuel(d.m))}.</p></div>`}
@@ -676,7 +684,7 @@ const HI=["Premier Inn Inverness East","Gratis untuk tamu","Tanya resepsionis","
 const PKU={
 "2026-12-26":[PK["2026-12-26"][0],PK["2026-12-26"][1],PK["2026-12-27"][1],["Premier Inn Fort William","Gratis untuk tamu","Daftarkan nomor mobil di resepsionis","Premier Inn Fort William PH33 6AN"]],
 "2026-12-27":[PK["2026-12-27"][0],PK["2026-12-28"][0],PK["2026-12-28"][1],HI],
-"2026-12-28":[["John o’ Groats","Cek tarif di lokasi","Parkiran dekat papan, siapkan kartu dan koin","John o' Groats car park"],["Dunnet Head","Gratis","Parkiran kecil dekat mercusuar, jalan B855 sempit","Dunnet Head car park"],["Thurso","Cek papan di lokasi","Dekat pantai atau pusat kota","Thurso beach car park"],HI],
+"2026-12-28":[["John o’ Groats","Gratis","Parkiran dekat papan. Toilet umum ±20p, siapkan koin","John o' Groats car park"],["Dunnet Head","Gratis","Parkiran kecil dekat mercusuar, jalan B855 sempit","Dunnet Head Viewpoint"],["Thurso","Cek papan di lokasi","Dekat pantai atau pusat kota","Thurso beach car park"],HI],
 "2026-12-29":[["Fort George","Gratis","Parkiran di depan benteng","Fort George Ardersier IV2 7TD"],...PK["2026-12-29"]],
 "2026-12-30":[PK["2026-12-30"][0],PK["2026-12-30"][1],["Aviemore, Grampian Road","4 jam £3","Dekat pusat kota","Grampian Road car park Aviemore"],HI],
 "2026-12-31":PK["2026-12-31"]};
@@ -693,7 +701,7 @@ function fillTiket(){
 function fillDrawer(){
  const Rt=R(),ds=Rt.days;
  fillTugas();fillTiket();
- $("p-foto").innerHTML=`<p class="note">Urut sesuai hari. Sebagian foto diambil di musim lain, jadi warnanya bisa beda dengan Desember.</p>`+ds.map(d=>`<h5>${esc(dlong(d.d))}</h5><div class="phg">${d.ph.flatMap(k=>PH[k].map(x=>phFig(k,x))).join("")}</div>`).join("");
+ $("p-foto").innerHTML=`<p class="note">Urut sesuai hari. Sebagian foto diambil di musim lain, jadi warnanya bisa beda dengan Desember.</p>`+ds.map(d=>`<h5>${esc(dlong(d.d))}</h5><div class="phg">${phList(d).map(([k,x])=>phFig(k,x)).join("")}</div>`).join("");
  const cat=[["Hotel",ds.reduce((s,x)=>s+x.c[0],0)],["Makan",ds.reduce((s,x)=>s+food(x),0)],["BBM",ds.reduce((s,x)=>s+fuel(x.m),0)],["Tiket",ds.reduce((s,x)=>s+x.c[3],0)],["Parkir",ds.reduce((s,x)=>s+x.c[2],0)],["Cadangan",RES]];
  const mx=Math.max(...cat.map(c=>c[1])),t=total(Rt);
  $("p-uang").innerHTML=`<div class="big">${gbp(t)}</div><p class="note">${esc(Rt.name)} · sisa ${gbp(1500-t)} dari batas £1.500</p><div class="rows">${cat.map(([n,v])=>`<div class="row"><span>${n}</span><div><i style="width:${v/mx*100}%"></i></div><b>${gbp(v)}</b></div>`).join("")}</div><p class="note">Hotel memakai harga kamar keluarga Premier Inn${st.route==="gb"?" dan kamar triple Tailrace Inn":""} per ${Rt.cek||"20 Des 2026"}. BBM: diesel ${MPG} mpg, £${PPL.toFixed(2).replace(".",",")} per liter. Makan mengikuti pilihanmu di tiap hari.${st.route==="ut"?" Tiket castle dihitung sebagai member Historic Scotland, hanya tiket anak £12. Bukan member: tambah £48.":""}</p>`;
@@ -712,6 +720,7 @@ document.querySelectorAll(".quick [data-tab]").forEach(b=>b.addEventListener("cl
 function drawUrgent(){const hot=R().book.filter(b=>b[2]);$("urgent").innerHTML=`<div><b>${hot.length} hal harus dipesan sekarang</b><span>${hot.map(b=>esc(b[0].split(",")[0])).join(" · ")}. Sisa kamar tinggal sedikit.</span></div><button class="btn r s" id="urgGo">Lihat</button>`;$("urgGo").addEventListener("click",()=>openDrawer("pesan"))}
 
 /* ---------- wire ---------- */
+document.addEventListener("error",e=>{const i=e.target;if(i.tagName==="IMG"){const p=document.createElement("p");p.className="note";p.textContent="Foto belum bisa dimuat. Coba lagi saat ada sinyal.";i.replaceWith(p)}},true);
 $("openDrawer").addEventListener("click",()=>openDrawer("pesan"));
 $("closeDrawer").addEventListener("click",closeAll);
 $("veil").addEventListener("click",closeAll);
