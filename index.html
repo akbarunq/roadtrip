@@ -269,6 +269,7 @@ h5{font-size:17px;margin:20px 0 4px}
  <div id="p-bbm" hidden></div>
  <div id="p-sos" hidden></div>
  <div id="p-bawa" hidden></div>
+<p class="note" id="ver" style="margin-top:16px">Versi 12 · 23 Des 2026</p>
 </aside>
 
 <script>
@@ -752,6 +753,6 @@ hideBtn();runMask();
 addEventListener("claude:export",e=>e.detail.setRows("#days",R().days.map((x,i)=>({Hari:i+1,Tanggal:dlong(x.d),Rencana:x.t,Mil:x.m,Nyetir:x.h,Tidur:x.s,Jadwal:x.tl.map(([t,s])=>t+" "+s).join("; "),"Kalau berubah":x.b,"Misi anak":x.k,Biaya:gbp(dayCost(x))}))));
 }
 </script>
-<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
+<script>if("serviceWorker" in navigator){const had=!!navigator.serviceWorker.controller;let done=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!done){done=true;location.reload()}});addEventListener("load",()=>navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{}))};</script>
 </body>
 </html>
