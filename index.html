@@ -217,7 +217,7 @@ h5{font-size:17px;margin:20px 0 4px}
  </div>
 
  <div class="urgent" id="urgent"></div>
- <div class="quick"><button class="chipb" data-tab="tugas">✅ Tugas kami</button><button class="chipb" data-tab="bbm">⛽ Isi diesel</button><button class="chipb" data-tab="uang">£ Anggaran</button><button class="chipb sos" data-tab="sos">Darurat 999</button><button class="chipb" id="hideP" aria-pressed="false">Sembunyikan harga</button></div>
+ <div class="quick"><button class="chipb" data-tab="tugas">✅ Tugas kami</button><button class="chipb" data-tab="tiket">🎟️ Tiket dan parkir</button><button class="chipb" data-tab="bbm">⛽ Isi diesel</button><button class="chipb" data-tab="uang">£ Anggaran</button><button class="chipb sos" data-tab="sos">Darurat 999</button><button class="chipb" id="hideP" aria-pressed="false">Sembunyikan harga</button></div>
 
  <h2>Pilih rute</h2>
  <p class="lead">Tiga konsep yang muat di anggaran £1.000–1.500. Ketuk untuk mengganti peta dan jadwal.</p>
@@ -255,14 +255,16 @@ h5{font-size:17px;margin:20px 0 4px}
  <div class="dh"><h3 id="drT">Menu</h3><button class="icon" id="closeDrawer" aria-label="Tutup"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
  <div class="tabs" role="tablist">
   <button role="tab" id="t-pesan" aria-selected="true">Pesan</button>
-  <button role="tab" id="t-tugas" aria-selected="false">Tugas</button>
+  <button role="tab" id="t-tiket" aria-selected="false">Tiket dan parkir</button>
+ <button role="tab" id="t-tugas" aria-selected="false">Tugas</button>
   <button role="tab" id="t-uang" aria-selected="false">Anggaran</button>
   <button role="tab" id="t-bbm" aria-selected="false">BBM</button>
   <button role="tab" id="t-sos" aria-selected="false">Darurat</button>
   <button role="tab" id="t-bawa" aria-selected="false">Bawa</button>
  </div>
  <div id="p-pesan"></div>
- <div id="p-tugas" hidden></div>
+ <div id="p-tiket" hidden></div>
+<div id="p-tugas" hidden></div>
  <div id="p-uang" hidden></div>
  <div id="p-bbm" hidden></div>
  <div id="p-sos" hidden></div>
@@ -348,27 +350,27 @@ const ROUTES={
   view:[54,78,148,192],
   fr:["Isi penuh di Glasgow paling lambat 24 Des sore. 25 Des hampir semua SPBU tutup, dan 26 Des jam bukanya bisa lebih pendek.","Isi lagi di Inverness 28 Des. Itu cukup sampai pulang."],
   days:[
-   {d:"2026-12-26",t:"Main salju di Glencoe Mountain Resort",r:["gla","tyn","gmr","glc","kin"],m:94,h:"2½ jam",s:"Tailrace Inn Kinlochleven",c:[70,30,0,55],tip:{d1:"Menu pub di restoran penginapan"},
+   {d:"2026-12-26",t:"Main salju di Glencoe Mountain Resort",r:["gla","tyn","gmr","glc","kin"],m:94,h:"2½ jam",s:"Tailrace Inn Kinlochleven",c:[70,30,2,55],tip:{d1:"Menu pub di restoran penginapan"},
     tl:[["08.00","Berangkat dari Glasgow lewat A82. Cek dulu info angin dan salju di situs Glencoe Mountain"],["09.20","Istirahat dan toilet di Green Welly Stop, Tyndrum"],["10.15","Glencoe Mountain Resort: naik chairlift ke Plateau, main sledge. Sledge gratis dengan tiket chairlift pulang-pergi"],["12.45","Makan hangat di kafe resort"],["13.45","Foto Three Sisters dari lay-by resmi"],["15.00","Check-in Tailrace Inn di Kinlochleven, sebelum gelap. Tanya jam tutup dapur dan minta kamar yang tenang"]],
     b:"Chairlift berhenti karena angin: foto Three Sisters, langsung ke Kinlochleven, lalu coba lagi besok pagi. Tidak ada salju: chairlift tetap bisa untuk lihat pemandangan.",k:"Beri nama sledge kita, lalu hitung berapa kali meluncur.",
     lg:[[57,"1 j 20 m"],[17,"25 m"],[8,"15 m"],[12,"25 m"]],f:[["gw"],"Berangkat dengan tangki penuh dari Glasgow. Kalau perlu, top-up di Tyndrum, karena sesudah itu SPBU jarang."],
     w:["Kafe Glencoe Mountain Resort","Restoran Tailrace Inn. Bawa bekal cadangan, dapur bisa tutup lebih awal"]},
-   {d:"2026-12-27",t:"Danau, desa Glencoe dan air terjun",r:["kin","gvc","loc","kin"],m:18,h:"¾ jam",s:"Tailrace Inn Kinlochleven",c:[70,30,4,0],tip:{b1:"Di restoran penginapan, tidak termasuk harga kamar",d1:"Menu pub di restoran penginapan"},
+   {d:"2026-12-27",t:"Danau, desa Glencoe dan air terjun",r:["kin","gvc","loc","kin"],m:18,h:"¾ jam",s:"Tailrace Inn Kinlochleven",c:[70,30,7,0],tip:{b1:"Di restoran penginapan, tidak termasuk harga kamar",d1:"Menu pub di restoran penginapan"},
     tl:[["09.45","Berangkat ke Glencoe lewat B863 di tepi Loch Leven"],["10.15","Glencoe Visitor Centre: pameran, rumah turf dan kafe. Buka 09.30–16.00"],["11.45","Glencoe Lochan: jalan keliling danau di Lochan Trail, 1 mil, datar, ±30 menit"],["13.00","Makan siang di desa Glencoe atau kafe visitor centre"],["14.15","Air terjun Grey Mare’s Tail di Kinlochleven: jalan 10–15 menit dari parkiran gereja St Paul’s. Berhenti di titik pandang, jangan lanjut ke papan di dekat air"],["15.15","Kembali ke penginapan sebelum gelap, sore santai"]],
     b:"Kemarin chairlift tutup: pagi ini ke Glencoe Mountain Resort dulu, Lochan dilewati. Hujan deras atau jalan setapak beku: visitor centre saja, air terjun dilewati.",k:"Cari pantulan gunung di air Glencoe Lochan dan foto dua-duanya.",
     lg:[[8,"20 m"],[2,"10 m"],[8,"20 m"]],f:[[],"Tidak perlu isi, hari ini hanya ±18 mil. Isi berikutnya bisa di Fort William besok pagi."],
     w:["Highland Coo Café di Glencoe Visitor Centre","Restoran Tailrace Inn"]},
-   {d:"2026-12-28",t:"Viaduct Glenfinnan dan Loch Ness",r:["kin","fw","gfn","fw","fa","inv"],m:126,h:"3¼ jam",s:"Premier Inn Inverness East",c:[70,30,9,0],tip:{b1:"Di restoran penginapan, tidak termasuk harga kamar"},
+   {d:"2026-12-28",t:"Viaduct Glenfinnan dan Loch Ness",r:["kin","fw","gfn","fw","fa","inv"],m:126,h:"3¼ jam",s:"Premier Inn Inverness East",c:[70,30,8,0],tip:{b1:"Di restoran penginapan, tidak termasuk harga kamar"},
     tl:[["08.30","Check-out, lewat Fort William lalu ke barat di A830"],["09.40","Glenfinnan: jalur pendek ke titik pandang viaduct, lalu Loch Shiel. Visitor centre buka 09.30–16.00"],["10.45","Balik lewat Fort William, lanjut A82 menyusuri Great Glen. Kalau sempat, berhenti 15 menit di Neptune’s Staircase, Banavie"],["12.30","Fort Augustus: makan, pintu kanal, tepi Loch Ness"],["15.30","Tiba di Inverness dan check-in sebelum gelap"]],
     b:"Telat atau hujan deras: lewati Glenfinnan, langsung ke Fort Augustus. Hari ini libur pengganti Boxing Day, jadi sebagian kafe bisa tutup.",k:"Cari Nessie! Foto apa pun yang muncul di permukaan Loch Ness.",
     lg:[[22,"40 m"],[17,"25 m"],[17,"25 m"],[32,"45 m"],[38,"55 m"]],f:[["mfw","tinv"],"Top-up di Fort William kalau tangki di bawah setengah. Isi penuh di Inverness sore ini. Cukup sampai pulang ke Glasgow."],
     w:["Kafe atau pub dekat kanal Fort Augustus","Dekat hotel Inverness East"]},
-   {d:"2026-12-29",t:"Urquhart Castle dan kota Inverness",r:["inv","urq","inv"],m:36,h:"1 jam",s:"Premier Inn Inverness East",c:[69,30,0,35],
+   {d:"2026-12-29",t:"Urquhart Castle dan kota Inverness",r:["inv","urq","inv"],m:36,h:"1 jam",s:"Premier Inn Inverness East",c:[69,30,3,35],
     tl:[["09.00","Keluar hotel lewat A82"],["09.30","Urquhart Castle di tepi Loch Ness. Tiket dan parkir dipesan online"],["11.45","Kembali ke Inverness, makan siang di pusat kota"],["13.00","Jalan di tepi River Ness dan taman Inverness Castle, gratis"],["14.00","Opsional: Inverness Castle Experience, tiket keluarga £44, belum masuk anggaran"],["15.30","Mulai gelap, kembali ke hotel"]],
     b:"Hujan atau angin: tukar urutannya, ke Inverness Castle Experience dulu karena di dalam ruangan. Urquhart terakhir masuk 15.30.",k:"Jadi penjaga castle: temukan menara tertinggi Urquhart.",
     lg:[[18,"25 m"],[18,"30 m"]],f:[[],"Tidak perlu isi. Tangki masih penuh dari kemarin."],
     w:["Kafe di pusat kota Inverness","Dekat hotel Inverness East"]},
-   {d:"2026-12-30",t:"Rusa kutub dan Aviemore",r:["inv","rein","avi"],m:47,h:"1¼ jam",s:"Premier Inn Aviemore",c:[126,30,5,19],
+   {d:"2026-12-30",t:"Rusa kutub dan Aviemore",r:["inv","rein","avi"],m:47,h:"1¼ jam",s:"Premier Inn Aviemore",c:[126,30,6,19],
     tl:[["09.30","Dari Inverness ke Glenmore lewat A9"],["10.45","Paddock Cairngorm Reindeer Centre: lihat rusa kutub dari dekat dan pameran. Buka 10.00–16.00"],["12.00","Jalan di pantai Loch Morlich, ±5 menit dari paddock"],["13.15","Makan siang di Aviemore, lalu jalan di pusat kotanya"],["15.00","Check-in Aviemore"]],
     b:"Hill trip ke kawanan rusa kutub sudah habis per 23 Des. Daftar waitlist kalau mau, dan paddock jadi pegangan. Salju tebal di A9: berangkat lebih siang.",k:"Kenalan dengan satu rusa kutub dan catat namanya.",
     lg:[[40,"55 m"],[7,"15 m"]],f:[[],"Tidak perlu isi. Tangki masih cukup dari Inverness."],
@@ -382,8 +384,8 @@ const ROUTES={
    ["Rusa kutub, paddock 30 Des 10.30","£19 (2 dewasa + 1 anak) · sering habis saat libur Natal",1,"https://www.cairngormreindeer.co.uk/paddocks/"],
    ["Aviemore, 30 Des","Semi-Flex £126 · sisa 5 kamar",0,"https://www.premierinn.com/gb/en/hotels/scotland/highland/aviemore/aviemore.html?ARRdd=30&ARRmm=12&ARRyyyy=2026&NIGHTS=1&ROOMS=1&ADULT1=2&CHILD1=1&COT1=0&INTTYP1=FAM"],
    ["Inverness East, 28–30 Des (2 malam)","Semi-Flex £139",0,"https://www.premierinn.com/gb/en/hotels/scotland/highland/inverness/inverness-east.html?ARRdd=28&ARRmm=12&ARRyyyy=2026&NIGHTS=2&ROOMS=1&ADULT1=2&CHILD1=1&COT1=0&INTTYP1=FAM"],
-   ["Tiket Glencoe Mountain, chairlift dan sledging 26 Des","£55 (2 dewasa + 1 anak) · beli pagi itu setelah cek angin, bisa juga di loket",0,"https://glencoe.axess.shop/en/Products/Tickets/"],
-   ["Urquhart Castle, 29 Des 09.30","£35 · centang parkir saat checkout",0,"https://www.historicenvironment.scot/visit/all/urquhart-castle/plan-your-visit/"]]}
+   ["Tiket Glencoe Mountain, chairlift dan sledging 26 Des","£55 (di bawah 5 tahun £5) · beli pagi itu setelah cek angin, bisa juga di loket",0,"https://glencoe.axess.shop/en/Products/Tickets/"],
+   ["Urquhart Castle, 29 Des 09.30","£35 (anak 7–15 £7) · centang parkir saat checkout",0,"https://www.historicenvironment.scot/visit/all/urquhart-castle/plan-your-visit/"]]}
 };
 const NOTE={"2026-12-26": {"t": ["Hujan di lembah, 5–8°C. Di puncak gunung diperkirakan salju lebat pagi hari, tapi embusan angin bisa 55 mph.", "Resort buka 09.00, chairlift dan sledging tergantung angin dan salju. Per 23 Des area sledging masih tutup.", "Lampu lalu lintas sementara di A82 dekat Kingshouse. Siapkan tambahan ±10 menit.", "Visitor centre Glencoe tutup hari ini."], "l": [["Tiket Glencoe", "https://glencoe.axess.shop/en/Products/Tickets/"], ["Laporan salju", "https://www.glencoemountain.co.uk/snow-report/"], ["Jalan A82", "https://www.traffic.gov.scot/traffic-information/incidents"]]}, "2026-12-27": {"t": ["Hujan, 11–12°C, embusan sampai 38 mph di Kinlochleven. Pakai jaket tahan air.", "Visitor centre dan kafe Glencoe buka 09.30–16.00.", "Sungai bisa tinggi setelah hujan: jalur air terjun dilewati kalau licin atau tergenang."], "l": [["Peringatan banjir", "https://scottishfloodforecast.sepa.org.uk/public"]]}, "2026-12-28": {"t": ["Hujan ringan, 8–10°C, embusan ±35 mph.", "Ada lampu lalu lintas sementara di Onich, Loch Lochy, Grotaig, Drumnadrochit dan Dochgarroch. Siapkan tambahan ±30 menit.", "Glenfinnan buka 09.30–16.00. Kafe dekat viaduct tutup, pakai kafe di visitor centre."], "l": [["Pekerjaan jalan", "https://www.traffic.gov.scot/traffic-information/roadworks"]]}, "2026-12-29": {"t": ["Hujan, 7°C, terasa 3°C.", "Urquhart Castle buka 09.30–16.30, masuk terakhir 15.30.", "Inverness Castle Experience buka 10.00–18.00, masuk terakhir 16.00. Cocok kalau hujan."], "l": []}, "2026-12-30": {"t": ["Hujan bercampur salju, 4–5°C. Jalan bisa licin pagi hari.", "Paddock rusa kutub buka 10.00–16.00. Slot 10.30 masih ada per 23 Des."], "l": [["Pesan paddock", "https://www.cairngormreindeer.co.uk/paddocks/"]]}, "2026-12-31": {"t": ["Dingin, 2–4°C, ada peluang salju ringan di Aviemore. Cek gerbang salju A9 sebelum berangkat.", "Pitlochry Dam biasanya buka Rabu–Minggu 10.00–16.30. Jam khusus 31 Des belum ada, telepon 01796 484111."], "l": [["Gerbang salju", "https://www.traffic.gov.scot/traffic-information/snowgates"]]}};
 ROUTES.gb.days.forEach(d=>d.n=NOTE[d.d]);
@@ -430,24 +432,24 @@ const INFO={
  glc:"Lay-by resmi Three Sisters di A82, gratis, tanpa toilet. Toilet terdekat di desa Glencoe.",
  fw:"Parkir hotel gratis setelah nomor mobil didaftarkan. Toilet umum di pusat kota.",
  gfn:"Parkir £5. Visitor centre, kafe dan toilet tutup 24–26 Des, buka lagi 27–30 Des. Saat tutup, toilet luar £1.",
- fa:"Parkir berbayar di pusat desa, toilet umum dekat pintu kanal.",
+ fa:"The Riggs, A82, PH32 4DD: 30 menit gratis, 4 jam £3. Toilet umum dekat pintu kanal.",
  urq:"Parkir hanya dijamin kalau dipesan online bareng tiket. Toilet dan kafe di visitor centre.",
  inv:"Parkir hotel gratis.",
  dor:"Parkir pantai gratis, toilet umum dekat pantai.",
  thu:"Parkir hotel gratis.",
  dun:"Parkir gratis di mercusuar, tanpa toilet. Toilet terdekat di Dunnet Bay.",
  jog:"Parkir gratis, toilet umum dan kafe dekat papan.",
- rein:"Parkir di Reindeer Centre Glenmore (±£5). Toilet di centre.",
+ rein:"Parkiran kecil di seberang Reindeer Centre, berbayar. Tidak ada toilet di centre, toilet umum ±200 m dekat halte bus.",
  avi:"Parkir hotel gratis.",
- pit:"Parkir berbayar di pusat kota, toilet umum.",
+ pit:"Pitlochry Dam: parkir maks 2 jam. Pusat kota: 1 jam £1,50, 2 jam £2,50. Toilet umum di kota.",
  per:"Lewat saja. Istirahat di services terdekat.",
  edi:"Lewat bypass A720, tidak masuk kota.",
  ncl:"Parkir hotel di Q-Park Stowell Street, berbayar.",
  hex:"Lewat saja, toilet di pusat kota.",
  liv:"Parkir hotel £6 per malam.",
- gmr:"Parkir di resort. Toilet dan kafe di bawah, dekat parkiran. Chairlift buka 09.00, naik terakhir 15.45.",
+ gmr:"Parkir di resort ±£2, cek papan. Toilet dan kafe di bawah, dekat parkiran. Chairlift buka 09.00, naik terakhir 15.45.",
  gvc:"Parkir £4. Toilet dan Highland Coo Café buka 09.30–16.00.",
- loc:"Parkiran kecil setelah jembatan di ujung desa, cek papan tarif. Toilet terdekat di desa Glencoe.",
+ loc:"Parkiran kecil setelah jembatan di ujung desa: 1 jam £1, seharian £3, kartu atau RingGo. Toilet terdekat di desa Glencoe.",
  teb:"Tebay Services: parkir gratis, toilet, SPBU, farm shop.",
  kin:"Parkir penginapan gratis. Jalan B863 di tepi loch sempit dan berkelok, pelan saja saat gelap atau beku."
 };
@@ -633,7 +635,7 @@ const PREP=[
   ["a","Isi diesel penuh"],["a","Cek alur dan tekanan 4 ban, plus kit tambal ban di bawah lantai bagasi"],["a","Cek semua lampu, karet wiper, dan isi screenwash tahan beku"],["a","Taruh scraper, selimut, senter dan kabel charger di mobil"],
   ["i","Belanja bekal: roti, buah, sereal, susu, camilan anak dan isi termos"],["i","Cek obat rutin, obat demam anak dan P3K"],["i","Cek sepatu anti licin, jaket tahan air dan sarung tangan bertiga"]]},
  {t:"Koper dan kamera",g:"25 Des",o:"23 Des malam",x:[
-  ["a","Unduh peta offline Highlands di Google Maps"],["a","Simpan nomor breakdown dan asuransi di HP berdua"],["a","Siapkan tas anak: baju ganti, mainan favorit, camilan, kantong baju basah"],["a","Ceritakan rencana perjalanan ke anak pakai foto tempatnya"],
+  ["a","Unduh peta offline Highlands di Google Maps"],["a","Pasang aplikasi RingGo untuk parkir dan daftarkan mobil"],["a","Simpan nomor breakdown dan asuransi di HP berdua"],["a","Siapkan tas anak: baju ganti, mainan favorit, camilan, kantong baju basah"],["a","Ceritakan rencana perjalanan ke anak pakai foto tempatnya"],
   ["i","Packing baju, satu kantong per orang"],["i","Isi baterai HP dan kamera, kosongkan memori, siapkan power bank"],["i","Foto persiapan: bagasi terbuka, bekal di meja, tangan mengerok es"],["i","Rekam layar web app untuk reel, harga disembunyikan dulu"]]},
  {t:"Pagi berangkat",g:"26 Des",o:"24 Des",x:[
   ["a","Kerok es di kaca, cek peringatan cuaca dan kondisi jalan"],["a","Muat koper, pasang anak di child seat"],
@@ -683,10 +685,33 @@ function fillTugas(){
  $("p-tugas").querySelectorAll("[data-day]").forEach(b=>b.addEventListener("click",()=>{closeAll();setSel(+b.dataset.day);openSheet()}));
 }
 
+/* ---------- tiket dan parkir ---------- */
+const TK=[
+ ["Paddock rusa kutub","30 Des, 10.30","Dewasa £6,83, anak 3–16 £5,77, 0–2 tahun gratis. Total ±£19.","Pesan online sekarang","https://www.cairngormreindeer.co.uk/paddocks/",1],
+ ["Urquhart Castle","29 Des, 09.30","Dewasa £14 online atau £16 di loket, anak 7–15 £7. Total £35. Kalau habis online, di loket juga tidak dijual.","Pesan online sekarang, centang parkir","https://www.historicenvironment.scot/visit/all/urquhart-castle/plan-your-visit/",1],
+ ["Glencoe Mountain, chairlift","26 Des, dari 09.00","Dewasa £20, di bawah 16 tahun £15, di bawah 5 tahun £5. Total £55. Sledge gratis.","Beli pagi itu setelah cek angin","https://glencoe.axess.shop/en/Products/Tickets/",0],
+ ["Inverness Castle Experience","29 Des, opsional","Keluarga 2 dewasa + 1 anak £44 online atau £50 di tempat. Di bawah 5 tahun gratis, tetap perlu tiket.","Beli kalau hujan","https://invernesscastle.scot/visit/ticket-prices",0],
+ ["Naik Monumen Glenfinnan","28 Des, opsional","Keluarga £13. Buka 10.00–12.00 dan 14.00–16.00. Melihat viaduct dan Loch Shiel gratis.","Beli di visitor centre","https://www.nts.org.uk/visit/places/glenfinnan-monument/planning-your-visit",0]];
+const TFREE="Gratis: visitor centre Glencoe, Glencoe Lochan, air terjun Grey Mare’s Tail, Fort Augustus, Loch Morlich, bendungan Pitlochry.";
+const PK={
+"2026-12-26":[["Glencoe Mountain Resort","±£2 per hari, cek papan","Bayar di tempat","Glencoe Mountain Resort PH49 4HZ"],["Lay-by Three Sisters, A82","Gratis","Hanya di lay-by resmi","Three Sisters viewpoint Glencoe"],["Tailrace Inn","Gratis untuk tamu","Parkir pribadi","Tailrace Inn Kinlochleven PH50 4QH"]],
+"2026-12-27":[["Glencoe Visitor Centre","£4","Di lokasi","Glencoe Visitor Centre PH49 4HX"],["Glencoe Lochan","1 jam £1, seharian £3","Kartu atau RingGo","Glencoe Lochan car park PH49 4HT"],["Grey Mare’s, Wades Road","Berbayar, tarif belum pasti","Cek papan, atau jalan kaki dari penginapan","Grey Mare's Tail car park Kinlochleven PH50 4QT"]],
+"2026-12-28":[["Glenfinnan","£5","Kalau penuh, pakai parkiran komunitas di sebelahnya. Jangan parkir di pinggir jalan","Glenfinnan Monument"],["Fort Augustus, The Riggs","30 menit gratis, 4 jam £3","RingGo 23457. Papan musim dingin bisa beda, cek dulu","The Riggs car park Fort Augustus PH32 4DD"],["Premier Inn Inverness East","Gratis untuk tamu","Tanya resepsionis","Premier Inn Inverness East IV2 3BW"]],
+"2026-12-29":[["Urquhart Castle","Gratis, tapi harus dipesan","Tambahkan parkir saat beli tiket","Urquhart Castle"],["Inverness, Cathedral","4 jam £3","RingGo 23453, dekat sungai dan castle","Cathedral car park Bishops Road Inverness IV3 5SB"],["Cadangan: Rose Street","2 jam £3, 4 jam £3,50","Bayar saat keluar, tunai atau kartu. Tinggi maks 2,03 m","Rose Street multi storey car park Inverness IV1 1NQ"]],
+"2026-12-30":[["Cairngorm Reindeer Centre","Berbayar, tarif belum pasti","Parkiran kecil di seberang centre, datang lebih awal","Cairngorm Reindeer Centre"],["Pantai Loch Morlich","1 jam £2, 3 jam £3, seharian £5","RingGo 53304","Loch Morlich beach car park"],["Premier Inn Aviemore","Gratis untuk tamu","Dari sini jalan kaki ke pusat kota. Cadangan: Grampian Road, 4 jam £3","Premier Inn Aviemore PH22 1PX"]],
+"2026-12-31":[["Pitlochry Dam","Maks 2 jam","Cek papan di lokasi","Pitlochry Dam Visitor Centre PH16 5AP"],["Pusat kota Pitlochry","1 jam £1,50, 2 jam £2,50","15 menit pertama gratis, Senin–Sabtu 08.00–18.00","Atholl Road car park Pitlochry"]]};
+function fillTiket(){
+ const Rt=R(),gb=st.route==="gb",row=(n,x,btn)=>`<li><span>${esc(n)}${x}</span>${btn}</li>`;
+ const tk=gb?TK.map(([n,w,x,c,u,h])=>row(n,`<small>${esc(w)}</small><small>${esc(x)}</small><small class="${h?"hot":""}">${esc(c)}</small>`,`<a class="btn o" href="${esc(u)}">Beli</a>`)):Rt.book.filter(b=>!/premierinn|booking\.com/.test(b[3])).map(([n,x,h,u])=>row(n,`<small class="${h?"hot":""}">${esc(x)}</small>`,`<a class="btn o" href="${esc(u)}">Beli</a>`));
+ const pk=Rt.days.map(d=>{const L=gb?PK[d.d]||[]:[...new Set(d.r)].filter(k=>INFO[k]).map(k=>[PL[k][2],"",INFO[k],MQ[k]]);return `<h5>${esc(dlong(d.d))}</h5><ul class="fuel">${L.map(([n,p,x,q])=>`<li><span>${esc(n)}${p?`<small><b>${esc(p)}</b></small>`:""}<small>${esc(x)}</small></span><a class="btn o s" href="${esc(gq(q))}">Arah</a></li>`).join("")}</ul>`}).join("");
+ $("p-tiket").innerHTML=`<h5>Tiket masuk</h5><p class="note">${gb?"Total untuk 2 dewasa + 1 anak usia 7–15, dicek 23 Des. Harga berubah kalau anak lebih kecil.":"Harga untuk 2 dewasa + 1 anak."}</p><ul class="bk">${tk.join("")}</ul>${gb?`<p class="note">${esc(TFREE)}</p>`:""}
+ <h5>Parkir per hari</h5><p class="note">Pasang aplikasi RingGo dan daftarkan mobil sebelum berangkat. Bawa juga kartu dan koin, karena sinyal bisa hilang.</p>${pk}`;
+}
+
 /* ---------- drawer ---------- */
 function fillDrawer(){
  const Rt=R(),ds=Rt.days;
- fillTugas();
+ fillTugas();fillTiket();
  const cat=[["Hotel",ds.reduce((s,x)=>s+x.c[0],0)],["Makan",ds.reduce((s,x)=>s+food(x),0)],["BBM",ds.reduce((s,x)=>s+fuel(x.m),0)],["Tiket",ds.reduce((s,x)=>s+x.c[3],0)],["Parkir",ds.reduce((s,x)=>s+x.c[2],0)],["Cadangan",RES]];
  const mx=Math.max(...cat.map(c=>c[1])),t=total(Rt);
  $("p-uang").innerHTML=`<div class="big">${gbp(t)}</div><p class="note">${esc(Rt.name)} · sisa ${gbp(1500-t)} dari batas £1.500</p><div class="rows">${cat.map(([n,v])=>`<div class="row"><span>${n}</span><div><i style="width:${v/mx*100}%"></i></div><b>${gbp(v)}</b></div>`).join("")}</div><p class="note">Hotel memakai harga kamar keluarga Premier Inn${st.route==="gb"?" dan kamar triple Tailrace Inn":""} per ${Rt.cek||"20 Des 2026"}. BBM: diesel ${MPG} mpg, £${PPL.toFixed(2).replace(".",",")} per liter. Makan mengikuti pilihanmu di tiap hari.</p>`;
@@ -698,7 +723,7 @@ function fillDrawer(){
  $("p-bawa").innerHTML=`<ul class="ck">${PACK.map((t,i)=>`<li><label><input type="checkbox" id="pk${i}"${st.pack["pk"+i]?" checked":""}><span>${esc(st.route==="gb"?t.replace("untuk 25 Des","untuk di jalan"):t)}</span></label></li>`).join("")}</ul><div class="links"><a class="btn o" href="https://weather.metoffice.gov.uk/warnings-and-advice/uk-warnings">Peringatan cuaca</a><a class="btn o" href="https://www.traffic.gov.scot/">Traffic Scotland</a><a class="btn o" href="https://www.traffic.gov.scot/winter-driving">Nyetir musim dingin</a></div>`;
  $("p-bawa").querySelectorAll("input").forEach(c=>c.addEventListener("change",()=>{st.pack[c.id]=c.checked;save()}));
 }
-const TABS=["pesan","tugas","uang","bbm","sos","bawa"];
+const TABS=["pesan","tiket","tugas","uang","bbm","sos","bawa"];
 function showTab(k){TABS.forEach(j=>{$("t-"+j).setAttribute("aria-selected",j===k);$("p-"+j).hidden=j!==k});$("drawer").scrollTop=0}
 TABS.forEach(k=>$("t-"+k).addEventListener("click",()=>showTab(k)));
 document.querySelectorAll(".quick [data-tab]").forEach(b=>b.addEventListener("click",()=>openDrawer(b.dataset.tab)));
