@@ -13,7 +13,7 @@ const cur = fs.existsSync(FILE) ? JSON.parse(fs.readFileSync(FILE, "utf8")) : {d
 const patch = JSON.parse(fs.readFileSync(process.argv[2], "utf8"));
 const err = [], done = [];
 for (const [r, days] of Object.entries(patch)) {
-  if (!["ut", "gb"].includes(r)) { err.push(`rute tidak dikenal: ${r}`); continue; }
+  if (!["ut", "gb", "pp"].includes(r)) { err.push(`rute tidak dikenal: ${r}`); continue; }
   for (const [d, parts] of Object.entries(days)) {
     if (!DAYS.includes(d)) { err.push(`tanggal tidak dikenal: ${d}`); continue; }
     if (d < now.slice(0, 10)) { err.push(`${r} ${d}: hari sudah lewat`); continue; }
