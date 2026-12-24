@@ -278,7 +278,7 @@ h5{font-size:17px;margin:20px 0 4px}
  <div id="p-bbm" hidden></div>
  <div id="p-sos" hidden></div>
  <div id="p-bawa" hidden></div>
-<p class="note" id="ver" style="margin-top:16px">Versi 15 · 23 Des 2026</p>
+<p class="note" id="ver" style="margin-top:16px">Versi 16 · 24 Des 2026</p>
 </aside>
 
 <script>
@@ -628,47 +628,47 @@ function closeAll(){$("sheet").classList.remove("open");$("drawer").classList.re
 
 /* ---------- pembagian tugas ---------- */
 const WHO={a:"Ayah",i:"Ibu",b:"Berdua"};
-const ROLE=[["a","Nyetir dan mobil. Di luar mobil, pegang anak: digandeng di parkiran, tepi air, jalan licin dan area sledge."],
- ["i","Dokumentasi foto dan video. Di dalam mobil, urus navigasi, camilan dan anak. Di lokasi, urus tiket di loket."]];
+const ROLE=[["a","Nyetir, mobil, tiket, pemesanan, parkir dan cek kondisi. Di luar mobil, pegang anak: digandeng di parkiran, tepi air, jalan licin dan area sledge."],
+ ["i","Fokus dua hal: packing dan dokumentasi foto serta video."]];
 const PREP=[
  {t:"Pesan dan sepakati",g:"23 Des malam",x:[["b","Sepakati rute dan tanggal berangkat"]],book:1},
  {t:"Mobil dan belanja",g:"24 Des",x:[
   ["a","Isi diesel penuh"],["a","Cek alur dan tekanan 4 ban, plus kit tambal ban di bawah lantai bagasi"],["a","Cek semua lampu, karet wiper, dan isi screenwash tahan beku"],["a","Taruh scraper, selimut, senter dan kabel charger di mobil"],
-  ["i","Belanja bekal: roti, buah, sereal, susu, camilan anak dan isi termos"],["i","Cek obat rutin, obat demam anak dan P3K"],["i","Cek sepatu anti licin, jaket tahan air dan sarung tangan bertiga"]]},
+  ["a","Belanja bekal: roti, buah, sereal, susu, camilan anak dan isi termos"],["i","Kemas obat rutin, obat demam anak dan P3K"],["i","Kemas sepatu anti licin, jaket tahan air dan sarung tangan bertiga"]]},
  {t:"Koper dan kamera",g:"25 Des",x:[
-  ["a","Unduh peta offline Highlands di Google Maps"],["a","Pasang aplikasi RingGo untuk parkir dan daftarkan mobil"],["a","Simpan nomor breakdown dan asuransi di HP berdua"],["a","Siapkan tas anak: baju ganti, mainan favorit, camilan, kantong baju basah"],["a","Ceritakan rencana perjalanan ke anak pakai foto tempatnya"],
+  ["a","Unduh peta offline Highlands di Google Maps"],["a","Pasang aplikasi RingGo untuk parkir dan daftarkan mobil"],["a","Simpan nomor breakdown dan asuransi di HP berdua"],["i","Siapkan tas anak: baju ganti, mainan favorit, camilan, kantong baju basah"],["a","Ceritakan rencana perjalanan ke anak pakai foto tempatnya"],
   ["i","Packing baju, satu kantong per orang"],["i","Isi baterai HP dan kamera, kosongkan memori, siapkan power bank"],["i","Foto persiapan: bagasi terbuka, bekal di meja, tangan mengerok es"],["i","Rekam layar web app untuk reel, harga disembunyikan dulu"]]},
  {t:"Pagi berangkat",g:"26 Des",x:[
   ["a","Kerok es di kaca, cek peringatan cuaca dan kondisi jalan"],["a","Muat koper, pasang anak di child seat"],
-  ["i","Siapkan sarapan dan bekal di kursi depan"],["i","Cek kompor, pemanas, jendela dan kunci rumah"],["i","Cek info tujuan pertama: jam buka, angin, tiket"]]}];
+  ["i","Kemas bekal dan taruh di kursi depan"],["a","Cek kompor, pemanas, jendela dan kunci rumah"],["a","Cek info tujuan pertama: jam buka, angin, tiket"],["a","Siapkan sarapan"],["i","Cek semua koper dan tas sudah lengkap"]]}];
 const ROUT=[
- ["Pagi",["Cek mobil, kerok es, muat koper","Pakaikan jaket dan sepatu anak"],["Sarapan, cek barang tertinggal di kamar","Cek jam buka dan tiket hari itu"]],
- ["Di jalan",["Nyetir saja, tidak pegang HP","Istirahat tiap ±2 jam"],["Navigasi dan pantau jam gelap","Camilan dan hiburan anak","Video pendek dari kursi penumpang"]],
- ["Baru sampai",["Parkir dan bayar parkir, anak tunggu di mobil","Turunkan anak, langsung digandeng"],["Tetap di mobil dengan anak sampai parkir beres","Ambil tiket dan tas, siapkan kamera"]],
- ["Di lokasi",["Pegang anak penuh, kerjakan misi anak bareng","Bawa anak ke toilet"],["Foto dan video 10–15 menit pertama","Lalu pegang anak ±10 menit supaya ayah istirahat"]],
- ["Sore",["Check-in, bawa koper, isi diesel","Temani anak main sebentar"],["Mandikan anak, pilih makan malam","Pindahkan foto hari itu, isi baterai"]],
- ["Malam, 10 menit",["Cek cuaca dan jalan besok, putuskan rencana A atau B"],["Catat pengeluaran hari ini","Siapkan baju dan bekal besok"]]];
+ ["Pagi",["Cek mobil, kerok es, muat koper","Sarapan, pakaikan jaket dan sepatu anak","Cek jam buka dan tiket hari itu"],["Kemas koper, cek barang tertinggal di kamar","Siapkan kamera dan baterai"]],
+ ["Di jalan",["Pasang rute di Maps dengan suara sebelum jalan","Nyetir saja, tidak pegang HP","Istirahat tiap ±2 jam, sekalian camilan anak"],["Video pendek dari kursi penumpang","Bantu anak kalau perlu, karena Ayah sedang nyetir"]],
+ ["Baru sampai",["Parkir dan bayar parkir, ambil tiket","Turunkan anak, langsung digandeng"],["Tunggu di mobil dengan anak sampai parkir beres","Siapkan kamera dan tas"]],
+ ["Di lokasi",["Pegang anak penuh, kerjakan misi anak bareng","Bawa anak ke toilet"],["Foto dan video"]],
+ ["Sore",["Check-in, bawa koper, isi diesel","Mandikan anak, pilih makan malam"],["Buka koper, siapkan baju ganti","Pindahkan foto hari itu, isi baterai"]],
+ ["Malam, 10 menit",["Cek cuaca dan jalan besok, putuskan rencana A atau B","Catat pengeluaran, cek tiket besok"],["Siapkan baju dan bekal besok"]]];
 const DEAL=["Kalau gantian pegang anak, ucapkan jelas: “sekarang sama kamu ya”. Jangan saling mengira.","Kalau Ibu sedang memotret, Ayah yang pegang anak. Tidak ada yang memotret sambil menggandeng di tepi air.","Siapa pun boleh membatalkan satu tujuan karena cuaca atau capek, tanpa debat.","Anak capek: satu orang temani di mobil atau kafe, yang lain lihat sebentar, lalu gantian.","Masing-masing dapat ±1 jam bebas selama perjalanan.","Foto tanpa plat nomor dan nomor kamar. Wajah anak dari belakang atau samping saja.","Upload foto lokasi setelah pulang, bukan saat rumah kosong."];
 const JOB={
- "gb2026-12-26":[["Naik chairlift duduk bersama anak, tangan anak selalu dipegang","Main sledge bareng anak dan berhenti sebelum anak kedinginan","Gandeng anak di lay-by Three Sisters, dekat jalan raya"],["Cek status chairlift jam 07.30, sebelum berangkat","Beli tiket chairlift dan ambil sledge","Video anak meluncur dari bawah, 5–10 detik","Foto lebar Three Sisters dengan mobil kecil di pinggir"]],
+ "gb2026-12-26":[["Cek status chairlift jam 07.30, sebelum berangkat","Beli tiket chairlift dan ambil sledge","Naik chairlift duduk bersama anak, tangan anak selalu dipegang","Main sledge bareng anak dan berhenti sebelum anak kedinginan","Gandeng anak di lay-by Three Sisters, dekat jalan raya"],["Video anak meluncur dari bawah, 5–10 detik","Foto lebar Three Sisters dengan mobil kecil di pinggir"]],
  "gb2026-12-27":[["Gandeng anak keliling Lochan, terutama di tepi air","Cari pantulan gunung bareng anak","Gandeng anak di jalur air terjun, licin dan ada tangga"],["Foto pantulan gunung di Glencoe Lochan","Foto rumah turf di visitor centre","Video 5 detik air terjun Grey Mare’s Tail dari titik pandang"]],
- "gb2026-12-28":[["Gandeng anak di jalur viaduct, bisa licin","Temani anak cari Nessie dari tepi loch","Isi diesel penuh di Inverness"],["Cek jadwal kereta lewat viaduct sebelum jalan","Foto viaduct dari titik pandang, lalu Loch Shiel","Foto pintu kanal Fort Augustus","Rekam anak mencari Nessie"]],
- "gb2026-12-29":[["Gandeng anak di tangga dan menara castle","Ajak anak lari-lari di tepi River Ness"],["Siapkan tiket dan bukti parkir Urquhart di HP","Foto castle pagi dengan Loch Ness di belakang","Foto kota dan River Ness sebelum gelap"]],
- "gb2026-12-30":[["Dampingi anak di paddock: lihat saja, tidak mengelus rusa","Jaga anak di tepi Loch Morlich"],["Siapkan tiket paddock, datang 15 menit lebih awal","Foto rusa kutub dari dekat dan papan namanya","Foto Loch Morlich dengan gunung di belakang"]],
- "gb2026-12-31":[["Gandeng anak di bendungan dan tangga ikan","Turunkan koper dan rapikan mobil di rumah"],["Foto tangga ikan dan kota Pitlochry","Foto odometer dan mobil kotor sesampai rumah","Pindahkan semua foto ke laptop"]], "ut2026-12-26":[["Gandeng anak di lay-by Three Sisters, dekat jalan raya","Main sledge bareng anak kalau dibuka, berhenti sebelum anak kedinginan","Gandeng anak keliling Lochan, terutama di tepi air"],["Cek status chairlift dan sledging jam 07.30, sebelum berangkat","Foto lebar Three Sisters dengan mobil kecil di pinggir","Foto pantulan gunung di Glencoe Lochan"]],
- "ut2026-12-27":[["Gandeng anak di jalur viaduct, bisa licin","Temani anak cari Nessie dari tepi loch","Isi diesel penuh di Inverness, besok ke ujung utara"],["Cek jadwal kereta lewat viaduct sebelum jalan","Foto rumah turf di visitor centre Glencoe","Foto viaduct dari titik pandang, lalu Loch Shiel","Siapkan bekal dan camilan untuk besok"]],
+ "gb2026-12-28":[["Cek jadwal kereta lewat viaduct sebelum jalan","Gandeng anak di jalur viaduct, bisa licin","Temani anak cari Nessie dari tepi loch","Isi diesel penuh di Inverness"],["Foto viaduct dari titik pandang, lalu Loch Shiel","Foto pintu kanal Fort Augustus","Rekam anak mencari Nessie"]],
+ "gb2026-12-29":[["Siapkan tiket dan bukti parkir Urquhart di HP","Gandeng anak di tangga dan menara castle","Ajak anak lari-lari di tepi River Ness"],["Foto castle pagi dengan Loch Ness di belakang","Foto kota dan River Ness sebelum gelap"]],
+ "gb2026-12-30":[["Siapkan tiket paddock, datang 15 menit lebih awal","Dampingi anak di paddock: lihat saja, tidak mengelus rusa","Jaga anak di tepi Loch Morlich"],["Foto rusa kutub dari dekat dan papan namanya","Foto Loch Morlich dengan gunung di belakang"]],
+ "gb2026-12-31":[["Gandeng anak di bendungan dan tangga ikan","Turunkan koper dan rapikan mobil di rumah"],["Foto tangga ikan dan kota Pitlochry","Foto odometer dan mobil kotor sesampai rumah","Pindahkan semua foto ke laptop"]], "ut2026-12-26":[["Cek status chairlift dan sledging jam 07.30, sebelum berangkat","Gandeng anak di lay-by Three Sisters, dekat jalan raya","Main sledge bareng anak kalau dibuka, berhenti sebelum anak kedinginan","Gandeng anak keliling Lochan, terutama di tepi air"],["Foto lebar Three Sisters dengan mobil kecil di pinggir","Foto pantulan gunung di Glencoe Lochan"]],
+ "ut2026-12-27":[["Cek jadwal kereta lewat viaduct sebelum jalan","Gandeng anak di jalur viaduct, bisa licin","Temani anak cari Nessie dari tepi loch","Isi diesel penuh di Inverness, besok ke ujung utara"],["Foto rumah turf di visitor centre Glencoe","Foto viaduct dari titik pandang, lalu Loch Shiel","Siapkan bekal dan camilan untuk besok"]],
  "ut2026-12-28":[["Cek gerbang salju jam 07.00, putuskan jadi atau tukar hari","Istirahat tiap ±2 jam, hari ini nyetir ±6 jam","Gandeng anak terus di Dunnet Head, angin kencang dan tebing"],["Siapkan selimut, hiburan dan camilan di kursi belakang","Foto papan John o’ Groats","Foto mercusuar Dunnet Head dari dekat parkiran","Video 5 detik angin kencang"]],
- "ut2026-12-29":[["Siapkan penutup telinga anak di Fort George, bisa ada suara keras","Gandeng anak di tembok benteng, tangga dan menara castle"],["Siapkan kartu member, tiket dan bukti parkir Urquhart di HP","Foto Fort George dari atas tembok","Foto castle dengan Loch Ness di belakang","Foto lampu kota di River Ness"]],
- "ut2026-12-30":[["Dampingi anak di paddock: lihat saja, tidak mengelus rusa","Jaga anak di tepi Loch Morlich","Isi diesel penuh untuk pulang"],["Siapkan tiket paddock, datang 15 menit lebih awal","Foto rusa kutub dari dekat dan papan namanya","Foto Loch Morlich dengan gunung di belakang","Rapikan koper malam ini"]],
+ "ut2026-12-29":[["Siapkan kartu member, tiket dan bukti parkir Urquhart di HP","Siapkan penutup telinga anak di Fort George, bisa ada suara keras","Gandeng anak di tembok benteng, tangga dan menara castle"],["Foto Fort George dari atas tembok","Foto castle dengan Loch Ness di belakang","Foto lampu kota di River Ness"]],
+ "ut2026-12-30":[["Siapkan tiket paddock, datang 15 menit lebih awal","Dampingi anak di paddock: lihat saja, tidak mengelus rusa","Jaga anak di tepi Loch Morlich","Isi diesel penuh untuk pulang"],["Foto rusa kutub dari dekat dan papan namanya","Foto Loch Morlich dengan gunung di belakang","Rapikan koper malam ini"]],
  "ut2026-12-31":[["Gandeng anak di bendungan dan tangga ikan","Turunkan koper dan rapikan mobil di rumah"],["Foto tangga ikan dan kota Pitlochry","Foto odometer dan mobil kotor sesampai rumah","Pindahkan semua foto ke laptop"]]
 };
 const jobOf=d=>JOB[st.route+d.d]||JOB[d.d];
 const tick=(id,t)=>`<li><label><input type="checkbox" data-task="${id}"${(st.task||{})[id]?" checked":""}><span>${esc(t)}</span></label></li>`;
 const grp=(w,items)=>items.length?`<span class="who ${w}">${WHO[w]}</span><ul class="ck">${items.map(([id,t])=>tick(id,t)).join("")}</ul>`:"";
 function wireTicks(el){el.querySelectorAll("[data-task]").forEach(c=>c.addEventListener("change",()=>{st.task=st.task||{};st.task[c.dataset.task]=c.checked;save();const n=$("prepN");if(n)n.textContent=prepCount()}))}
-const prepList=()=>PREP.map((P,i)=>{const it=P.x.map(([w,t],j)=>[w,`p${i}-${j}`,t]);if(P.book)R().book.forEach(b=>it.push([/premierinn|booking\.com/.test(b[3])?"a":"i",`b-${st.route}-${b[0].replace(/[^a-z0-9]+/gi,"")}`,"Pesan "+b[0]+(b[2]?" (mendesak)":"")]));return{...P,it}});
+const prepList=()=>PREP.map((P,i)=>{const it=P.x.map(([w,t],j)=>[w,`p${i}-${j}`,t]);if(P.book)R().book.forEach(b=>it.push(["a",`b-${st.route}-${b[0].replace(/[^a-z0-9]+/gi,"")}`,"Pesan "+b[0]+(b[2]?" (mendesak)":"")]));return{...P,it}});
 const prepCount=()=>{const a=prepList().flatMap(P=>P.it),n=a.filter(x=>(st.task||{})[x[1]]).length;return `${n} dari ${a.length} persiapan selesai`};
-function jobCard(d){const J=jobOf(d);if(!J)return "";return `<div class="card"><div class="hand">Tugas hari ini</div>${["a","i"].map((w,n)=>grp(w,J[n].map((t,j)=>[`d-${st.route}-${d.d}-${w}${j}`,t]))).join("")}<button class="btn o s" id="jobAll">Lihat semua pembagian tugas</button></div>`}
+function jobCard(d){const J=jobOf(d);if(!J)return "";return `<div class="card"><div class="hand">Tugas hari ini</div>${["a","i"].map((w,n)=>grp(w,J[n].map((t,j)=>[`d2-${st.route}-${d.d}-${w}${j}`,t]))).join("")}<button class="btn o s" id="jobAll">Lihat semua pembagian tugas</button></div>`}
 function fillTugas(){
  $("p-tugas").innerHTML=`${ROLE.map(([w,x])=>`<div class="role"><span class="who ${w}">${WHO[w]}</span><p>${esc(x)}</p></div>`).join("")}
  <h5>Persiapan</h5><p class="note" id="prepN">${prepCount()}</p>${prepList().map((P,i)=>`<details class="tg"${i===0?" open":""}><summary>${esc(P.t)} · ${esc(P.g)}</summary><div>${["b","a","i"].map(w=>grp(w,P.it.filter(x=>x[0]===w).map(x=>[x[1],x[2]]))).join("")}</div></details>`).join("")}
