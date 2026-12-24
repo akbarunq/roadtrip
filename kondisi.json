@@ -3,52 +3,137 @@
   "ut": {
    "2026-12-26": {
     "c": {
-     "at": "2026-12-24T05:42",
+     "at": "2026-12-24T12:07",
      "t": [
-      "Fort William: hujan lebat, 5–7°C, embusan sampai 26 mph. Di puncak Glencoe bisa jadi salju dan anginnya lebih kencang."
+      "Fort William dan Glencoe: hujan lebat, 5–8°C, embusan sampai 26 mph. Di puncak bisa jadi salju dan anginnya lebih kencang."
+     ]
+    },
+    "p": {
+     "at": "2026-12-24T12:07",
+     "t": [
+      "Belum ada peringatan untuk tanggal ini."
+     ]
+    },
+    "j": {
+     "at": "2026-12-24T12:07",
+     "t": [
+      "Lampu lalu lintas sementara di A82 dekat Kingshouse. Siapkan tambahan ±10 menit.",
+      "Gerbang salju A82 (Tyndrum, Bridge of Orchy, Glencoe) terbuka semua.",
+      "SEPA: risiko banjir pantai level kuning di Firth of Clyde, jalan rendah dekat pantai bisa tergenang. Cek lagi sebelum berangkat dari Glasgow."
+     ]
+    },
+    "t": {
+     "at": "2026-12-24T12:07",
+     "t": [
+      "Resort Glencoe buka lagi 26 Des jam 09.00 untuk chairlift dan sledging. Hari ini chairlift ditahan karena angin makin kencang dan area sledging masih tutup, jadi cek lagi pagi itu.",
+      "Visitor centre Glencoe tutup 26 Des (dicek 23 Des), jadi dikunjungi besok."
      ]
     }
    },
    "2026-12-27": {
     "c": {
-     "at": "2026-12-23T20:50",
+     "at": "2026-12-24T12:07",
      "t": [
-      "Fort William: hujan lebat, 8–11°C, embusan sampai 33 mph.",
-      "Inverness: hujan ringan, 7–11°C, embusan sampai 31 mph."
+      "Fort William: hujan lebat, 7–11°C, embusan sampai 33 mph.",
+      "Inverness: hujan ringan, 7–11°C, embusan sampai 33 mph malam hari."
+     ]
+    },
+    "p": {
+     "at": "2026-12-24T12:07",
+     "t": [
+      "Belum ada peringatan untuk tanggal ini."
+     ]
+    },
+    "j": {
+     "at": "2026-12-24T12:07",
+     "t": [
+      "A82: lampu lalu lintas sementara di Grotaig, Drumnadrochit dan Dochgarroch. Di Loch Lochy jalan terbuka, batas 30 mph. Siapkan tambahan ±30 menit.",
+      "A830 ke Glenfinnan: pekerjaan aspal dan penyeberangan di beberapa titik."
      ]
     }
    },
    "2026-12-28": {
     "c": {
-     "at": "2026-12-24T05:42",
+     "at": "2026-12-24T12:07",
      "t": [
-      "John o’ Groats: gerimis, 5–7°C, embusan sampai 41 mph. Di Dunnet Head cukup foto dekat parkiran.",
-      "Hari cadangan 29 Des: hujan ringan, 4–7°C, embusan sampai 34 mph."
+      "John o’ Groats: gerimis, 5–7°C, embusan sampai 41 mph, paling kencang dini hari. Di Dunnet Head cukup foto dekat parkiran.",
+      "Hari cadangan 29 Des: gerimis, 4–6°C, embusan sampai 33 mph."
+     ]
+    },
+    "p": {
+     "at": "2026-12-24T12:07",
+     "t": [
+      "Belum ada peringatan untuk tanggal ini."
+     ]
+    },
+    "j": {
+     "at": "2026-12-24T12:07",
+     "t": [
+      "Tidak ada penutupan A99 yang terdaftar. Gerbang salju A9 Helmsdale dan Berriedale terbuka hari ini.",
+      "Pekerjaan kecil di A9 Golspie masih berjalan. Kalau mundur ke 29 Des, ada pekerjaan di Thurso dan dekat Scrabster.",
+      "A9 dan A99 di utara bisa ditutup kalau salju. Cek gerbang salju sebelum berangkat."
      ]
     }
    },
    "2026-12-29": {
     "c": {
-     "at": "2026-12-23T20:50",
+     "at": "2026-12-24T12:07",
      "t": [
-      "Inverness: hujan ringan, 3–7°C, embusan sampai 26 mph."
+      "Inverness: hujan ringan, 4–7°C, embusan sampai 26 mph dini hari."
+     ]
+    },
+    "p": {
+     "at": "2026-12-24T12:07",
+     "t": [
+      "Belum ada peringatan untuk tanggal ini."
+     ]
+    },
+    "j": {
+     "at": "2026-12-24T12:07",
+     "t": [
+      "A82 ke Urquhart: lampu lalu lintas sementara di Dochgarroch dan Drumnadrochit. Siapkan tambahan ±15 menit."
      ]
     }
    },
    "2026-12-30": {
     "c": {
-     "at": "2026-12-24T05:42",
+     "at": "2026-12-24T12:07",
      "t": [
-      "Aviemore: berawan, 1–4°C, embusan sampai 18 mph. Peluang hujan bercampur salju 30% siang hari, jalan bisa licin."
+      "Aviemore: berawan, 2–4°C, embusan sampai 15 mph. Peluang hujan atau salju 20–40%, jalan bisa licin."
+     ]
+    },
+    "p": {
+     "at": "2026-12-24T12:07",
+     "t": [
+      "Belum ada peringatan untuk tanggal ini."
+     ]
+    },
+    "j": {
+     "at": "2026-12-24T12:07",
+     "t": [
+      "Gerbang salju A9 terbuka semua hari ini. Jalan bisa licin pagi hari."
      ]
     }
    },
    "2026-12-31": {
     "c": {
-     "at": "2026-12-23T20:50",
+     "at": "2026-12-24T12:07",
      "t": [
-      "Aviemore: cerah berawan, -3 sampai 2°C, peluang salju ringan 40% pagi hari.",
-      "Inverness: berawan, -1 sampai 2°C. Awas jalan beku waktu berangkat."
+      "Aviemore: berawan, -3 sampai 4°C, peluang hujan atau salju 20–30%.",
+      "Inverness: berawan, 0–6°C. Awas jalan beku waktu berangkat."
+     ]
+    },
+    "p": {
+     "at": "2026-12-24T12:07",
+     "t": [
+      "Peringatan untuk 31 Des belum terbit, baru tersedia sampai 30 Des."
+     ]
+    },
+    "j": {
+     "at": "2026-12-24T12:07",
+     "t": [
+      "Gerbang salju A9 terbuka semua hari ini. Cek lagi sebelum berangkat.",
+      "Pekerjaan pelebaran A9 di sekitar Pitlochry masih berjalan. Siapkan tambahan ±15 menit."
      ]
     }
    }
@@ -56,51 +141,121 @@
   "gb": {
    "2026-12-26": {
     "c": {
-     "at": "2026-12-24T05:42",
+     "at": "2026-12-24T12:07",
      "t": [
-      "Fort William: hujan lebat, 5–7°C, embusan sampai 26 mph. Di puncak Glencoe bisa jadi salju dan anginnya lebih kencang."
+      "Fort William dan Glencoe: hujan lebat, 5–8°C, embusan sampai 26 mph. Di puncak bisa jadi salju dan anginnya lebih kencang."
+     ]
+    },
+    "p": {
+     "at": "2026-12-24T12:07",
+     "t": [
+      "Belum ada peringatan untuk tanggal ini."
+     ]
+    },
+    "j": {
+     "at": "2026-12-24T12:07",
+     "t": [
+      "Lampu lalu lintas sementara di A82 dekat Kingshouse. Siapkan tambahan ±10 menit.",
+      "Gerbang salju A82 (Tyndrum, Bridge of Orchy, Glencoe) terbuka semua.",
+      "SEPA: risiko banjir pantai level kuning di Firth of Clyde, jalan rendah dekat pantai bisa tergenang. Cek lagi sebelum berangkat dari Glasgow."
+     ]
+    },
+    "t": {
+     "at": "2026-12-24T12:07",
+     "t": [
+      "Resort Glencoe buka lagi 26 Des jam 09.00 untuk chairlift dan sledging. Hari ini chairlift ditahan karena angin makin kencang dan area sledging masih tutup, jadi cek lagi pagi itu.",
+      "Visitor centre Glencoe tutup 26 Des (dicek 23 Des), jadi dikunjungi besok."
      ]
     }
    },
    "2026-12-27": {
     "c": {
-     "at": "2026-12-24T05:42",
+     "at": "2026-12-24T12:07",
      "t": [
-      "Fort William: hujan lebat, 7–11°C, embusan sampai 32 mph. Pakai jaket tahan air."
+      "Fort William dan Glencoe: hujan lebat, 7–11°C, embusan sampai 33 mph. Pakai jaket tahan air."
+     ]
+    },
+    "p": {
+     "at": "2026-12-24T12:07",
+     "t": [
+      "Belum ada peringatan untuk tanggal ini."
      ]
     }
    },
    "2026-12-28": {
     "c": {
-     "at": "2026-12-23T20:50",
+     "at": "2026-12-24T12:07",
      "t": [
-      "Fort William: gerimis, 6–8°C, embusan sampai 33 mph.",
-      "Inverness: gerimis, 6–8°C, embusan sampai 31 mph."
+      "Fort William: gerimis, 6–9°C, embusan sampai 31 mph.",
+      "Inverness: gerimis, 6–8°C, embusan sampai 32 mph dini hari."
+     ]
+    },
+    "p": {
+     "at": "2026-12-24T12:07",
+     "t": [
+      "Belum ada peringatan untuk tanggal ini."
+     ]
+    },
+    "j": {
+     "at": "2026-12-24T12:07",
+     "t": [
+      "A82: lampu lalu lintas sementara di Grotaig, Drumnadrochit dan Dochgarroch. Di Loch Lochy jalan terbuka, batas 30 mph. Siapkan tambahan ±30 menit."
      ]
     }
    },
    "2026-12-29": {
     "c": {
-     "at": "2026-12-23T20:50",
+     "at": "2026-12-24T12:07",
      "t": [
-      "Inverness: hujan ringan, 3–7°C, embusan sampai 26 mph."
+      "Inverness: hujan ringan, 4–7°C, embusan sampai 26 mph dini hari."
+     ]
+    },
+    "p": {
+     "at": "2026-12-24T12:07",
+     "t": [
+      "Belum ada peringatan untuk tanggal ini."
      ]
     }
    },
    "2026-12-30": {
     "c": {
-     "at": "2026-12-24T05:42",
+     "at": "2026-12-24T12:07",
      "t": [
-      "Aviemore: berawan, 1–4°C, embusan sampai 18 mph. Peluang hujan bercampur salju 30% siang hari, jalan bisa licin."
+      "Aviemore: berawan, 2–4°C, embusan sampai 15 mph. Peluang hujan atau salju 20–40%, jalan bisa licin."
+     ]
+    },
+    "p": {
+     "at": "2026-12-24T12:07",
+     "t": [
+      "Belum ada peringatan untuk tanggal ini."
+     ]
+    },
+    "j": {
+     "at": "2026-12-24T12:07",
+     "t": [
+      "Gerbang salju A9 terbuka semua hari ini. Jalan bisa licin pagi hari."
      ]
     }
    },
    "2026-12-31": {
     "c": {
-     "at": "2026-12-23T20:50",
+     "at": "2026-12-24T12:07",
      "t": [
-      "Aviemore: cerah berawan, -3 sampai 2°C, peluang salju ringan 40% pagi hari.",
-      "Inverness: berawan, -1 sampai 2°C. Awas jalan beku waktu berangkat."
+      "Aviemore: berawan, -3 sampai 4°C, peluang hujan atau salju 20–30%.",
+      "Inverness: berawan, 0–6°C. Awas jalan beku waktu berangkat."
+     ]
+    },
+    "p": {
+     "at": "2026-12-24T12:07",
+     "t": [
+      "Peringatan untuk 31 Des belum terbit, baru tersedia sampai 30 Des."
+     ]
+    },
+    "j": {
+     "at": "2026-12-24T12:07",
+     "t": [
+      "Gerbang salju A9 terbuka semua hari ini. Cek lagi sebelum berangkat.",
+      "Pekerjaan pelebaran A9 di sekitar Pitlochry masih berjalan. Siapkan tambahan ±15 menit."
      ]
     }
    }
