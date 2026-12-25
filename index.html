@@ -280,7 +280,7 @@ h5{font-size:17px;margin:20px 0 4px}
  <div id="p-bbm" hidden></div>
  <div id="p-sos" hidden></div>
  <div id="p-bawa" hidden></div>
-<p class="note" id="ver" style="margin-top:16px">Versi 21 · 25 Des 2026</p>
+<p class="note" id="ver" style="margin-top:16px">Versi 22 · 25 Des 2026</p>
 </aside>
 
 <script>
@@ -382,7 +382,7 @@ const ROUTES={
 /* Opsi 3: hari pertama pulang pergi, 28–31 Des sama dengan ut */
 ROUTES.pp=(()=>{const u=ROUTES.ut,c=x=>JSON.parse(JSON.stringify(x)),INV="Premier Inn Inverness East",HIX="Holiday Inn Express Inverness",HN="Sudah dipesan dan dibayar. Tarif Non-Flex: tidak bisa refund dan tanggal tidak bisa diubah.",HT={b1:"Termasuk harga kamar Holiday Inn Express, mulai 06.30 di hari kerja",d1:"Pub atau restoran di Inverness. Menu malam di hotel belum pasti, tanya resepsionis"};return{
   name:"Glencoe pulang pergi, lalu Inverness",rec:true,cek:u.cek,sub:"26–31 Des 2026 · 4 malam di Inverness",
-  pitch:"26 Des ke Glencoe lalu tidur di rumah. 27 Des ke Inverness lewat Glenfinnan, lalu John o’ Groats dan Duncansby Head, Fort George, Culloden, Urquhart, rusa kutub, Queen’s View dan Pitlochry. Dua hotel di Inverness, masing-masing 2 malam.",
+  pitch:"26 Des ke Glencoe lalu tidur di rumah. 27 Des ke Inverness lewat Glenfinnan, lalu John o’ Groats, Duncansby Head dan Thurso, Fort George, Culloden, Urquhart, rusa kutub, Queen’s View dan Pitlochry. Dua hotel di Inverness, masing-masing 2 malam.",
   view:u.view,
   fr:["Tangki sudah diisi 24 Des. Setelah pulang dari Glencoe 26 Des, isi lagi sebelum berangkat besok paginya. Jam buka SPBU 26 Des bisa lebih pendek.","Kalau belum sempat, top-up di Tyndrum atau Fort William 27 Des.",...u.fr.slice(1)],
   days:[
@@ -396,11 +396,11 @@ ROUTES.pp=(()=>{const u=ROUTES.ut,c=x=>JSON.parse(JSON.stringify(x)),INV="Premie
     b:"Telat: Glenfinnan yang diprioritaskan, selesai sebelum 14.00. Lewati Neptune’s Staircase dulu, lalu Commando Memorial, lalu Fort Augustus.",k:u.days[1].k,
     lg:[[57,"1 j 20 m"],[45,"1 j 5 m"],[3,"10 m"],[15,"25 m"],[27,"45 m"],[22,"30 m"],[38,"55 m"]],f:[["gw","mfw","tinv"],u.days[1].f[1]],
     w:["Kafe di visitor centre Glenfinnan","Restoran di hotel Inverness East"]},
-   {d:"2026-12-28",t:"John o’ Groats dan Duncansby Head",r:["inv","jog","dnc","inv"],m:243,h:"5½ jam",s:INV,hn:HN,c:[55,30,0,0],vw:[108,-20,125,160],
-    tl:[["07.00","Cek gerbang salju A9 dan A99, plus angin. Tutup atau terlalu kencang: tukar dengan 29 Des"],["07.30","Berangkat lewat A9 lalu A99. Satu jam pertama masih gelap, awas rusa menyeberang"],["09.00","Istirahat ±15 menit di sekitar Golspie atau Brora"],["10.30","John o’ Groats: foto papan penunjuk arah dan toilet. Di Duncansby Head tidak ada toilet"],["11.15","Duncansby Head: mercusuar dan lihat tebing dari dekat parkiran. Jalan ke titik pandang stacks ±15–20 menit sekali jalan, rumput licin, hanya kalau angin pelan"],["12.15","Makan siang di John o’ Groats, atau bekal kalau kafe tutup"],["13.00","Pulang lewat A99 dan A9, istirahat sekali. Bagian terakhir gelap"],["16.00","Tiba di hotel Inverness"]],
-    b:"Angin atau salju: tukar dengan 29 Des. Fort George tutup 28 Des, jadi kalau ditukar Fort George terlewat. Pindahkan juga slot Urquhart, dan check-out dulu pagi 29 Des sebelum berangkat ke utara. Sudah di jalan dan capek: cukup sampai John o’ Groats.",k:u.days[2].k,
-    lg:[[120,"2 j 40 m"],[2,"10 m"],[121,"2 j 45 m"]],f:[["tinv"],"Berangkat dengan tangki penuh dari Inverness, cukup untuk pulang pergi. SPBU di utara jarang dan tutup lebih awal."],
-    w:["Kafe di John o’ Groats, bawa bekal cadangan","Restoran di hotel Inverness East"]},
+   {d:"2026-12-28",t:"John o’ Groats, Duncansby Head dan Thurso",r:["inv","jog","dnc","thu","inv"],m:252,h:"6 jam",s:INV,hn:HN,c:[55,30,0,0],vw:[108,-20,125,160],
+    tl:[["07.00","Cek gerbang salju A9 dan A99, plus angin. Tutup atau terlalu kencang: tukar dengan 29 Des"],["07.30","Berangkat lewat A9 lalu A99. Satu jam pertama masih gelap, awas rusa menyeberang"],["09.00","Istirahat ±15 menit di sekitar Golspie atau Brora"],["10.30","John o’ Groats: foto papan penunjuk arah dan toilet. Di Duncansby Head tidak ada toilet"],["11.15","Duncansby Head: mercusuar dan lihat tebing dari dekat parkiran. Jalan ke titik pandang stacks ±15–20 menit sekali jalan, rumput licin, hanya kalau angin pelan"],["12.00","Lanjut ke Thurso lewat A836, ±40 menit"],["12.40","Thurso: makan siang dan lihat pantainya. Hari ini bank holiday, jadi bawa bekal kalau kafe tutup"],["13.30","Pulang lewat A9, istirahat sekali. Bagian terakhir gelap"],["16.15","Tiba di hotel Inverness"]],
+    b:"Angin atau salju: tukar dengan 29 Des. Fort George tutup 28 Des, jadi kalau ditukar Fort George terlewat. Pindahkan juga slot Urquhart, dan check-out dulu pagi 29 Des sebelum berangkat ke utara. Angin kencang atau capek: lewati Thurso, langsung pulang lewat A99 dan A9.",k:u.days[2].k,
+    lg:[[120,"2 j 40 m"],[2,"10 m"],[22,"40 m"],[108,"2 j 25 m"]],f:[["tinv","jthu","gthu"],"Berangkat dengan tangki penuh dari Inverness, cukup untuk pulang pergi. Kalau di bawah setengah, top-up di Thurso."],
+    w:["Kafe di Thurso, bawa bekal cadangan","Restoran di hotel Inverness East"]},
    {d:"2026-12-29",t:"Fort George, Culloden dan Urquhart Castle",r:["inv","fge","cul","urq","inv"],m:63,h:"2 jam",s:HIX,bk:0,tip:{d1:HT.d1},c:[80,30,8,12],vw:[85,60,115,160],
     tl:[["08.45","Sarapan dan check-out dari Premier Inn. Semua koper masuk bagasi, jangan ada yang terlihat dari luar"],["09.30","Berangkat ke Fort George"],["10.00","Fort George pas buka: tembok benteng dan pemandangan laut. Tutup 14.00, masuk terakhir 13.00. Ke toilet dulu sebelum lanjut"],["11.45","Culloden: jalan di lapangannya saja, ±40 menit. Visitor centre dan kafe tutup hari ini"],["12.30","Ke Urquhart lewat Inverness, makan bekal di mobil"],["13.30","Urquhart Castle di tepi Loch Ness, selesai sebelum gelap"],["15.15","Kembali ke Inverness"],["15.50","Check-in Holiday Inn Express, mulai 15.00. Daftarkan plat mobil di terminal YourParkingSpace"],["17.00","Makan malam di kota. Kalau masih kuat, lihat lampu di tepi River Ness"]],
     b:"Capek setelah kemarin atau hujan deras: lewati Culloden, istirahat di Inverness sebelum Urquhart.",k:u.days[3].k,
@@ -728,7 +728,7 @@ const JOB={
 };
 JOB["pp2026-12-26"]=[[...JOB["ut2026-12-26"][0],"Isi solar dan muat koper malam ini"],[...JOB["ut2026-12-26"][1],"Rapikan koper malam ini, besok berangkat 07.00"]];
 JOB["pp2026-12-27"]=[["Cek jadwal kereta lewat viaduct sebelum jalan","Awasi jam: harus lanjut dari Fort William paling lambat 10.15","Gandeng anak di jalur viaduct, bisa licin","Gandeng anak di tepi kanal Fort Augustus dan cari Nessie bareng","Isi diesel penuh di Inverness, besok ke ujung utara"],["Foto viaduct dari titik pandang, lalu Loch Shiel","Foto Commando Memorial dengan Ben Nevis di belakang kalau cerah","Siapkan bekal dan camilan untuk besok"]];
-JOB["pp2026-12-28"]=[["Cek gerbang salju dan angin jam 07.00, putuskan jadi atau tukar hari","Istirahat tiap ±2 jam, hari ini nyetir ±5½ jam","Bawa anak ke toilet di John o’ Groats, di Duncansby Head tidak ada","Gandeng anak terus di Duncansby Head, tebing curam dan angin kencang"],["Siapkan selimut, hiburan dan camilan di kursi belakang","Foto papan John o’ Groats","Foto mercusuar dan tebing Duncansby Head dari dekat parkiran","Video 5 detik angin kencang","Rapikan koper malam ini, besok pindah hotel"]];
+JOB["pp2026-12-28"]=[["Cek gerbang salju dan angin jam 07.00, putuskan jadi atau tukar hari","Istirahat tiap ±2 jam, hari ini nyetir ±6 jam","Bawa anak ke toilet di John o’ Groats, di Duncansby Head tidak ada","Gandeng anak terus di Duncansby Head, tebing curam dan angin kencang","Gandeng anak di pantai Thurso, tepi air"],["Siapkan bekal siang cadangan, kafe bisa tutup","Siapkan selimut, hiburan dan camilan di kursi belakang","Foto papan John o’ Groats","Foto mercusuar dan tebing Duncansby Head dari dekat parkiran","Video 5 detik angin kencang","Rapikan koper malam ini, besok pindah hotel"]];
 JOB["pp2026-12-29"]=[["Check-out Premier Inn, semua koper masuk bagasi","Siapkan kartu member, tiket dan bukti parkir Urquhart di HP","Siapkan penutup telinga anak di Fort George, bisa ada suara keras","Bawa anak ke toilet di Fort George sebelum ke Culloden","Bayar parkir Culloden £5","Check-in Holiday Inn Express dan daftarkan plat mobil di terminal parkir","Gandeng anak di tembok benteng, tangga dan menara castle"],["Cek tidak ada barang tertinggal di kamar Premier Inn","Siapkan bekal siang untuk di mobil","Foto Fort George dari atas tembok","Foto lapangan Culloden","Foto castle dengan Loch Ness di belakang"]];
 JOB["pp2026-12-31"]=[["Check-out Holiday Inn Express sebelum 08.30","Cek cuaca pagi: cerah mampir Queen’s View, berkabut langsung Pitlochry","Gandeng anak di titik pandang, bendungan dan tangga ikan","Turunkan koper dan rapikan mobil di rumah"],["Foto Loch Tummel dari Queen’s View","Foto tangga ikan dan kota Pitlochry","Foto odometer dan mobil kotor sesampai rumah","Pindahkan semua foto ke laptop"]];
 const jobOf=d=>JOB[st.route+d.d]||JOB["ut"+d.d];
@@ -777,13 +777,13 @@ const PKU={
 "2026-12-29":[["Fort George","Gratis","Parkiran di depan benteng","Fort George Ardersier IV2 7TD"],...PK["2026-12-29"]],
 "2026-12-30":[PK["2026-12-30"][0],PK["2026-12-30"][1],["Aviemore, Grampian Road","4 jam £3","Dekat pusat kota","Grampian Road car park Aviemore"],HI],
 "2026-12-31":PK["2026-12-31"]};
-const TFREEP="Gratis: Glencoe Lochan, Neptune’s Staircase, viaduct Glenfinnan, Commando Memorial, Fort Augustus, John o’ Groats, Duncansby Head, lapangan Culloden, Loch Morlich, titik pandang Queen’s View, bendungan Pitlochry. Sebagian parkirnya berbayar.";
+const TFREEP="Gratis: Glencoe Lochan, Neptune’s Staircase, viaduct Glenfinnan, Commando Memorial, Fort Augustus, John o’ Groats, Duncansby Head, pantai Thurso, lapangan Culloden, Loch Morlich, titik pandang Queen’s View, bendungan Pitlochry. Sebagian parkirnya berbayar.";
 const HX=["Holiday Inn Express Inverness","Gratis untuk tamu","Wajib daftarkan plat di terminal YourParkingSpace di hotel","Holiday Inn Express Inverness Stoneyfield IV2 7PA"];
 const PKP={...PKU,
 "2026-12-30":[...PKU["2026-12-30"].slice(0,3),HX],
 "2026-12-26":PKU["2026-12-26"].slice(0,3),
 "2026-12-27":[["Fort William","Cek papan di lokasi","Berhenti sebentar untuk toilet dan ngopi","Fort William car park"],["Neptune’s Staircase","Gratis","Parkiran Banavie Locks","Banavie Locks car park PH33 7LY"],PK["2026-12-28"][0],["Commando Memorial","Gratis","Tanpa toilet","Commando Memorial Spean Bridge"],PK["2026-12-28"][1],HI],
-"2026-12-28":[PKU["2026-12-28"][0],["Duncansby Head","Gratis","Parkiran kecil dekat mercusuar, tanpa toilet","Duncansby Head Lighthouse car park"],HI],
+"2026-12-28":[PKU["2026-12-28"][0],["Duncansby Head","Gratis","Parkiran kecil dekat mercusuar, tanpa toilet","Duncansby Head Lighthouse car park"],PKU["2026-12-28"][2],HI],
 "2026-12-29":[PKU["2026-12-29"][0],["Culloden","£5, gratis untuk member National Trust for Scotland","Buka 08.00–18.00","Culloden Battlefield car park IV2 5EU"],...PK["2026-12-29"],HX],
 "2026-12-31":[["Queen’s View","£3 per hari","Bawa kartu dan koin","Queen's View Visitor Centre Pitlochry"],...PK["2026-12-31"]]};
 function fillTiket(){
