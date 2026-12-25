@@ -280,7 +280,7 @@ h5{font-size:17px;margin:20px 0 4px}
  <div id="p-bbm" hidden></div>
  <div id="p-sos" hidden></div>
  <div id="p-bawa" hidden></div>
-<p class="note" id="ver" style="margin-top:16px">Versi 24 · 25 Des 2026</p>
+<p class="note" id="ver" style="margin-top:16px">Versi 25 · 25 Des 2026</p>
 </aside>
 
 <script>
@@ -317,7 +317,7 @@ const ROUTES={
     lg:[[120,"2 j 40 m"],[14,"25 m"],[12,"20 m"],[110,"2 j 25 m"]],f:[["jthu","gthu"],"Berangkat dengan tangki penuh dari Inverness. Top-up di Thurso kalau di bawah setengah."],
     w:["Fish and chips atau kafe di Thurso","Restoran di hotel Inverness East"]},
    {d:"2026-12-29",t:"Fort George, Urquhart Castle dan Inverness",r:["inv","fge","urq","inv"],m:57,h:"1¾ jam",s:"Premier Inn Inverness East",c:[68,30,3,12],vw:[85,60,115,160],
-    tl:[["09.15","Bangun lebih santai, berangkat ke Fort George"],["10.00","Fort George pas buka: tembok benteng dan pemandangan laut. Tutup 14.00, masuk terakhir 13.00"],["11.45","Kembali ke arah Inverness, makan siang"],["13.30","Urquhart Castle di tepi Loch Ness, selesai sebelum gelap"],["15.30","Tepi River Ness dan Inverness Castle dari luar, saat lampu kota menyala"],["17.00","Makan malam dan istirahat"]],
+    tl:[["09.15","Bangun lebih santai, berangkat ke Fort George"],["10.00","Fort George pas buka: tembok benteng dan pemandangan laut. Tutup 14.00, masuk terakhir 13.00"],["11.45","Kembali ke arah Inverness, makan siang"],["13.30","Urquhart Castle di tepi Loch Ness, selesai sebelum gelap. Tiket sudah dipesan: datang 13.30–14.00, parkir berlaku 2 jam. Bawa kartu member, tas maksimal 30 liter"],["15.30","Tepi River Ness dan Inverness Castle dari luar, saat lampu kota menyala"],["17.00","Makan malam dan istirahat"]],
     b:"Capek setelah kemarin: lewati Fort George, langsung Urquhart siang. Kalau hari ini dipakai ke ujung utara, castle pindah ke 28 Des, tapi Fort George tutup hari itu.",k:"Jadi penjaga castle: temukan menara tertinggi Urquhart.",
     lg:[[12,"25 m"],[28,"50 m"],[17,"30 m"]],f:[["tinv"],"Cek tangki setelah perjalanan kemarin, isi kalau di bawah setengah."],
     w:["Kafe di Inverness","Restoran di pusat kota Inverness"]},
@@ -334,7 +334,7 @@ const ROUTES={
   book:[["Fort William, 26 Des (1 malam)","Flex £134 · sisa 5 kamar per 23 Des",1,"https://www.premierinn.com/gb/en/hotels/scotland/highland/fort-william/fort-william.html?ARRdd=26&ARRmm=12&ARRyyyy=2026&NIGHTS=1&ROOMS=1&ADULT1=2&CHILD1=1&COT1=0&INTTYP1=FAM"],
    ["Inverness East, 27–31 Des (4 malam)","Flex £273 · satu kamar untuk 4 malam",1,"https://www.premierinn.com/gb/en/hotels/scotland/highland/inverness/inverness-east.html?ARRdd=27&ARRmm=12&ARRyyyy=2026&NIGHTS=4&ROOMS=1&ADULT1=2&CHILD1=1&COT1=0&INTTYP1=FAM"],
    ["Rusa kutub, paddock 30 Des 10.30","£19 (2 dewasa + 1 anak) · sering habis saat libur Natal",1,"https://www.cairngormreindeer.co.uk/paddocks/"],
-   ["Urquhart Castle, 29 Des 13.30","Member Historic Scotland gratis, pilih Member tickets · bukan member £35 · tambahkan parkir",0,"https://www.historicenvironment.scot/visit/all/urquhart-castle/plan-your-visit/"],
+   ["Urquhart Castle, 29 Des 13.30","Sudah dipesan, 3 tiket member · datang 13.30–14.00 · parkir 2 jam, tunjukkan tiketnya ke petugas · wajib bawa kartu member · tas maksimal 30 liter",0,"https://www.historicenvironment.scot/visit/all/urquhart-castle/plan-your-visit/",1],
    ["Fort George, 29 Des 10.00","Member Historic Scotland gratis · bukan member £25",0,"https://www.historicenvironment.scot/visit/all/fort-george/plan-your-visit/"],
    ["Tiket Glencoe Mountain, 26 Des","£55 chairlift dan sledging · beli pagi itu setelah cek angin, bisa juga di loket",0,"https://glencoe.axess.shop/en/Products/Tickets/"]]},
   gb:{name:"Rencana sebelumnya",rec:false,cek:"23 Des 2026",sub:"26–31 Des 2026 · 5 malam · Glasgow pulang-pergi",
@@ -402,7 +402,7 @@ ROUTES.pp=(()=>{const u=ROUTES.ut,c=x=>JSON.parse(JSON.stringify(x)),INV="Premie
     lg:[[120,"2 j 40 m"],[2,"10 m"],[22,"40 m"],[108,"2 j 25 m"]],f:[["tinv","jthu","gthu"],"Berangkat dengan tangki penuh dari Inverness, cukup untuk pulang pergi. Kalau di bawah setengah, top-up di Thurso."],
     w:["Kafe di Thurso, bawa bekal cadangan","Restoran di hotel Inverness East"]},
    {d:"2026-12-29",t:"Fort George, Culloden dan Urquhart Castle",r:["inv","fge","cul","urq","inv"],m:63,h:"2 jam",s:HIX,hn:HN2,bk:0,tip:{d1:HT.d1},c:[77.12,30,8,12],vw:[85,60,115,160],
-    tl:[["08.45","Sarapan dan check-out dari Premier Inn. Semua koper masuk bagasi, jangan ada yang terlihat dari luar"],["09.30","Berangkat ke Fort George"],["10.00","Fort George pas buka: tembok benteng dan pemandangan laut. Tutup 14.00, masuk terakhir 13.00. Ke toilet dulu sebelum lanjut"],["11.45","Culloden: jalan di lapangannya saja, ±40 menit. Visitor centre dan kafe tutup hari ini"],["12.30","Ke Urquhart lewat Inverness, makan bekal di mobil"],["13.30","Urquhart Castle di tepi Loch Ness, selesai sebelum gelap"],["15.15","Kembali ke Inverness"],["15.50","Check-in Holiday Inn Express, mulai 15.00. Daftarkan plat mobil di terminal YourParkingSpace"],["17.00","Makan malam di kota. Kalau masih kuat, lihat lampu di tepi River Ness"]],
+    tl:[["08.45","Sarapan dan check-out dari Premier Inn. Semua koper masuk bagasi, jangan ada yang terlihat dari luar"],["09.30","Berangkat ke Fort George"],["10.00","Fort George pas buka: tembok benteng dan pemandangan laut. Tutup 14.00, masuk terakhir 13.00. Ke toilet dulu sebelum lanjut"],["11.45","Culloden: jalan di lapangannya saja, ±40 menit. Visitor centre dan kafe tutup hari ini"],["12.30","Ke Urquhart lewat Inverness, makan bekal di mobil"],["13.30","Urquhart Castle di tepi Loch Ness, selesai sebelum gelap. Tiket sudah dipesan: datang 13.30–14.00, parkir berlaku 2 jam. Bawa kartu member, tas maksimal 30 liter"],["15.15","Kembali ke Inverness"],["15.50","Check-in Holiday Inn Express, mulai 15.00. Daftarkan plat mobil di terminal YourParkingSpace"],["17.00","Makan malam di kota. Kalau masih kuat, lihat lampu di tepi River Ness"]],
     b:"Capek setelah kemarin atau hujan deras: lewati Culloden, istirahat di Inverness sebelum Urquhart.",k:u.days[3].k,
     lg:[[12,"25 m"],[10,"20 m"],[23,"45 m"],[18,"35 m"]],f:u.days[3].f,
     w:["Bekal di mobil atau kafe Urquhart Castle","Restoran di pusat kota Inverness"]},
@@ -586,6 +586,7 @@ let st={route:"pp",pack:{}};
 try{const v=JSON.parse(localStorage.getItem(SK));if(v)st={...st,...v};if(!ROUTES[st.route]||st.rv!==14)st.route="pp";st.rv=14}catch(e){}
 if(!st.pd24){st.task={...st.task,"p1-0":true,"p1-4":true};st.pd24=1} // solar dan belanja bekal selesai 24 Des
 if(!st.hb25){st.task={...st.task,"b-ut-PremierInnInvernessEast2729Des2malam":true};st.hb25=1} // Premier Inn 27–29 Des sudah dipesan 25 Des
+if(!st.hb27){st.task={...st.task,"b-ut-UrquhartCastle29Des1330":true};st.hb27=1} // Urquhart 29 Des 13.30 sudah dipesan 25 Des
 if(!st.hb26){st.task={...st.task,"b-ut-HolidayInnExpressInverness2931Des2malam":true};st.hb26=1} // Holiday Inn Express 29–31 Des sudah dipesan 25 Des
 const save=()=>{try{localStorage.setItem(SK,JSON.stringify(st))}catch(e){}};
 let sel=0;
@@ -723,14 +724,14 @@ const JOB={
  "gb2026-12-31":[["Gandeng anak di bendungan dan tangga ikan","Turunkan koper dan rapikan mobil di rumah"],["Foto tangga ikan dan kota Pitlochry","Foto odometer dan mobil kotor sesampai rumah","Pindahkan semua foto ke laptop"]], "ut2026-12-26":[["Cek status chairlift dan sledging jam 07.30, sebelum berangkat","Gandeng anak di lay-by Three Sisters, dekat jalan raya","Main sledge bareng anak kalau dibuka, berhenti sebelum anak kedinginan","Gandeng anak keliling Lochan, terutama di tepi air"],["Foto lebar Three Sisters dengan mobil kecil di pinggir","Foto pantulan gunung di Glencoe Lochan"]],
  "ut2026-12-27":[["Cek jadwal kereta lewat viaduct sebelum jalan","Gandeng anak di jalur viaduct, bisa licin","Temani anak cari Nessie dari tepi loch","Isi diesel penuh di Inverness, besok ke ujung utara"],["Foto rumah turf di visitor centre Glencoe","Foto viaduct dari titik pandang, lalu Loch Shiel","Siapkan bekal dan camilan untuk besok"]],
  "ut2026-12-28":[["Cek gerbang salju jam 07.00, putuskan jadi atau tukar hari","Istirahat tiap ±2 jam, hari ini nyetir ±6 jam","Gandeng anak terus di Dunnet Head, angin kencang dan tebing"],["Siapkan selimut, hiburan dan camilan di kursi belakang","Foto papan John o’ Groats","Foto mercusuar Dunnet Head dari dekat parkiran","Video 5 detik angin kencang"]],
- "ut2026-12-29":[["Siapkan kartu member, tiket dan bukti parkir Urquhart di HP","Siapkan penutup telinga anak di Fort George, bisa ada suara keras","Gandeng anak di tembok benteng, tangga dan menara castle"],["Foto Fort George dari atas tembok","Foto castle dengan Loch Ness di belakang","Foto lampu kota di River Ness"]],
+ "ut2026-12-29":[["Siapkan kartu member, tiket masuk dan tiket parkir Urquhart di HP. Tiket parkir ditunjukkan ke petugas","Siapkan penutup telinga anak di Fort George, bisa ada suara keras","Gandeng anak di tembok benteng, tangga dan menara castle"],["Foto Fort George dari atas tembok","Foto castle dengan Loch Ness di belakang","Foto lampu kota di River Ness"]],
  "ut2026-12-30":[["Siapkan tiket paddock, datang 15 menit lebih awal","Dampingi anak di paddock: lihat saja, tidak mengelus rusa","Jaga anak di tepi Loch Morlich","Isi diesel penuh untuk pulang"],["Foto rusa kutub dari dekat dan papan namanya","Foto Loch Morlich dengan gunung di belakang","Rapikan koper malam ini"]],
  "ut2026-12-31":[["Gandeng anak di bendungan dan tangga ikan","Turunkan koper dan rapikan mobil di rumah"],["Foto tangga ikan dan kota Pitlochry","Foto odometer dan mobil kotor sesampai rumah","Pindahkan semua foto ke laptop"]]
 };
 JOB["pp2026-12-26"]=[[...JOB["ut2026-12-26"][0],"Isi solar dan muat koper malam ini"],[...JOB["ut2026-12-26"][1],"Rapikan koper malam ini, besok berangkat 07.00"]];
 JOB["pp2026-12-27"]=[["Cek jadwal kereta lewat viaduct sebelum jalan","Awasi jam: harus lanjut dari Fort William paling lambat 10.15","Gandeng anak di jalur viaduct, bisa licin","Gandeng anak di tepi kanal Fort Augustus dan cari Nessie bareng","Isi diesel penuh di Inverness, besok ke ujung utara"],["Foto viaduct dari titik pandang, lalu Loch Shiel","Foto Commando Memorial dengan Ben Nevis di belakang kalau cerah","Siapkan bekal dan camilan untuk besok"]];
 JOB["pp2026-12-28"]=[["Cek gerbang salju dan angin jam 07.00, putuskan jadi atau tukar hari","Istirahat tiap ±2 jam, hari ini nyetir ±6 jam","Bawa anak ke toilet di John o’ Groats, di Duncansby Head tidak ada","Gandeng anak terus di Duncansby Head, tebing curam dan angin kencang","Gandeng anak di pantai Thurso, tepi air"],["Siapkan bekal siang cadangan, kafe bisa tutup","Siapkan selimut, hiburan dan camilan di kursi belakang","Foto papan John o’ Groats","Foto mercusuar dan tebing Duncansby Head dari dekat parkiran","Video 5 detik angin kencang","Rapikan koper malam ini, besok pindah hotel"]];
-JOB["pp2026-12-29"]=[["Check-out Premier Inn, semua koper masuk bagasi","Siapkan kartu member, tiket dan bukti parkir Urquhart di HP","Siapkan penutup telinga anak di Fort George, bisa ada suara keras","Bawa anak ke toilet di Fort George sebelum ke Culloden","Bayar parkir Culloden £5","Check-in Holiday Inn Express dan daftarkan plat mobil di terminal parkir","Gandeng anak di tembok benteng, tangga dan menara castle"],["Cek tidak ada barang tertinggal di kamar Premier Inn","Siapkan bekal siang untuk di mobil","Foto Fort George dari atas tembok","Foto lapangan Culloden","Foto castle dengan Loch Ness di belakang"]];
+JOB["pp2026-12-29"]=[["Check-out Premier Inn, semua koper masuk bagasi","Siapkan kartu member, tiket masuk dan tiket parkir Urquhart di HP. Tiket parkir ditunjukkan ke petugas","Siapkan penutup telinga anak di Fort George, bisa ada suara keras","Bawa anak ke toilet di Fort George sebelum ke Culloden","Bayar parkir Culloden £5","Check-in Holiday Inn Express dan daftarkan plat mobil di terminal parkir","Gandeng anak di tembok benteng, tangga dan menara castle"],["Cek tidak ada barang tertinggal di kamar Premier Inn","Siapkan bekal siang untuk di mobil","Foto Fort George dari atas tembok","Foto lapangan Culloden","Foto castle dengan Loch Ness di belakang"]];
 JOB["pp2026-12-31"]=[["Check-out Holiday Inn Express sebelum 08.30","Cek cuaca pagi: cerah mampir Queen’s View, berkabut langsung Pitlochry","Gandeng anak di titik pandang, bendungan dan tangga ikan","Turunkan koper dan rapikan mobil di rumah"],["Foto Loch Tummel dari Queen’s View","Foto tangga ikan dan kota Pitlochry","Foto odometer dan mobil kotor sesampai rumah","Pindahkan semua foto ke laptop"]];
 const jobOf=d=>JOB[st.route+d.d]||JOB["ut"+d.d];
 const tick=(id,t)=>`<li><label><input type="checkbox" data-task="${id}"${(st.task||{})[id]?" checked":""}><span>${esc(t)}</span></label></li>`;
@@ -766,16 +767,17 @@ const PK={
 "2026-12-30":[["Cairngorm Reindeer Centre","Berbayar, tarif belum pasti","Parkiran kecil di seberang centre, datang lebih awal","Cairngorm Reindeer Centre"],["Pantai Loch Morlich","1 jam £2, 3 jam £3, seharian £5","RingGo 53304","Loch Morlich beach car park"],["Premier Inn Aviemore","Gratis untuk tamu","Dari sini jalan kaki ke pusat kota. Cadangan: Grampian Road, 4 jam £3","Premier Inn Aviemore PH22 1PX"]],
 "2026-12-31":[["Pitlochry Dam","Maks 2 jam","Cek papan di lokasi","Pitlochry Dam Visitor Centre PH16 5AP"],["Pusat kota Pitlochry","1 jam £1,50, 2 jam £2,50","15 menit pertama gratis, Senin–Sabtu 08.00–18.00","Atholl Road car park Pitlochry"]]};
 const TKU=[TK[0],
- ["Urquhart Castle","29 Des, 13.30","Member Historic Scotland gratis. Bukan member: dewasa £14 online atau £16 di loket, anak 7–15 £7. Di bawah 7 tahun gratis. Kalau habis online, di loket juga tidak dijual.","Pesan online, tambahkan parkir","https://www.historicenvironment.scot/visit/all/urquhart-castle/plan-your-visit/",1],
+ ["Urquhart Castle","29 Des, 13.30","3 tiket member dan 1 tiket parkir mobil. Datang antara 13.30 dan 14.00. Kartu member wajib dibawa. Tas di atas 30 liter tidak boleh masuk.","","https://www.historicenvironment.scot/visit/all/urquhart-castle/plan-your-visit/",0,1],
  ["Fort George","29 Des, 10.00","Member Historic Scotland gratis. Bukan member: dewasa £10 online atau £11 di tempat, anak 7–15 £5.","Pesan online atau beli di tempat","https://www.historicenvironment.scot/visit/all/fort-george/plan-your-visit/",0],
  TK[2],["Naik Monumen Glenfinnan","27 Des, opsional","Keluarga £13. Buka 10.00–12.00 dan 14.00–16.00. Melihat viaduct dan Loch Shiel gratis.","Beli di visitor centre","https://www.nts.org.uk/visit/places/glenfinnan-monument/planning-your-visit",0]];
 const TFREEU="Gratis: Glencoe Lochan, visitor centre Glencoe, viaduct Glenfinnan, Fort Augustus, John o’ Groats, Dunnet Head, pantai Thurso, Inverness Castle dari luar, Loch Morlich, bendungan Pitlochry.";
 const HI=["Premier Inn Inverness East","Gratis untuk tamu","Tanya resepsionis","Premier Inn Inverness East IV2 3BW"];
+const UQ=["Urquhart Castle","Sudah dipesan, berlaku 2 jam","Tunjukkan tiket parkir ke petugas","Urquhart Castle"];
 const PKU={
 "2026-12-26":[PK["2026-12-26"][0],PK["2026-12-26"][1],PK["2026-12-27"][1],["Premier Inn Fort William","Gratis untuk tamu","Daftarkan nomor mobil di resepsionis","Premier Inn Fort William PH33 6AN"]],
 "2026-12-27":[PK["2026-12-27"][0],PK["2026-12-28"][0],PK["2026-12-28"][1],HI],
 "2026-12-28":[["John o’ Groats","Gratis","Parkiran dekat papan. Toilet umum ±20p, siapkan koin","John o' Groats car park"],["Dunnet Head","Gratis","Parkiran kecil dekat mercusuar, jalan B855 sempit","Dunnet Head Viewpoint"],["Thurso","Cek papan di lokasi","Dekat pantai atau pusat kota","Thurso beach car park"],HI],
-"2026-12-29":[["Fort George","Gratis","Parkiran di depan benteng","Fort George Ardersier IV2 7TD"],...PK["2026-12-29"]],
+"2026-12-29":[["Fort George","Gratis","Parkiran di depan benteng","Fort George Ardersier IV2 7TD"],UQ,...PK["2026-12-29"].slice(1)],
 "2026-12-30":[PK["2026-12-30"][0],PK["2026-12-30"][1],["Aviemore, Grampian Road","4 jam £3","Dekat pusat kota","Grampian Road car park Aviemore"],HI],
 "2026-12-31":PK["2026-12-31"]};
 const TFREEP="Gratis: Glencoe Lochan, Neptune’s Staircase, viaduct Glenfinnan, Commando Memorial, Fort Augustus, John o’ Groats, Duncansby Head, pantai Thurso, lapangan Culloden, Loch Morlich, titik pandang Queen’s View, bendungan Pitlochry. Sebagian parkirnya berbayar.";
@@ -785,12 +787,12 @@ const PKP={...PKU,
 "2026-12-26":PKU["2026-12-26"].slice(0,3),
 "2026-12-27":[["Fort William","Cek papan di lokasi","Berhenti sebentar untuk toilet dan ngopi","Fort William car park"],["Neptune’s Staircase","Gratis","Parkiran Banavie Locks","Banavie Locks car park PH33 7LY"],PK["2026-12-28"][0],["Commando Memorial","Gratis","Tanpa toilet","Commando Memorial Spean Bridge"],PK["2026-12-28"][1],HI],
 "2026-12-28":[PKU["2026-12-28"][0],["Duncansby Head","Gratis","Parkiran kecil dekat mercusuar, tanpa toilet","Duncansby Head Lighthouse car park"],PKU["2026-12-28"][2],HI],
-"2026-12-29":[PKU["2026-12-29"][0],["Culloden","£5, gratis untuk member National Trust for Scotland","Buka 08.00–18.00","Culloden Battlefield car park IV2 5EU"],...PK["2026-12-29"],HX],
+"2026-12-29":[PKU["2026-12-29"][0],["Culloden","£5, gratis untuk member National Trust for Scotland","Buka 08.00–18.00","Culloden Battlefield car park IV2 5EU"],UQ,...PK["2026-12-29"].slice(1),HX],
 "2026-12-31":[["Queen’s View","£3 per hari","Bawa kartu dan koin","Queen's View Visitor Centre Pitlochry"],...PK["2026-12-31"]]};
 function fillTiket(){
  const Rt=R(),gb=st.route==="gb",pp=st.route==="pp",row=(n,x,btn)=>`<li><span>${esc(n)}${x}</span>${btn}</li>`;
  const T=gb?TK:TKU,PP=gb?PK:pp?PKP:PKU;
- const tk=T.map(([n,w,x,c,u,h])=>row(n,`<small>${esc(w)}</small><small>${esc(x)}</small><small class="${h?"hot":""}">${esc(c)}</small>`,`<a class="btn o" href="${esc(u)}">Beli</a>`));
+ const tk=T.map(([n,w,x,c,u,h,ok])=>row(n,`<small>${esc(w)}</small><small>${esc(x)}</small>${c?`<small class="${h?"hot":""}">${esc(c)}</small>`:""}`,ok?`<b class="ok">✓ Dipesan</b>`:`<a class="btn o" href="${esc(u)}">Beli</a>`));
  const pk=Rt.days.map(d=>`<h5>${esc(dlong(d.d))}</h5><ul class="fuel">${PP[d.d].map(([n,p,x,q])=>`<li><span>${esc(n)}<small><b>${esc(p)}</b></small><small>${esc(x)}</small></span><a class="btn o s" href="${esc(gq(q))}">Arah</a></li>`).join("")}</ul>`).join("");
  $("p-tiket").innerHTML=`<h5>Tiket masuk</h5><p class="note">Total untuk 2 dewasa + 1 anak usia 7–15, dicek 23 Des. Harga berubah kalau anak lebih kecil.</p><ul class="bk">${tk.join("")}</ul><p class="note">${esc(gb?TFREE:pp?TFREEP:TFREEU)}</p>
  <h5>Parkir per hari</h5><p class="note">Pasang aplikasi RingGo dan daftarkan mobil sebelum berangkat. Bawa juga kartu dan koin, karena sinyal bisa hilang.</p>${pk}`;
