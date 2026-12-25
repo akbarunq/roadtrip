@@ -246,8 +246,7 @@ h5{font-size:17px;margin:20px 0 4px}
  <div class="urgent" id="urgent"></div>
  <div class="quick"><button class="chipb tk" data-tab="tiketku">🎫 Tunjukkan tiket</button><button class="chipb" data-tab="foto">📷 Foto tempat</button><button class="chipb" data-tab="tugas">✅ Tugas kami</button><button class="chipb" data-tab="tiket">🎟️ Tiket dan parkir</button><button class="chipb" data-tab="bbm">⛽ Isi diesel</button><button class="chipb" data-tab="uang">£ Anggaran</button><button class="chipb sos" data-tab="sos">Darurat 999</button><button class="chipb" id="hideP" aria-pressed="false">Sembunyikan harga</button></div>
 
- <h2>Pilih rute</h2>
- <p class="lead">Opsi 3 rencana utama kita. Opsi 1 dan 2 disimpan sebagai cadangan. Ketuk untuk mengganti peta dan jadwal.</p>
+ <h2>Rencana kita</h2>
  <div class="concepts" id="concepts"></div>
 
  <h2 id="daysHead">Hari demi hari</h2>
@@ -299,7 +298,7 @@ h5{font-size:17px;margin:20px 0 4px}
  <div id="p-bbm" hidden></div>
  <div id="p-sos" hidden></div>
  <div id="p-bawa" hidden></div>
-<p class="note" id="ver" style="margin-top:16px">Versi 33 · 26 Des 2026</p>
+<p class="note" id="ver" style="margin-top:16px">Versi 34 · 26 Des 2026</p>
 </aside>
 <section class="tkv" id="tkv" role="dialog" aria-modal="true" aria-labelledby="tkvT" hidden></section>
 
@@ -606,7 +605,7 @@ const maps=(r,dest,from)=>{const q=new URLSearchParams({api:1,origin:from||MQ[r[
 /* ---------- state ---------- */
 const SK="roadtrip-hl-v1";
 let st={route:"pp",pack:{}};
-try{const v=JSON.parse(localStorage.getItem(SK));if(v)st={...st,...v};if(!ROUTES[st.route]||st.rv!==14)st.route="pp";st.rv=14;st.task=st.task||{};if(st.task["p1-1"]===undefined)st.task["p1-1"]=true}catch(e){}
+try{const v=JSON.parse(localStorage.getItem(SK));if(v)st={...st,...v};st.route="pp";st.rv=14;st.task=st.task||{};if(st.task["p1-1"]===undefined)st.task["p1-1"]=true}catch(e){}
 if(!st.pd24){st.task={...st.task,"p1-0":true,"p1-4":true};st.pd24=1} // solar dan belanja bekal selesai 24 Des
 if(!st.hb25){st.task={...st.task,"b-ut-PremierInnInvernessEast2729Des2malam":true};st.hb25=1} // Premier Inn 27–29 Des sudah dipesan 25 Des
 if(!st.hb30){st.task={...st.task,"n-hs":true};st.hb30=1} // Keanggotaan plus children sudah dipastikan 25 Des
@@ -655,8 +654,8 @@ function drawMap(){
 
 /* ---------- concepts ---------- */
 function drawConcepts(){
- $("concepts").innerHTML=Object.entries(ROUTES).map(([k,Rt],i)=>{const t=total(Rt);return `<button class="cpt" id="c-${k}" aria-pressed="${st.route===k}" data-k="${k}">${Rt.rec?`<span class="rec">Rencana kita</span>`:""}<b>Opsi ${i+1} · ${esc(Rt.name)}</b><p>${esc(Rt.pitch)}</p><div class="gl"><strong>${gbp(t)}</strong><span>${nights(Rt)} malam · ${miles(Rt).toLocaleString("id-ID")} mil</span></div><div class="gauge" aria-label="${gbp(t)} dari batas £1.500"><i style="width:${Math.min(t/1500*100,100)}%"></i></div><div class="gl note"><span>£0</span><span>batas £1.500</span></div></button>`}).join("");
- $("concepts").querySelectorAll(".cpt").forEach(b=>b.addEventListener("click",()=>{st.route=b.dataset.k;save();sel=startIdx();renderAll()}));
+ $("concepts").innerHTML=Object.entries(ROUTES).filter(([k])=>k==="pp").map(([k,Rt],i)=>{const t=total(Rt);return `<button class="cpt" id="c-${k}" aria-pressed="${st.route===k}" data-k="${k}"><b>${esc(Rt.name)}</b><p>${esc(Rt.pitch)}</p><div class="gl"><strong>${gbp(t)}</strong><span>${nights(Rt)} malam · ${miles(Rt).toLocaleString("id-ID")} mil</span></div><div class="gauge" aria-label="${gbp(t)} dari batas £1.500"><i style="width:${Math.min(t/1500*100,100)}%"></i></div><div class="gl note"><span>£0</span><span>batas £1.500</span></div></button>`}).join("");
+ 
 }
 
 /* ---------- day list ---------- */
