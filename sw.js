@@ -1,4 +1,4 @@
-const CACHE = "roadtrip-v27";
+const CACHE = "roadtrip-v28";
 const CORE = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-180.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE.map(u => new Request(u, {cache: "reload"})))).then(() => self.skipWaiting()));
@@ -20,7 +20,13 @@ self.addEventListener("fetch", e => {
     })));
     return;
   }
-  e.respondWith(fetch(req.mode === "navigate" ? new Request(req.url, {cache: "no-store"}) : req).then(res => {
-    const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); return res;
-  }).catch(() => caches.match(req).then(hit => hit || caches.match("index.html"))));
+  const cached = () => caches.match(req).then(hit => hit || (req.mode === "navigate" ? caches.match("index.html") : undefined));
+  const net = fetch(req.mode === "navigate" ? new Request(req.url, {cache: "no-store"}) : req).then(res => {
+    if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
+    return res;
+  });
+  const orCached = net.catch(() => cached().then(hit => hit || Response.error()));
+  // Sinyal lemah: jangan menunggu lebih dari 4 detik kalau halamannya sudah tersimpan.
+  const slow = new Promise(ok => setTimeout(ok, 4000)).then(cached).then(hit => hit || orCached);
+  e.respondWith(req.mode === "navigate" ? Promise.race([orCached, slow]) : orCached);
 });

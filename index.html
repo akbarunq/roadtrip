@@ -207,6 +207,21 @@ h5{font-size:17px;margin:20px 0 4px}
 .seg{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
 .seg button{min-height:40px;padding:0 12px;border-radius:20px;border:1.5px solid var(--line);background:var(--bg);font-size:14px;font-weight:600}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+/* tiketku: berkas hanya di HP ini */
+.chipb.tk{background:var(--road);border-color:var(--road);color:#fff}
+.tks{border:1.5px solid var(--line);border-radius:18px;padding:14px 16px;margin:12px 0}
+.tks h4{margin:0;font-size:17px;line-height:1.3}.tks small{display:block;color:var(--soft);font-size:14px}
+.tks .acts{margin-top:10px}
+.tkadd{position:relative;overflow:hidden;cursor:pointer}.tkadd input{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:0;cursor:pointer}
+.tkadd:focus-within{outline:3px solid var(--road);outline-offset:2px}
+.tkv{position:fixed;inset:0;z-index:60;background:#fff;color:#111;color-scheme:light;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+.tkv .h,.tkv .f{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px}
+.tkv .h b{display:block;font-size:17px;line-height:1.25}.tkv .h small,.tkv .f small{color:#555;font-size:14px}
+.tkv .icon{background:#fff;border-color:#ccc;color:#111}.tkv .btn{background:#fff;color:#b00020;border:1.5px solid #ccc}
+.tkp{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}
+.tkp>div{flex:0 0 100%;scroll-snap-align:center;overflow:auto;display:grid;place-items:center;padding:0 12px}
+.tkp img{display:block;max-width:100%;max-height:100%;object-fit:contain}
+.tkp>div.z{display:block}.tkp>div.z img{max-width:none;max-height:none;width:220%}
 [hidden]{display:none!important}
 @media(min-width:900px){#map{height:640px}}
 @media(prefers-reduced-motion:reduce){.sheet,.drawer,.veil{transition:none}}
@@ -227,7 +242,7 @@ h5{font-size:17px;margin:20px 0 4px}
  <p class="note" style="margin:8px 4px 0">Ketuk titik untuk membuka harinya</p>
 
  <div class="urgent" id="urgent"></div>
- <div class="quick"><button class="chipb" data-tab="foto">📷 Foto tempat</button><button class="chipb" data-tab="tugas">✅ Tugas kami</button><button class="chipb" data-tab="tiket">🎟️ Tiket dan parkir</button><button class="chipb" data-tab="bbm">⛽ Isi diesel</button><button class="chipb" data-tab="uang">£ Anggaran</button><button class="chipb sos" data-tab="sos">Darurat 999</button><button class="chipb" id="hideP" aria-pressed="false">Sembunyikan harga</button></div>
+ <div class="quick"><button class="chipb tk" data-tab="tiketku">🎫 Tunjukkan tiket</button><button class="chipb" data-tab="foto">📷 Foto tempat</button><button class="chipb" data-tab="tugas">✅ Tugas kami</button><button class="chipb" data-tab="tiket">🎟️ Tiket dan parkir</button><button class="chipb" data-tab="bbm">⛽ Isi diesel</button><button class="chipb" data-tab="uang">£ Anggaran</button><button class="chipb sos" data-tab="sos">Darurat 999</button><button class="chipb" id="hideP" aria-pressed="false">Sembunyikan harga</button></div>
 
  <h2>Pilih rute</h2>
  <p class="lead">Opsi 3 rencana utama kita. Opsi 1 dan 2 disimpan sebagai cadangan. Ketuk untuk mengganti peta dan jadwal.</p>
@@ -264,6 +279,7 @@ h5{font-size:17px;margin:20px 0 4px}
  <div class="dh"><h3 id="drT">Menu</h3><button class="icon" id="closeDrawer" aria-label="Tutup"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
  <div class="tabs" role="tablist">
   <button role="tab" id="t-pesan" aria-selected="true">Pesan</button>
+  <button role="tab" id="t-tiketku" aria-selected="false">Tiketku</button>
   <button role="tab" id="t-tiket" aria-selected="false">Tiket dan parkir</button>
  <button role="tab" id="t-tugas" aria-selected="false">Tugas</button>
   <button role="tab" id="t-foto" aria-selected="false">Foto</button>
@@ -273,6 +289,7 @@ h5{font-size:17px;margin:20px 0 4px}
   <button role="tab" id="t-bawa" aria-selected="false">Bawa</button>
  </div>
  <div id="p-pesan"></div>
+ <div id="p-tiketku" hidden></div>
  <div id="p-tiket" hidden></div>
 <div id="p-tugas" hidden></div>
  <div id="p-foto" hidden></div>
@@ -280,8 +297,9 @@ h5{font-size:17px;margin:20px 0 4px}
  <div id="p-bbm" hidden></div>
  <div id="p-sos" hidden></div>
  <div id="p-bawa" hidden></div>
-<p class="note" id="ver" style="margin-top:16px">Versi 27 · 25 Des 2026</p>
+<p class="note" id="ver" style="margin-top:16px">Versi 28 · 25 Des 2026</p>
 </aside>
+<section class="tkv" id="tkv" role="dialog" aria-modal="true" aria-labelledby="tkvT" hidden></section>
 
 <script>
 {
@@ -662,6 +680,7 @@ function fillSheet(){
  $("sheetBody").innerHTML=`<div class="sh"><div><div class="kick">Hari ${sel+1} · ${esc(dlong(d.d))}</div><h3 id="shT">${esc(d.t)}</h3></div><button class="icon" id="shX" aria-label="Tutup"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
  <div class="facts"><span>${d.m} mil</span><span>${esc(d.h)} nyetir</span><span>Tidur: ${esc(d.s)}</span></div>
  <details class="pt big1"><summary>📷 <span class="o">Tampilkan foto hari ini</span><span class="c">Tutup foto</span> (${phList(d).length})</summary>${phDay(d)}</details>
+ ${tkCard(d)}
  ${sunCard(d)}
  ${noteCard(d)}
  <ul class="tl">${d.tl.map(([t,x])=>`<li><time>${esc(t)}</time><span>${esc(x)}</span></li>`).join("")}</ul>
@@ -675,7 +694,7 @@ function fillSheet(){
  <details class="tg"><summary>Biaya hari ini · ${gbp(dayCost(d))}</summary><div class="costs"><div><span>Hotel</span><span>${gbp(d.c[0])}</span></div><div><span>Makan</span><span>${gbp(food(d))}</span></div><div><span>Parkir</span><span>${gbp(d.c[2])}</span></div><div><span>Tiket</span><span>${gbp(d.c[3])}</span></div><div><span>Diesel (${litres(d.m).toFixed(0)} liter)</span><span>${gbp(fuel(d.m))}</span></div><div><span>Total</span><span>${gbp(dayCost(d))}</span></div></div></details>
  <div class="acts"><a class="btn r" href="${esc(maps(d.r,HOTEL[d.s]?d.s+", "+HOTEL[d.s].a:""))}">Buka rute di Maps</a>${sel>0?`<button class="btn o" id="shP">Hari sebelumnya</button>`:""}${sel<n-1?`<button class="btn o" id="shN">Hari berikutnya</button>`:""}</div>`;
  $("shX").addEventListener("click",closeAll);
- wireTicks($("sheetBody"));$("jobAll")?.addEventListener("click",()=>{closeAll();openDrawer("tugas")});
+ tkWire($("sheetBody"));wireTicks($("sheetBody"));$("jobAll")?.addEventListener("click",()=>{closeAll();openDrawer("tugas")});
  $("sheetBody").querySelectorAll("[data-mk]").forEach(b=>b.addEventListener("click",()=>{st.meal=st.meal||{};st.meal[d.d]={...mealPick(d),[b.dataset.mk]:+b.dataset.mv};save();drawConcepts();drawDays();fillSheet()}));
  $("shP")?.addEventListener("click",()=>setSel(sel-1));
  $("shN")?.addEventListener("click",()=>setSel(sel+1));
@@ -703,7 +722,7 @@ const PREP=[
   ["a","Belanja bekal: roti, buah, sereal, susu, camilan anak dan isi termos"],["i","Kemas obat rutin, obat demam anak dan P3K"],["i","Kemas sepatu anti licin, jaket tahan air dan sarung tangan bertiga"]]},
  {t:"Koper dan kamera",g:"25 Des",x:[
   ["a","Unduh peta offline Highlands di Google Maps"],["a","Pasang aplikasi RingGo untuk parkir dan daftarkan mobil"],["a","Simpan nomor breakdown dan asuransi di HP berdua"],["i","Siapkan tas anak: baju ganti, mainan favorit, camilan, kantong baju basah"],["a","Ceritakan rencana perjalanan ke anak pakai foto tempatnya"],
-  ["i","Packing baju, satu kantong per orang"],["i","Isi baterai HP dan kamera, kosongkan memori, siapkan power bank"],["i","Foto persiapan: bagasi terbuka, bekal di meja, tangan mengerok es"],["i","Rekam layar web app untuk reel, harga disembunyikan dulu"]]},
+  ["i","Packing baju, satu kantong per orang"],["i","Isi baterai HP dan kamera, kosongkan memori, siapkan power bank"],["i","Foto persiapan: bagasi terbuka, bekal di meja, tangan mengerok es"],["i","Rekam layar web app untuk reel, harga disembunyikan dulu"],["b","Isi menu Tiketku di HP masing-masing, simpan juga tiketnya di galeri"]]},
  {t:"Pagi berangkat",g:"26 Des",x:[
   ["a","Kerok es di kaca, cek peringatan cuaca dan kondisi jalan"],["a","Muat koper, pasang anak di child seat"],
   ["i","Kemas bekal dan taruh di kursi depan"],["a","Cek kompor, pemanas, jendela dan kunci rumah"],["a","Cek info tujuan pertama: jam buka, angin, tiket"],["a","Siapkan sarapan"],["i","Cek semua koper dan tas sudah lengkap"]]}];
@@ -798,10 +817,58 @@ function fillTiket(){
  <h5>Parkir per hari</h5><p class="note">Pasang aplikasi RingGo dan daftarkan mobil sebelum berangkat. Bawa juga kartu dan koin, karena sinyal bisa hilang.</p>${pk}`;
 }
 
+/* ---------- tiketku ----------
+   Berkas tiket hanya disimpan di IndexedDB HP ini. Tidak ada yang dikirim ke mana pun dan tidak ada yang masuk repo. */
+const TKS=[["prem","Premier Inn Inverness East","27–29 Des · reservasi hotel",["2026-12-27","2026-12-28"]],
+ ["urq","Urquhart Castle, tiket masuk","29 Des, datang 13.30–14.00 · 3 tiket, siapkan juga kartu member",["2026-12-29"]],
+ ["urp","Urquhart Castle, tiket parkir","29 Des · tunjukkan ke petugas",["2026-12-29"]],
+ ["hix","Holiday Inn Express Inverness","29–31 Des · reservasi hotel, check-in mulai 15.00",["2026-12-29","2026-12-30"]],
+ ["pad","Paddock rusa kutub","30 Des, 10.30 · 3 tiket, siapkan juga kartu mahasiswa",["2026-12-30"]],
+ ["lain","Lainnya","Misalnya konfirmasi asuransi atau nomor breakdown",[]]];
+let tkN={},tkMsg="",tkBusy="",tkURL=[],tkBack=null,tkLock=null;
+const tkDB=()=>new Promise((ok,no)=>{const q=indexedDB.open("tiketku",1);q.onupgradeneeded=()=>q.result.createObjectStore("f",{keyPath:"id",autoIncrement:true}).createIndex("slot","slot");q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});
+async function tkDo(mode,fn){const db=await tkDB();try{return await new Promise((ok,no)=>{const t=db.transaction("f",mode),q=fn(t.objectStore("f"));t.oncomplete=()=>ok(q.result);t.onerror=t.onabort=()=>no(t.error)})}finally{db.close()}}
+const tkGet=k=>tkDo("readonly",o=>o.index("slot").getAll(k));
+async function tkCount(){try{const n={};for(const[k]of TKS)n[k]=0;await Promise.all(TKS.map(async([k])=>{n[k]=await tkDo("readonly",o=>o.index("slot").count(k))}));tkN=n}catch{tkMsg="Browser ini tidak mengizinkan penyimpanan. Matikan mode Private, lalu coba lagi."}
+ fillTiketku();if($("sheet").classList.contains("open")){const c=$("tkDay");if(c){const d=document.createElement("div");d.innerHTML=tkCard(R().days[sel]);c.replaceWith(d.firstElementChild);tkWire($("tkDay"))}}}
+const tkOk=b=>new Promise(ok=>{const u=URL.createObjectURL(b),i=new Image();i.onload=()=>{URL.revokeObjectURL(u);ok(i.naturalWidth>0)};i.onerror=()=>{URL.revokeObjectURL(u);ok(false)};i.src=u});
+/* PDF diubah jadi gambar per halaman, karena iPhone hanya menampilkan halaman pertama PDF di dalam web app. */
+async function tkPdf(f){const L=await import(new URL("vendor/pdf.min.mjs",location.href).href);L.GlobalWorkerOptions.workerSrc=new URL("vendor/pdf.worker.min.mjs",location.href).href;
+ const task=L.getDocument({data:new Uint8Array(await f.arrayBuffer()),isEvalSupported:false}),pdf=await task.promise,out=[];
+ try{for(let i=1;i<=Math.min(pdf.numPages,20);i++){const p=await pdf.getPage(i),v0=p.getViewport({scale:1}),v=p.getViewport({scale:Math.min(3,2400/Math.max(v0.width,v0.height))}),c=document.createElement("canvas");c.width=Math.ceil(v.width);c.height=Math.ceil(v.height);await p.render({canvasContext:c.getContext("2d"),viewport:v,background:"#fff"}).promise;const b=await new Promise(ok=>c.toBlob(ok,"image/png"));c.width=c.height=0;if(!b)throw Error("render");out.push(b)}}finally{task.destroy()}return out}
+async function tkAdd(k,files){tkMsg="";tkBusy=k;fillTiketku();let bad=0,pdfBad=0,n=0;
+ for(const f of files){const pdf=f.type==="application/pdf"||/\.pdf$/i.test(f.name);let bs=[];
+  try{bs=pdf?await tkPdf(f):[f]}catch{pdfBad++;continue}
+  for(const b of bs){if(!await tkOk(b)){bad++;continue}
+   try{const buf=await b.arrayBuffer();await tkDo("readwrite",o=>o.add({slot:k,type:b.type||"image/jpeg",buf}));n++}catch{tkMsg="Gagal menyimpan. Penyimpanan HP mungkin penuh atau browser dalam mode Private."}}}
+ if(pdfBad)tkMsg="PDF tidak bisa dibuka. Coba lagi saat ada sinyal, atau screenshot tiketnya lalu pilih fotonya.";else if(bad)tkMsg="Ada berkas yang tidak bisa dibaca. Screenshot tiketnya, lalu pilih fotonya.";else if(n&&!tkMsg)tkMsg=`${n} gambar tersimpan di HP ini. Ketuk Tunjukkan untuk memastikan kodenya jelas.`;
+ tkBusy="";navigator.storage?.persist?.().catch(()=>{});await tkCount()}
+const tkShowBtn=k=>`<button class="btn r s" data-tkshow="${k}">Tunjukkan${tkN[k]>1?` (${tkN[k]})`:""}</button>`;
+function fillTiketku(){const app=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+ $("p-tiketku").innerHTML=`<p class="note">Pilih foto, screenshot atau PDF tiketnya sekali saja. Setelah itu bisa dibuka di sini walaupun tidak ada sinyal.</p><p class="note" role="status" style="color:var(--road);font-weight:600">${esc(tkMsg)}</p>${TKS.map(([k,n,w])=>`<div class="tks"><h4>${esc(n)}</h4><small>${esc(w)}</small><div class="acts">${tkN[k]?tkShowBtn(k):""}<label class="btn o s tkadd">${tkBusy===k?"Menyimpan…":tkN[k]?"Tambah":"Pilih foto atau PDF"}<input type="file" accept="image/*,application/pdf" multiple data-tkadd="${k}" aria-label="Tambah berkas ${esc(n)}"${tkBusy?" disabled":""}></label></div></div>`).join("")}
+ <ul class="rule"><li>Tiket hanya tersimpan di HP ini, tidak ikut ke internet. Orang lain yang membuka link ini tidak bisa melihatnya, jadi HP satunya perlu diisi sendiri.</li><li>${app?"Kamu membukanya dari ikon di layar utama. Buka terus dari ikon ini, karena isi tiket di Safari terpisah.":"Isi tiket di Safari dan di ikon layar utama terpisah. Isi di tempat yang nanti kamu buka saat hari H."}</li><li>Tetap simpan tiket di galeri atau Wallet sebagai cadangan, karena isinya hilang kalau data browser dihapus.</li></ul>`;
+ tkWire($("p-tiketku"))}
+function tkCard(d){const a=st.route==="pp"?TKS.filter(x=>x[3].includes(d.d)):[];return a.length?`<div class="card" id="tkDay"><div class="hand">Tiket hari ini</div><ul class="fuel">${a.map(([k,n,w])=>`<li><span>${esc(n)}<small>${esc(w)}</small></span>${tkN[k]?tkShowBtn(k):`<button class="btn o s" data-tkgo>Isi dulu</button>`}</li>`).join("")}</ul></div>`:""}
+function tkWire(el){el.querySelectorAll("[data-tkshow]").forEach(b=>b.addEventListener("click",()=>tkOpen(b.dataset.tkshow)));
+ el.querySelectorAll("[data-tkgo]").forEach(b=>b.addEventListener("click",()=>{closeAll();openDrawer("tiketku")}));
+ el.querySelectorAll("[data-tkadd]").forEach(i=>i.addEventListener("change",()=>{if(i.files.length)tkAdd(i.dataset.tkadd,[...i.files])}))}
+async function tkOpen(k,at=0){const a=await tkGet(k),V=$("tkv"),T=TKS.find(x=>x[0]===k);tkURL.forEach(u=>URL.revokeObjectURL(u));if(!a.length){tkClose();return tkCount()}
+ if(V.hidden)tkBack=document.activeElement;tkURL=a.map(x=>URL.createObjectURL(new Blob([x.buf],{type:x.type})));
+ V.innerHTML=`<div class="h"><div><b id="tkvT">${esc(T[1])}</b><small>${esc(T[2])}</small></div><button class="icon" id="tkX" aria-label="Tutup"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="tkp" id="tkP">${tkURL.map((u,i)=>`<div><img src="${u}" alt="${esc(T[1])}, gambar ${i+1}"></div>`).join("")}</div><div class="f"><small id="tkC"></small><button class="btn s" id="tkD">Hapus</button></div>`;
+ V.hidden=false;const P=$("tkP");let cur=-1,sure=false;
+ const upd=()=>{const i=Math.max(0,Math.min(a.length-1,Math.round(P.scrollLeft/(P.clientWidth||1))));if(i===cur)return;cur=i;sure=false;$("tkD").textContent="Hapus";$("tkC").textContent=`${a.length>1?`${i+1} dari ${a.length}, geser untuk berikutnya. `:""}Ketuk gambar untuk memperbesar.`};
+ P.scrollLeft=at*P.clientWidth;upd();P.addEventListener("scroll",upd,{passive:true});
+ P.querySelectorAll("img").forEach(i=>i.addEventListener("click",()=>i.parentNode.classList.toggle("z")));
+ $("tkX").addEventListener("click",tkClose);$("tkX").focus();
+ $("tkD").addEventListener("click",async()=>{if(!sure){sure=true;$("tkD").textContent="Ketuk lagi untuk hapus";return}await tkDo("readwrite",o=>o.delete(a[cur].id));tkMsg="";await tkCount();tkOpen(k,Math.max(0,cur-1))});
+ try{tkLock=tkLock||await navigator.wakeLock?.request("screen")}catch{}if(V.hidden)tkFree()}
+function tkFree(){tkLock?.release?.().catch(()=>{});tkLock=null}
+function tkClose(){$("tkv").hidden=true;$("tkv").innerHTML="";tkURL.forEach(u=>URL.revokeObjectURL(u));tkURL=[];tkFree();if(tkBack?.isConnected)tkBack.focus();tkBack=null}
+
 /* ---------- drawer ---------- */
 function fillDrawer(){
  const Rt=R(),ds=Rt.days;
- fillTugas();fillTiket();
+ fillTugas();fillTiket();fillTiketku();
  $("p-foto").innerHTML=`<p class="note">Urut sesuai hari. Sebagian foto diambil di musim lain, jadi warnanya bisa beda dengan Desember.</p>`+ds.map(d=>`<h5>${esc(dlong(d.d))}</h5><div class="phg">${phList(d).map(([k,x])=>phFig(k,x)).join("")}</div>`).join("");
  const cat=[["Hotel",ds.reduce((s,x)=>s+x.c[0],0)],["Makan",ds.reduce((s,x)=>s+food(x),0)],["BBM",ds.reduce((s,x)=>s+fuel(x.m),0)],["Tiket",ds.reduce((s,x)=>s+x.c[3],0)],["Parkir",ds.reduce((s,x)=>s+x.c[2],0)],["Cadangan",RES]];
  const mx=Math.max(...cat.map(c=>c[1])),t=total(Rt);
@@ -814,7 +881,7 @@ function fillDrawer(){
  $("p-bawa").innerHTML=`<ul class="ck">${PACK.map((t,i)=>`<li><label><input type="checkbox" id="pk${i}"${st.pack["pk"+i]?" checked":""}><span>${esc(t)}</span></label></li>`).join("")}</ul><div class="links"><a class="btn o" href="https://weather.metoffice.gov.uk/warnings-and-advice/uk-warnings">Peringatan cuaca</a><a class="btn o" href="https://www.traffic.gov.scot/">Traffic Scotland</a><a class="btn o" href="https://www.traffic.gov.scot/winter-driving">Nyetir musim dingin</a></div>`;
  $("p-bawa").querySelectorAll("input").forEach(c=>c.addEventListener("change",()=>{st.pack[c.id]=c.checked;save()}));
 }
-const TABS=["pesan","tiket","tugas","foto","uang","bbm","sos","bawa"];
+const TABS=["pesan","tiket","tugas","foto","uang","bbm","sos","bawa","tiketku"];
 function showTab(k){TABS.forEach(j=>{$("t-"+j).setAttribute("aria-selected",j===k);$("p-"+j).hidden=j!==k});$("drawer").scrollTop=0}
 TABS.forEach(k=>$("t-"+k).addEventListener("click",()=>showTab(k)));
 document.querySelectorAll(".quick [data-tab]").forEach(b=>b.addEventListener("click",()=>openDrawer(b.dataset.tab)));
@@ -825,7 +892,7 @@ document.addEventListener("error",e=>{const i=e.target;if(i.tagName==="IMG"){con
 $("openDrawer").addEventListener("click",()=>openDrawer("pesan"));
 $("closeDrawer").addEventListener("click",closeAll);
 $("veil").addEventListener("click",closeAll);
-addEventListener("keydown",e=>{if(e.key==="Escape")closeAll()});
+addEventListener("keydown",e=>{if(e.key==="Escape")$("tkv").hidden?closeAll():tkClose()});
 $("prev").addEventListener("click",()=>setSel(sel-1));
 $("next").addEventListener("click",()=>setSel(sel+1));
 $("np").addEventListener("click",openSheet);
@@ -840,6 +907,7 @@ function renderAll(){drawConcepts();drawUrgent();drawDays();drawMap();drawBar()}
 sel=startIdx();
 $("zoomB").addEventListener("click",()=>{st.zoom=!st.zoom;save();drawMap()});
 renderAll();
+tkCount();
 loadKond();
 hideBtn();runMask();
 
