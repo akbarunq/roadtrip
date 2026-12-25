@@ -298,7 +298,7 @@ h5{font-size:17px;margin:20px 0 4px}
  <div id="p-bbm" hidden></div>
  <div id="p-sos" hidden></div>
  <div id="p-bawa" hidden></div>
-<p class="note" id="ver" style="margin-top:16px">Versi 30 · 25 Des 2026</p>
+<p class="note" id="ver" style="margin-top:16px">Versi 31 · 25 Des 2026</p>
 </aside>
 <section class="tkv" id="tkv" role="dialog" aria-modal="true" aria-labelledby="tkvT" hidden></section>
 
@@ -306,12 +306,12 @@ h5{font-size:17px;margin:20px 0 4px}
 {
 /* ---------- places ---------- */
 const PL={
- gla:[55.86,-4.25,"Glasgow"],tyn:[56.43,-4.71,"Tyndrum"],glc:[56.68,-5.10,"Glencoe"],fw:[56.82,-5.11,"Fort William"],gfn:[56.87,-5.44,"Glenfinnan"],
+ gla:[55.86,-4.25,"Glasgow"],tyn:[56.4356,-4.7107,"Green Welly, Tyndrum"],glc:[56.68,-5.10,"Glencoe"],fw:[56.82,-5.11,"Fort William"],gfn:[56.87,-5.44,"Glenfinnan"],
  fa:[57.14,-4.68,"Fort Augustus"],urq:[57.32,-4.44,"Urquhart"],inv:[57.48,-4.22,"Inverness"],dor:[57.88,-4.03,"Dornoch"],thu:[58.59,-3.52,"Thurso"],
  dun:[58.67,-3.38,"Dunnet Head"],jog:[58.64,-3.07,"John o’ Groats"],rein:[57.17,-3.69,"Rusa kutub"],nep:[56.85,-5.13,"Neptune’s Staircase"],avi:[57.19,-3.83,"Aviemore"],pit:[56.70,-3.73,"Pitlochry"],
  gmr:[56.63,-4.83,"Glencoe resort"],gvc:[56.67,-5.08,"Glencoe Visitor Centre"],loc:[56.69,-5.09,"Glencoe Lochan"],kin:[56.715,-4.964,"Kinlochleven"],fge:[57.584,-4.07,"Fort George"],com:[56.898,-4.944,"Commando Memorial"],cul:[57.478,-4.093,"Culloden"],dnc:[58.644,-3.026,"Duncansby Head"],qv:[56.717,-3.859,"Queen’s View"]
 };
-const MQ={gla:"Glasgow",tyn:"Tyndrum",glc:"Three Sisters viewpoint Glencoe",nep:"Neptune's Staircase Banavie",fw:"Fort William",gfn:"Glenfinnan Monument",fa:"Fort Augustus",urq:"Urquhart Castle",inv:"Inverness",dor:"Dornoch",thu:"Thurso",dun:"Dunnet Head Lighthouse KW14 8XS",jog:"John o' Groats",rein:"Cairngorm Reindeer Centre",avi:"Aviemore",pit:"Pitlochry",per:"Perth",edi:"Edinburgh",ncl:"Newcastle upon Tyne",liv:"Royal Albert Dock Liverpool",teb:"Tebay Services",hex:"Hexham",anf:"Anfield",gmr:"Glencoe Mountain Resort PH49 4HZ",gvc:"Glencoe Visitor Centre PH49 4HX",loc:"Glencoe Lochan car park PH49 4HT",kin:"Tailrace Inn Kinlochleven PH50 4QH",fge:"Fort George Ardersier IV2 7TD",com:"Commando Memorial Spean Bridge",cul:"Culloden Battlefield car park IV2 5EU",dnc:"Duncansby Head Lighthouse car park",qv:"Queen's View Visitor Centre Pitlochry"};
+const MQ={gla:"Glasgow",tyn:"The Green Welly Stop, Tyndrum FK20 8RY",glc:"Three Sisters viewpoint Glencoe",nep:"Neptune's Staircase Banavie",fw:"Fort William",gfn:"Glenfinnan Monument",fa:"The Riggs car park, Fort Augustus PH32 4DD",urq:"Urquhart Castle",inv:"Inverness",dor:"Dornoch",thu:"Thurso",dun:"Dunnet Head Lighthouse KW14 8XS",jog:"John o' Groats Signpost",rein:"Cairngorm Reindeer Centre",avi:"Aviemore",pit:"Pitlochry Dam Visitor Centre PH16 5ND",per:"Perth",edi:"Edinburgh",ncl:"Newcastle upon Tyne",liv:"Royal Albert Dock Liverpool",teb:"Tebay Services",hex:"Hexham",anf:"Anfield",gmr:"Glencoe Mountain Resort PH49 4HZ",gvc:"Glencoe Visitor Centre PH49 4HX",loc:"Glencoe Lochan car park PH49 4HT",kin:"Tailrace Inn Kinlochleven PH50 4QH",fge:"Fort George Ardersier IV2 7TD",com:"Commando Memorial Spean Bridge",cul:"Culloden Battlefield car park IV2 5EU",dnc:"Duncansby Head Lighthouse car park",qv:"Queen's View Visitor Centre Pitlochry"};
 
 /* ---------- routes ---------- */
 const ROUTES={
@@ -596,7 +596,8 @@ const dnum=s=>pd(s).getDate();
 const dlong=s=>pd(s).toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long"});
 const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
 const tkey=today.getFullYear()+"-"+String(today.getMonth()+1).padStart(2,"0")+"-"+String(today.getDate()).padStart(2,"0");
-const maps=(r,dest)=>{const q=new URLSearchParams({api:1,origin:MQ[r[0]],destination:dest||MQ[r[r.length-1]],travelmode:"driving"});const w=r.slice(1,-1).map(k=>MQ[k]);if(w.length)q.set("waypoints",w.join("|"));return "https://www.google.com/maps/dir/?"+q};
+const orig=(Rt,i)=>{const p=i>0&&Rt.days[i-1].s;return p&&HOTEL[p]?p+", "+HOTEL[p].a:""};
+const maps=(r,dest,from)=>{const q=new URLSearchParams({api:1,origin:from||MQ[r[0]],destination:dest||MQ[r[r.length-1]],travelmode:"driving"});const w=r.slice(1,-1).map(k=>MQ[k]);if(w.length)q.set("waypoints",w.join("|"));return "https://www.google.com/maps/dir/?"+q};
 
 /* ---------- state ---------- */
 const SK="roadtrip-hl-v1";
@@ -670,7 +671,7 @@ function drawBar(){
  $("npK").textContent=diff===0?`Hari ini · hari ${sel+1} dari ${n}`:diff>0?`Hari ${sel+1} dari ${n} · ${diff} hari lagi`:`Hari ${sel+1} dari ${n} · sudah lewat`;
  $("npT").textContent=d.t;
  $("npM").textContent=`${d.m} mil · ${d.h} · tidur: ${d.s}`;
- $("npGo").href=maps(d.r,HOTEL[d.s]?d.s+", "+HOTEL[d.s].a:"");
+ $("npGo").href=maps(d.r,HOTEL[d.s]?d.s+", "+HOTEL[d.s].a:"",orig(Rt,sel));
  $("npP").style.width=((sel+1)/n*100)+"%";
  $("prev").disabled=sel===0;$("next").disabled=sel===n-1;
  $("prev").style.opacity=sel===0?.4:1;$("next").style.opacity=sel===n-1?.4:1;
@@ -695,7 +696,7 @@ function fillSheet(){
  ${fuelCard(d)}
  <details class="tg" open><summary>Kalau kondisi berubah</summary><div>${esc(d.b)}</div></details>
  <details class="tg"><summary>Biaya hari ini · ${gbp(dayCost(d))}</summary><div class="costs"><div><span>Hotel</span><span>${gbp(d.c[0])}</span></div><div><span>Makan</span><span>${gbp(food(d))}</span></div><div><span>Parkir</span><span>${gbp(d.c[2])}</span></div><div><span>Tiket</span><span>${gbp(d.c[3])}</span></div><div><span>Diesel (${litres(d.m).toFixed(0)} liter)</span><span>${gbp(fuel(d.m))}</span></div><div><span>Total</span><span>${gbp(dayCost(d))}</span></div></div></details>
- <div class="acts"><a class="btn r" href="${esc(maps(d.r,HOTEL[d.s]?d.s+", "+HOTEL[d.s].a:""))}">Buka rute di Maps</a>${sel>0?`<button class="btn o" id="shP">Hari sebelumnya</button>`:""}${sel<n-1?`<button class="btn o" id="shN">Hari berikutnya</button>`:""}</div>`;
+ <div class="acts"><a class="btn r" href="${esc(maps(d.r,HOTEL[d.s]?d.s+", "+HOTEL[d.s].a:"",orig(Rt,sel)))}">Buka rute di Maps</a>${sel>0?`<button class="btn o" id="shP">Hari sebelumnya</button>`:""}${sel<n-1?`<button class="btn o" id="shN">Hari berikutnya</button>`:""}</div>`;
  $("shX").addEventListener("click",closeAll);
  tkWire($("sheetBody"));wireTicks($("sheetBody"));$("jobAll")?.addEventListener("click",()=>{closeAll();openDrawer("tugas")});
  $("sheetBody").querySelectorAll("[data-mk]").forEach(b=>b.addEventListener("click",()=>{st.meal=st.meal||{};st.meal[d.d]={...mealPick(d),[b.dataset.mk]:+b.dataset.mv};save();drawConcepts();drawDays();fillSheet()}));
