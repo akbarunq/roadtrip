@@ -141,6 +141,25 @@ details.tg>div{padding:0 0 14px}
 .row div{height:10px;background:var(--chip);border-radius:5px;overflow:hidden}
 .row div i{display:block;height:100%;background:var(--ink)}
 .row b{font-variant-numeric:tabular-nums}
+.bch{display:grid;gap:12px;margin:14px 0 6px}
+.bcr{display:grid;grid-template-columns:5.2em minmax(0,1fr) 3.2em;gap:8px;align-items:center;font-size:14px}
+.bcr .tr{position:relative;height:18px;border-radius:9px;overflow:hidden;background:color-mix(in srgb,var(--c) 18%,transparent)}
+.bcr .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:9px;background:var(--c)}
+.bcr b{text-align:right;font-variant-numeric:tabular-nums}
+.bcr small{grid-column:2/4;margin-top:-6px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.pl{display:grid;gap:8px;margin:8px 0}
+.pl .dh{font-size:13px;font-weight:700;color:var(--muted);margin-top:6px}
+.pl .it{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--c) 8%,transparent);border-left:4px solid var(--c)}
+.pl .it em{font-style:normal;font-size:11px;font-weight:700;color:#fff;background:var(--c);border-radius:8px;padding:2px 7px}
+.pl .it b{font-variant-numeric:tabular-nums}
+.pl .tt{display:flex;justify-content:space-between;font-weight:700;padding:10px 12px;border-top:2px solid var(--ink)}
+.bcr.over b{color:#c0392b}
+.bcr.tot{font-weight:700}
+.btab{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;margin:6px 0 4px}
+.btab th,.btab td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right}
+.btab th:first-child,.btab td:first-child{text-align:left}
+.btab tr.t td{font-weight:700}
+.btab .ov{color:#c0392b;font-weight:700}
 .note{font-size:14px;color:var(--soft)}
 .bk{list-style:none;margin:0;padding:0}
 .bk li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
@@ -298,7 +317,7 @@ h5{font-size:17px;margin:20px 0 4px}
  <div id="p-bbm" hidden></div>
  <div id="p-sos" hidden></div>
  <div id="p-bawa" hidden></div>
-<p class="note" id="ver" style="margin-top:16px">Versi 59 · 26 Des 2026</p>
+<p class="note" id="ver" style="margin-top:16px">Versi 60 · 26 Des 2026</p>
 </aside>
 <section class="tkv" id="tkv" role="dialog" aria-modal="true" aria-labelledby="tkvT" hidden></section>
 
@@ -890,8 +909,12 @@ function fillDrawer(){
  fillTugas();fillTiket();fillTiketku();
  $("p-foto").innerHTML=`<p class="note">Urut sesuai hari. Sebagian foto diambil di musim lain, jadi warnanya bisa beda dengan Desember.</p>`+ds.map(d=>`<h5>${esc(dlong(d.d))}</h5><div class="phg">${phList(d).map(([k,x])=>phFig(k,x)).join("")}</div>`).join("");
  const cat=[["Hotel",ds.reduce((s,x)=>s+x.c[0],0)],["Makan",ds.reduce((s,x)=>s+food(x),0)],["BBM",ds.reduce((s,x)=>s+fuel(x.m),0)],["Tiket",ds.reduce((s,x)=>s+x.c[3],0)],["Parkir",ds.reduce((s,x)=>s+x.c[2],0)],["Cadangan",RES]];
- const mx=Math.max(...cat.map(c=>c[1])),t=total(Rt);
- $("p-uang").innerHTML=`<div class="big">${gbp(t)}</div><p class="note">${esc(Rt.name)} · sisa ${gbp(1500-t)} dari batas £1.500</p><div class="rows">${cat.map(([n,v])=>`<div class="row"><span>${n}</span><div><i style="width:${v/mx*100}%"></i></div><b>${gbp(v)}</b></div>`).join("")}</div><h5>Sudah dibayar</h5><div class="costs">${paidList().map(([t,n,k,v])=>`<div><span>${esc(n)} <small class="note">· ${t}, masuk ${k}</small></span><span style="flex:none;padding-left:12px">${gbp2(v)}</span></div>`).join("")}<div><span>Total dibayar</span><span>${gbp2(paidSum())}</span></div></div><p class="note">Sudah termasuk di anggaran di atas. Perkiraan yang masih akan keluar: ${gbp(t-paidSum())}.</p><p class="note">${st.route==="pp"?"Hotel: Premier Inn £110 sudah dibayar. Holiday Inn Express £154,23 sudah dipesan, belum dibayar. Sarapan gratis di Holiday Inn sudah dihitung.":`Hotel memakai harga kamar keluarga Premier Inn${st.route==="gb"?" dan kamar triple Tailrace Inn":""} per ${Rt.cek||"20 Des 2026"}.`} BBM: diesel ${MPG} mpg, £${PPL.toFixed(2).replace(".",",")} per liter. Makan mengikuti pilihanmu di tiap hari.${st.route!=="gb"?" Tiket castle £0 karena memakai member Historic Scotland. Anak ikut gratis karena keanggotaannya plus children.":""}</p>`;
+ const t=total(Rt),pd={};paidList().forEach(x=>pd[x[2]]=(pd[x[2]]||0)+x[3]);
+ const CC={Total:"#1f2937",Hotel:"#2563eb",Makan:"#e8590c",BBM:"#16a34a",Tiket:"#9333ea",Parkir:"#0891b2",Cadangan:"#64748b"};
+ const pcf=(plan,paid)=>plan>0?Math.round(paid/plan*100):paid>0?100:0;
+ const crow=(n,plan,paid)=>{const pc=pcf(plan,paid);return `<div class="bcr${pc>100?" over":""}${n==="Total"?" tot":""}" style="--c:${CC[n]}"><span>${n}</span><div class="tr" role="img" aria-label="${n}: ${gbp(paid)} dari ${gbp(plan)}, ${pc}%"><i style="width:${Math.min(pc,100)}%"></i></div><b>${pc}%</b><small>${gbp(paid)} dari ${gbp(plan)}${pc>100?" · lewat rencana":""}</small></div>`};
+ const all=[["Total",t,paidSum()],...cat.map(([n,v])=>[n,v,pd[n]||0])];
+ $("p-uang").innerHTML=`<div class="big">${gbp(t)}</div><p class="note">${esc(Rt.name)} · sisa ${gbp(1500-t)} dari batas £1.500</p><h5>Rencana lawan realisasi</h5><p class="note">Batang pudar = rencana, batang penuh warna = yang sudah dibayar.</p><div class="bch">${all.map(([n,v,x])=>crow(n,v,x)).join("")}</div><table class="btab"><thead><tr><th>Kategori</th><th>Dibayar</th><th>Rencana</th><th>%</th></tr></thead><tbody>${all.slice(1).map(([n,v,x])=>{const pc=pcf(v,x);return `<tr><td>${n}</td><td>${gbp2(x)}</td><td>${gbp(v)}</td><td${pc>100?' class="ov"':""}>${pc}%</td></tr>`}).join("")}<tr class="t"><td>Total</td><td>${gbp2(paidSum())}</td><td>${gbp(t)}</td><td>${pcf(t,paidSum())}%</td></tr></tbody></table><h5>Rincian yang sudah dibayar</h5><div class="pl">${[...new Set(paidList().map(x=>x[0]))].sort().map(dt=>`<div class="dh">${dt}</div>`+paidList().filter(x=>x[0]===dt).map(([,n,k,v])=>`<div class="it" style="--c:${CC[k]||"#64748b"}"><em>${k}</em><span>${esc(n)}</span><b>${gbp2(v)}</b></div>`).join("")).join("")}<div class="tt"><span>Total dibayar</span><span>${gbp2(paidSum())}</span></div></div><p class="note">Sudah termasuk di anggaran di atas. Perkiraan yang masih akan keluar: ${gbp(t-paidSum())}.</p><p class="note">${st.route==="pp"?"Hotel: Premier Inn £110 sudah dibayar. Holiday Inn Express £154,23 sudah dipesan, belum dibayar. Sarapan gratis di Holiday Inn sudah dihitung.":`Hotel memakai harga kamar keluarga Premier Inn${st.route==="gb"?" dan kamar triple Tailrace Inn":""} per ${Rt.cek||"20 Des 2026"}.`} BBM: diesel ${MPG} mpg, £${PPL.toFixed(2).replace(".",",")} per liter. Makan mengikuti pilihanmu di tiap hari.${st.route!=="gb"?" Tiket castle £0 karena memakai member Historic Scotland. Anak ikut gratis karena keanggotaannya plus children.":""}</p>`;
  const L=litres(miles(Rt));
  $("p-bbm").innerHTML=`<div class="big">${gbp(fuel(miles(Rt)))}</div><p class="note">±${Math.round(L)} liter diesel untuk ${miles(Rt).toLocaleString("id-ID")} mil (${MPG} mpg, £${PPL.toFixed(2).replace(".",",")}/liter)</p><ul class="rule">${Rt.fr.map(x=>`<li>${esc(x)}</li>`).join("")}<li>Jangan biarkan tangki di bawah setengah. Salju bisa menutup jalan berjam-jam dan mesin perlu tetap hidup untuk pemanas.</li><li>Pastikan nozzle hitam atau tulisan Diesel. Hijau itu bensin.</li></ul>${ds.map((d,i)=>d.f&&d.f[0].length?`<h5>${esc(dlong(d.d))}</h5><ul class="fuel">${d.f[0].map(k=>{const[n,x,q]=ST[k];return `<li><span>${esc(n)}<small>${esc(x)}</small></span><a class="btn o s" href="${esc(gq(q))}">Arah</a></li>`}).join("")}</ul>`:"").join("")}<div class="links"><a class="btn o" href="${esc("https://www.google.com/maps/search/"+encodeURIComponent("petrol station diesel"))}">Cari SPBU di sekitarku</a></div>`;
  $("p-sos").innerHTML=`<a class="tel" href="tel:999"><strong>999</strong><span><b>Darurat</b><small>Ambulans, polisi, pemadam, tim SAR gunung</small></span></a><a class="tel" href="tel:08000608622"><strong style="font-size:20px">0800 060 8622</strong><span><b>Kecelakaan mobil (Marshmallow)</b><small>Lapor klaim asuransi. Kalau ada yang luka atau posisi berbahaya, telepon 999 dulu</small></span></a><a class="tel" href="tel:111"><strong>111</strong><span><b>NHS 24</b><small>Sakit tapi bukan darurat, 24 jam</small></span></a><a class="tel" href="tel:101"><strong>101</strong><span><b>Polisi non-darurat</b><small>Lapor kehilangan atau kecelakaan kecil</small></span></a><h5>Kalau mogok</h5><p class="note">Polis kita tidak mencakup mogok. Panggil AA atau RAC saat itu juga, bayar sendiri dan biasanya lebih mahal. Ban kurang angin atau aki soak: pakai pompa ban dan jump starter yang ada di mobil.</p><h5>Nomor tambahan (opsional)</h5><p class="note">Tersimpan di HP ini saja.</p><div class="field"><input id="bdNum" type="tel" inputmode="tel" placeholder="Contoh: nomor AA atau RAC" value="${esc(st.bd||"")}" aria-label="Nomor breakdown"><a class="btn r" id="bdCall" href="${st.bd?"tel:"+esc(st.bd.replace(/[^0-9+]/g,"")):"#"}">Telepon</a></div><h5>Rumah sakit di sepanjang rute</h5><ul class="fuel">${HOSP.filter(h=>h[3]==="all"||(h[3]==="ut"&&st.route!=="gb")).map(([n,x,q])=>`<li><span>${esc(n)}<small>${esc(x)}</small></span><a class="btn o s" href="${esc(gq(q))}">Arah</a></li>`).join("")}</ul><p class="note" style="margin-top:12px">Mogok di jalan: nyalakan hazard, semua keluar lewat sisi kiri, berdiri di balik pagar pembatas, lalu telepon. Di daerah tanpa sinyal, 999 tetap bisa lewat jaringan lain.</p>`;
