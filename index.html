@@ -298,7 +298,7 @@ h5{font-size:17px;margin:20px 0 4px}
  <div id="p-bbm" hidden></div>
  <div id="p-sos" hidden></div>
  <div id="p-bawa" hidden></div>
-<p class="note" id="ver" style="margin-top:16px">Versi 51 · 26 Des 2026</p>
+<p class="note" id="ver" style="margin-top:16px">Versi 52 · 26 Des 2026</p>
 </aside>
 <section class="tkv" id="tkv" role="dialog" aria-modal="true" aria-labelledby="tkvT" hidden></section>
 
@@ -587,7 +587,7 @@ const food=x=>{const p=mealPick(x);return ["b","l","d"].reduce((t,k)=>t+mealOpt(
 const dayCost=x=>x.c[0]+food(x)+x.c[2]+x.c[3]+fuel(x.m);
 const RES=100;
 /* Pengeluaran nyata. Sudah termasuk di rencana BBM dan Makan, jadi tidak menambah total. */
-const PAID=[["24 Des","Solar ±43 liter","BBM",75.11],["24 Des","Jajan, bekal dan wadah makanan","Makan",47.86],["25 Des","Paddock rusa kutub, 30 Des","Tiket",18.9],["26 Des","Solar 20,50 liter di Shell, 179,9p per liter","BBM",36.89]];
+const PAID=[["24 Des","Solar ±43 liter","BBM",75.11],["24 Des","Jajan, bekal dan wadah makanan","Makan",47.86],["25 Des","Paddock rusa kutub, 30 Des","Tiket",18.9],["26 Des","Parkir Glencoe Lochan","Parkir",1],["26 Des","Fanta dan cake di kafe Glencoe Mountain Resort","Makan",5.5],["26 Des","Solar 20,50 liter di Shell, 179,9p per liter","BBM",36.89]];
 const paidList=()=>st.route==="pp"?[...PAID,["25 Des","Premier Inn Inverness, 27–29 Des","Hotel",110]]:PAID;
 const paidSum=()=>paidList().reduce((s,x)=>s+x[3],0);
 const gbp2=n=>"£"+n.toFixed(2).replace(".",",");
