@@ -323,7 +323,7 @@ h5{font-size:17px;margin:20px 0 4px}
  <div id="p-bbm" hidden></div>
  <div id="p-sos" hidden></div>
  <div id="p-bawa" hidden></div>
-<p class="note" id="ver" style="margin-top:16px">Versi 65 · 27 Des 2026</p>
+<p class="note" id="ver" style="margin-top:16px">Versi 66 · 27 Des 2026</p>
 </aside>
 <section class="tkv" id="tkv" role="dialog" aria-modal="true" aria-labelledby="tkvT" hidden></section>
 
@@ -336,7 +336,7 @@ const PL={
  dun:[58.67,-3.38,"Dunnet Head"],jog:[58.64,-3.07,"John o’ Groats"],rein:[57.17,-3.69,"Rusa kutub"],nep:[56.85,-5.13,"Neptune’s Staircase"],avi:[57.19,-3.83,"Aviemore"],pit:[56.70,-3.73,"Pitlochry"],
  gmr:[56.63,-4.83,"Glencoe resort"],gvc:[56.67,-5.08,"Glencoe Visitor Centre"],loc:[56.69,-5.09,"Glencoe Lochan"],kin:[56.715,-4.964,"Kinlochleven"],fge:[57.584,-4.07,"Fort George"],com:[56.898,-4.944,"Commando Memorial"],cul:[57.478,-4.093,"Culloden"],clv:[57.4736,-4.0745,"Clava Cairns"],gvp:[56.6614,-4.9174,"Glencoe Viewpoint"],hfd:[55.9440,-4.5660,"Halfords Dumbarton"],lae:[57.1508,-3.8253,"Loch an Eilein"],her:[56.5590,-3.6170,"The Hermitage"],dnc:[58.644,-3.026,"Duncansby Head"],qv:[56.717,-3.859,"Queen’s View"]
 };
-const MQ={gla:"Glasgow",lae:"Loch an Eilein car park Rothiemurchus PH22 1QT",her:"The Hermitage car park Dunkeld",hfd:"Halfords St James Retail Park Dumbarton G82 1RB",gvp:"Glencoe Viewpoint, A82, Ballachulish PH50 4SF",clv:"Clava Cairns car park IV2 5EU",tyn:"The Green Welly Stop, Tyndrum FK20 8RY",glc:"Three Sisters viewpoint Glencoe",nep:"Banavie Locks car park, Neptune's Staircase PH33 7LY",fw:"Fort William",gfn:"Glenfinnan Visitor Centre car park PH37 4LT",fa:"The Riggs car park, Fort Augustus PH32 4DD",urq:"Urquhart Castle car park IV63 6XJ",inv:"Inverness",dor:"Dornoch",thu:"Thurso beach car park",dun:"Dunnet Head car park KW14 8XS",jog:"John o' Groats car park KW1 4YR",rein:"Cairngorm Reindeer Centre car park Glenmore PH22 1QU",avi:"Grampian Road car park Aviemore",pit:"Pitlochry Dam Visitor Centre car park PH16 5ND",per:"Perth",edi:"Edinburgh",ncl:"Newcastle upon Tyne",liv:"Royal Albert Dock Liverpool",teb:"Tebay Services",hex:"Hexham",anf:"Anfield",gmr:"Glencoe Mountain Resort PH49 4HZ",gvc:"Glencoe Visitor Centre PH49 4HX",loc:"Glencoe Lochan car park PH49 4HT",kin:"Tailrace Inn Kinlochleven PH50 4QH",fge:"Fort George car park Ardersier IV2 7TD",com:"Commando Memorial car park Spean Bridge",cul:"Culloden Battlefield car park IV2 5EU",dnc:"Duncansby Head Lighthouse car park",qv:"Queen's View car park Pitlochry PH16 5NR"};
+const MQ={gla:"Glasgow",lae:"Loch an Eilein car park Rothiemurchus PH22 1QT",her:"The Hermitage car park Dunkeld",hfd:"Halfords St James Retail Park Dumbarton G82 1RB",gvp:"Glencoe Viewpoint, A82, Ballachulish PH50 4SF",clv:"Clava Cairns car park IV2 5EU",tyn:"The Green Welly Stop, Tyndrum FK20 8RY",glc:"Three Sisters viewpoint Glencoe",nep:"Neptune's Staircase",fw:"Fort William",gfn:"Glenfinnan Visitor Centre",fa:"The Riggs car park, Fort Augustus PH32 4DD",urq:"Urquhart Castle car park IV63 6XJ",inv:"Inverness",dor:"Dornoch",thu:"Thurso beach car park",dun:"Dunnet Head car park KW14 8XS",jog:"John o' Groats car park KW1 4YR",rein:"Cairngorm Reindeer Centre car park Glenmore PH22 1QU",avi:"Grampian Road car park Aviemore",pit:"Pitlochry Dam Visitor Centre car park PH16 5ND",per:"Perth",edi:"Edinburgh",ncl:"Newcastle upon Tyne",liv:"Royal Albert Dock Liverpool",teb:"Tebay Services",hex:"Hexham",anf:"Anfield",gmr:"Glencoe Mountain Resort PH49 4HZ",gvc:"Glencoe Visitor Centre PH49 4HX",loc:"Glencoe Lochan car park PH49 4HT",kin:"Tailrace Inn Kinlochleven PH50 4QH",fge:"Fort George car park Ardersier IV2 7TD",com:"Commando Memorial",cul:"Culloden Battlefield car park IV2 5EU",dnc:"Duncansby Head Lighthouse car park",qv:"Queen's View car park Pitlochry PH16 5NR"};
 
 /* ---------- routes ---------- */
 const ROUTES={
@@ -618,7 +618,7 @@ const food=x=>{const p=mealPick(x);return ["b","l","d"].reduce((t,k)=>t+mealOpt(
 const dayCost=x=>x.c[0]+food(x)+x.c[2]+x.c[3]+fuel(x.m);
 const RES=100;
 /* Pengeluaran nyata. Sudah termasuk di rencana BBM dan Makan, jadi tidak menambah total. */
-const PAID=[["24 Des","Solar ±43 liter","BBM",75.11],["24 Des","Jajan, bekal dan wadah makanan","Makan",47.86],["25 Des","Paddock rusa kutub, 30 Des","Tiket",18.9],["26 Des","Parkir Glencoe Lochan","Parkir",1],["26 Des","Fanta dan cake di kafe Glencoe Mountain Resort","Makan",5.5],["26 Des","Solar 20,50 liter di Shell, 179,9p per liter","BBM",36.89]];
+const PAID=[["24 Des","Solar ±43 liter","BBM",75.11],["24 Des","Jajan, bekal dan wadah makanan","Makan",47.86],["25 Des","Paddock rusa kutub, 30 Des","Tiket",18.9],["26 Des","Parkir Glencoe Lochan","Parkir",1],["26 Des","Fanta dan cake di kafe Glencoe Mountain Resort","Makan",5.5],["26 Des","Solar 20,50 liter di Shell, 179,9p per liter","BBM",36.89],["27 Des","Bohlam Lucas H7 isi dua, Halfords Dumbarton (belum terpasang)","Cadangan",18.99]];
 const paidList=()=>st.route==="pp"?[...PAID,["25 Des","Premier Inn Inverness, 27–29 Des","Hotel",110]]:PAID;
 const paidSum=()=>paidList().reduce((s,x)=>s+x[3],0);
 const gbp2=n=>"£"+n.toFixed(2).replace(".",",");
