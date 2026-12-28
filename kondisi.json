@@ -342,17 +342,16 @@
    },
    "2026-12-29": {
     "c": {
-     "at": "2026-12-28T05:41",
+     "at": "2026-12-28T19:30",
      "t": [
-      "John o’ Groats: hujan lebat sampai sekitar 06.00, lalu hujan ringan hilang timbul sampai 17.00. 3–4°C tapi terasa sekitar -1°C.",
-      "Embusan sekitar 27 mph pagi dan 24 mph siang, lebih tenang daripada 28 Des. Di Duncansby Head dan Dunnet Head cukup lihat dari dekat parkiran.",
-      "Inverness: hujan hilang timbul, lebat sekitar 13.00. 4–5°C tapi terasa 0–2°C, embusan sampai 23 mph."
+      "John o’ Groats (Met Office): hujan hilang timbul seharian, 2–4°C tapi terasa -2 sampai 0°C. Embusan 26–31 mph pagi, turun ke 20–25 mph siang. Mulai kering sore.",
+      "Salju dan hujan es mungkin di daerah tinggi. Pakai jaket tahan air dan sarung tangan."
      ]
     },
     "p": {
-     "at": "2026-12-28T05:41",
+     "at": "2026-12-28T19:30",
      "t": [
-      "Belum ada peringatan untuk tanggal ini."
+      "Tidak ada peringatan Met Office untuk Highlands per 28 Des sore. Cek lagi jam 07.00."
      ]
     },
     "j": {
@@ -367,10 +366,40 @@
    },
    "2026-12-31": {
     "t": {
-     "at": "2026-12-25T10:19",
+     "at": "2026-12-28T19:30",
      "t": [
+      "Fort George (opsional) buka 10.00–14.00, masuk terakhir 13.00. Museum Highlander tutup.",
       "Queen’s View: titik pandang tetap buka, kafe dan visitor centre tutup sampai pertengahan Maret. Parkir £3.",
-      "Pitlochry Dam biasanya buka Rabu–Minggu 10.00–16.30. Jam khusus 31 Des belum ada, telepon 01796 484111 (dicek 23 Des)."
+      "Pitlochry Dam: jam buka 31 Des tidak tercantum di situsnya. Telepon 01796 484111 sebelum ke sana.",
+      "The Hermitage buka setiap hari. Jalur tidak ditaburi garam dan batu di tepi sungai licin."
+     ]
+    },
+    "c": {
+     "at": "2026-12-28T19:30",
+     "t": [
+      "Pagi berawan, lalu hujan ringan makin sering sampai sore. 1–5°C, terasa 0 sampai -3°C."
+     ]
+    }
+   },
+   "2026-12-30": {
+    "c": {
+     "at": "2026-12-28T19:30",
+     "t": [
+      "Cerah berawan, 0–3°C, terasa -2 sampai -4°C. Mungkin hujan es dini hari. Jalan bisa beku pagi hari."
+     ]
+    },
+    "p": {
+     "at": "2026-12-28T19:30",
+     "t": [
+      "Belum ada peringatan Met Office per 28 Des sore. Prakiraan menyebut cuaca makin dingin, salju di daerah tinggi dan jalan beku malam hari."
+     ]
+    },
+    "t": {
+     "at": "2026-12-28T19:30",
+     "t": [
+      "Paddock rusa kutub buka 10.00–16.00 di bulan Desember. Slot 10.30 sudah dipesan.",
+      "Tidak ada toilet di Reindeer Centre. Toilet umum ±200 m di dekat halte bus. Kalau tutup, ada di Cairngorm Mountain, 3 mil lebih jauh.",
+      "Loch an Eilein: parkiran berpenjaga buka setiap hari. Tarifnya tidak tercantum."
      ]
     }
    }
