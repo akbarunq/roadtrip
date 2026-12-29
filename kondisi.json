@@ -82,19 +82,19 @@
    },
    "2026-12-29": {
     "c": {
-     "at": "2026-12-28T05:41",
+     "at": "2026-12-29T05:41",
      "t": [
-      "Inverness: hujan hilang timbul, lebat sekitar 13.00. 4–5°C tapi terasa 0–2°C, embusan sampai 23 mph."
+      "Inverness: hujan hilang timbul, agak reda sore, lebat lagi mulai sekitar 19.00. 3–5°C tapi terasa 0–1°C, embusan sampai 21 mph."
      ]
     },
     "p": {
-     "at": "2026-12-28T05:41",
+     "at": "2026-12-29T05:41",
      "t": [
-      "Belum ada peringatan untuk tanggal ini."
+      "Belum ada peringatan Met Office untuk tanggal ini."
      ]
     },
     "j": {
-     "at": "2026-12-28T05:41",
+     "at": "2026-12-29T05:41",
      "t": [
       "A82 ke Urquhart: lampu lalu lintas sementara di Dochgarroch dan Drumnadrochit. Siapkan tambahan ±15 menit."
      ]
@@ -109,43 +109,45 @@
    },
    "2026-12-30": {
     "c": {
-     "at": "2026-12-28T05:41",
+     "at": "2026-12-29T05:41",
      "t": [
-      "Aviemore: salju ringan hampir sepanjang siang (peluang sekitar 80%), 1–2°C dan turun sampai -2°C malamnya, embusan sampai 16 mph. Jalan bisa licin."
+      "Aviemore: salju hampir seharian, lebat sekitar 09.00–13.00 (peluang 90%), jadi pas jam rusa kutub. 1–2°C, terasa sampai -2°C, embusan sampai 17 mph.",
+      "Inverness: hujan es basah hilang timbul, 2–3°C.",
+      "Jalan bisa bersalju atau licin. Cek lagi sebelum berangkat."
      ]
     },
     "p": {
-     "at": "2026-12-28T05:41",
+     "at": "2026-12-29T05:41",
      "t": [
-      "Belum ada peringatan untuk tanggal ini."
+      "Belum ada peringatan Met Office untuk tanggal ini."
      ]
     },
     "j": {
-     "at": "2026-12-28T05:41",
+     "at": "2026-12-29T05:41",
      "t": [
-      "Gerbang salju A9 terbuka semua per pagi 28 Des. Cek lagi pagi itu, karena ada perkiraan salju ringan.",
-      "A9 selatan Inverness: satu lajur ditutup di Daviot arah utara, dan lajur sempit antara Tomatin dan Moy."
+      "Gerbang salju A9 terbuka semua per pagi 29 Des. Cek lagi besok pagi, karena ada perkiraan salju lebat di sekitar Aviemore.",
+      "A9 selatan Inverness: lajur sempit antara Tomatin dan Moy, dan satu lajur ditutup di Daviot arah utara."
      ]
     }
    },
    "2026-12-31": {
     "c": {
-     "at": "2026-12-28T05:41",
+     "at": "2026-12-29T05:41",
      "t": [
-      "Inverness: hujan ringan hilang timbul, dini hari bisa hujan es basah. 1–4°C tapi terasa -2 sampai 1°C, embusan sampai 17 mph. Jalan bisa licin waktu berangkat.",
-      "Aviemore: salju ringan sampai sekitar 09.00, lalu hujan es basah hilang timbul, 0–3°C, embusan sampai 16 mph."
+      "Inverness: hujan ringan hilang timbul, dini hari bisa hujan es basah. 0–4°C tapi terasa -3 sampai 1°C, embusan sampai 17 mph.",
+      "Aviemore: salju ringan dini hari, lalu hujan es basah hilang timbul sampai sore, -1 sampai 3°C, embusan sampai 16 mph. Jalan bisa beku pagi hari."
      ]
     },
     "p": {
-     "at": "2026-12-28T05:41",
+     "at": "2026-12-29T05:41",
      "t": [
-      "Belum ada peringatan untuk tanggal ini."
+      "Belum ada peringatan Met Office untuk tanggal ini."
      ]
     },
     "j": {
-     "at": "2026-12-28T05:41",
+     "at": "2026-12-29T05:41",
      "t": [
-      "Gerbang salju A9 terbuka semua per pagi 28 Des. Cek lagi sebelum berangkat.",
+      "Gerbang salju A9 terbuka semua per pagi 29 Des. Cek lagi sebelum berangkat.",
       "A9 di sekitar Blair Atholl, Killiecrankie, Pitlochry sampai Dunkeld: ada lampu lalu lintas sementara dan pekerjaan pelebaran. Siapkan tambahan ±15 menit."
      ]
     }
@@ -221,57 +223,59 @@
    },
    "2026-12-29": {
     "c": {
-     "at": "2026-12-28T05:41",
+     "at": "2026-12-29T05:41",
      "t": [
-      "Inverness: hujan hilang timbul, lebat sekitar 13.00. 4–5°C tapi terasa 0–2°C, embusan sampai 23 mph."
+      "Inverness: hujan hilang timbul, agak reda sore, lebat lagi mulai sekitar 19.00. 3–5°C tapi terasa 0–1°C, embusan sampai 21 mph."
      ]
     },
     "p": {
-     "at": "2026-12-28T05:41",
+     "at": "2026-12-29T05:41",
      "t": [
-      "Belum ada peringatan untuk tanggal ini."
+      "Belum ada peringatan Met Office untuk tanggal ini."
      ]
     }
    },
    "2026-12-30": {
     "c": {
-     "at": "2026-12-28T05:41",
+     "at": "2026-12-29T05:41",
      "t": [
-      "Aviemore: salju ringan hampir sepanjang siang (peluang sekitar 80%), 1–2°C dan turun sampai -2°C malamnya, embusan sampai 16 mph. Jalan bisa licin."
+      "Aviemore: salju hampir seharian, lebat sekitar 09.00–13.00 (peluang 90%), jadi pas jam rusa kutub. 1–2°C, terasa sampai -2°C, embusan sampai 17 mph.",
+      "Inverness: hujan es basah hilang timbul, 2–3°C.",
+      "Jalan bisa bersalju atau licin. Cek lagi sebelum berangkat."
      ]
     },
     "p": {
-     "at": "2026-12-28T05:41",
+     "at": "2026-12-29T05:41",
      "t": [
-      "Belum ada peringatan untuk tanggal ini."
+      "Belum ada peringatan Met Office untuk tanggal ini."
      ]
     },
     "j": {
-     "at": "2026-12-28T05:41",
+     "at": "2026-12-29T05:41",
      "t": [
-      "Gerbang salju A9 terbuka semua per pagi 28 Des. Cek lagi pagi itu, karena ada perkiraan salju ringan.",
-      "A9 selatan Inverness: satu lajur ditutup di Daviot arah utara, dan lajur sempit antara Tomatin dan Moy."
+      "Gerbang salju A9 terbuka semua per pagi 29 Des. Cek lagi besok pagi, karena ada perkiraan salju lebat di sekitar Aviemore.",
+      "A9 selatan Inverness: lajur sempit antara Tomatin dan Moy, dan satu lajur ditutup di Daviot arah utara."
      ]
     }
    },
    "2026-12-31": {
     "c": {
-     "at": "2026-12-28T05:41",
+     "at": "2026-12-29T05:41",
      "t": [
-      "Inverness: hujan ringan hilang timbul, dini hari bisa hujan es basah. 1–4°C tapi terasa -2 sampai 1°C, embusan sampai 17 mph. Jalan bisa licin waktu berangkat.",
-      "Aviemore: salju ringan sampai sekitar 09.00, lalu hujan es basah hilang timbul, 0–3°C, embusan sampai 16 mph."
+      "Inverness: hujan ringan hilang timbul, dini hari bisa hujan es basah. 0–4°C tapi terasa -3 sampai 1°C, embusan sampai 17 mph.",
+      "Aviemore: salju ringan dini hari, lalu hujan es basah hilang timbul sampai sore, -1 sampai 3°C, embusan sampai 16 mph. Jalan bisa beku pagi hari."
      ]
     },
     "p": {
-     "at": "2026-12-28T05:41",
+     "at": "2026-12-29T05:41",
      "t": [
-      "Belum ada peringatan untuk tanggal ini."
+      "Belum ada peringatan Met Office untuk tanggal ini."
      ]
     },
     "j": {
-     "at": "2026-12-28T05:41",
+     "at": "2026-12-29T05:41",
      "t": [
-      "Gerbang salju A9 terbuka semua per pagi 28 Des. Cek lagi sebelum berangkat.",
+      "Gerbang salju A9 terbuka semua per pagi 29 Des. Cek lagi sebelum berangkat.",
       "A9 di sekitar Blair Atholl, Killiecrankie, Pitlochry sampai Dunkeld: ada lampu lalu lintas sementara dan pekerjaan pelebaran. Siapkan tambahan ±15 menit."
      ]
     }
@@ -342,25 +346,27 @@
    },
    "2026-12-29": {
     "c": {
-     "at": "2026-12-28T19:30",
+     "at": "2026-12-29T05:41",
      "t": [
-      "John o’ Groats (Met Office): hujan hilang timbul seharian, 2–4°C tapi terasa -2 sampai 0°C. Embusan 26–31 mph pagi, turun ke 20–25 mph siang. Mulai kering sore.",
-      "Salju dan hujan es mungkin di daerah tinggi. Pakai jaket tahan air dan sarung tangan."
+      "John o’ Groats: hujan lebat sampai sekitar 07.00, lalu hujan ringan hilang timbul, mulai cerah sekitar 15.00. 2–4°C tapi terasa -1 sampai -2°C.",
+      "Embusan 28–29 mph pagi, turun ke 23–25 mph siang.",
+      "Inverness: hujan hilang timbul, agak reda sore, lebat lagi mulai sekitar 19.00. 3–5°C tapi terasa 0–1°C, embusan sampai 21 mph."
      ]
     },
     "p": {
-     "at": "2026-12-28T19:30",
+     "at": "2026-12-29T05:41",
      "t": [
-      "Tidak ada peringatan Met Office untuk Highlands per 28 Des sore. Cek lagi jam 07.00."
+      "Tidak ada peringatan Met Office untuk hari ini per 05.41."
      ]
     },
     "j": {
-     "at": "2026-12-28T05:41",
+     "at": "2026-12-29T05:41",
      "t": [
-      "Per pagi 28 Des angin kencang di A9: hati-hati di Jembatan Kessock, dan Jembatan Dornoch ditutup untuk kendaraan tinggi. Cek lagi sebelum berangkat.",
-      "Gerbang salju A9 terbuka semua per pagi 28 Des. Tidak ada penutupan A99 yang terdaftar.",
+      "Per pagi 29 Des angin kencang di A9: hati-hati di Jembatan Kessock, dan Jembatan Dornoch ditutup untuk kendaraan tinggi. Mobil biasa tetap bisa lewat.",
+      "Gerbang salju A9 terbuka semua. Tidak ada penutupan A99 yang terdaftar.",
       "Lampu lalu lintas sementara di A9 Golspie, Brora, dekat Achavanich dan Scrabster.",
-      "Khusus 29 Des ada petugas stop/go di A9 Thurso (Mount Pleasant, 09.30–16.30) dan selatan Scrabster (08.00–16.30). Siapkan tambahan ±15 menit."
+      "Hari ini ada petugas stop/go di A9 Thurso (Mount Pleasant, 09.30–16.30) dan selatan Scrabster (08.00–16.30). Siapkan tambahan ±15 menit.",
+      "SEPA (terbit 28 Des): dampak banjir di Highlands kecil kemungkinannya hari ini."
      ]
     }
    },
@@ -375,23 +381,39 @@
      ]
     },
     "c": {
-     "at": "2026-12-28T19:30",
+     "at": "2026-12-29T05:41",
      "t": [
-      "Pagi berawan, lalu hujan ringan makin sering sampai sore. 1–5°C, terasa 0 sampai -3°C."
+      "Inverness: hujan ringan hilang timbul, dini hari bisa hujan es basah. 0–4°C tapi terasa -3 sampai 1°C, embusan sampai 17 mph.",
+      "Aviemore: salju ringan dini hari, lalu hujan es basah hilang timbul sampai sore, -1 sampai 3°C, embusan sampai 16 mph. Jalan bisa beku pagi hari."
+     ]
+    },
+    "p": {
+     "at": "2026-12-29T05:41",
+     "t": [
+      "Belum ada peringatan Met Office untuk tanggal ini."
+     ]
+    },
+    "j": {
+     "at": "2026-12-29T05:41",
+     "t": [
+      "Gerbang salju A9 terbuka semua per pagi 29 Des. Cek lagi sebelum berangkat.",
+      "A9 di sekitar Blair Atholl, Killiecrankie, Pitlochry sampai Dunkeld: ada lampu lalu lintas sementara dan pekerjaan pelebaran. Siapkan tambahan ±15 menit."
      ]
     }
    },
    "2026-12-30": {
     "c": {
-     "at": "2026-12-28T19:30",
+     "at": "2026-12-29T05:41",
      "t": [
-      "Cerah berawan, 0–3°C, terasa -2 sampai -4°C. Mungkin hujan es dini hari. Jalan bisa beku pagi hari."
+      "Aviemore: salju hampir seharian, lebat sekitar 09.00–13.00 (peluang 90%), jadi pas jam rusa kutub. 1–2°C, terasa sampai -2°C, embusan sampai 17 mph.",
+      "Inverness: hujan es basah hilang timbul, 2–3°C.",
+      "Jalan bisa bersalju atau licin. Cek lagi sebelum berangkat."
      ]
     },
     "p": {
-     "at": "2026-12-28T19:30",
+     "at": "2026-12-29T05:41",
      "t": [
-      "Belum ada peringatan Met Office per 28 Des sore. Prakiraan menyebut cuaca makin dingin, salju di daerah tinggi dan jalan beku malam hari."
+      "Belum ada peringatan Met Office untuk tanggal ini."
      ]
     },
     "t": {
@@ -400,6 +422,13 @@
       "Paddock rusa kutub buka 10.00–16.00 di bulan Desember. Slot 10.30 sudah dipesan.",
       "Tidak ada toilet di Reindeer Centre. Toilet umum ±200 m di dekat halte bus. Kalau tutup, ada di Cairngorm Mountain, 3 mil lebih jauh.",
       "Loch an Eilein: parkiran berpenjaga buka setiap hari. Tarifnya tidak tercantum."
+     ]
+    },
+    "j": {
+     "at": "2026-12-29T05:41",
+     "t": [
+      "Gerbang salju A9 terbuka semua per pagi 29 Des. Cek lagi besok pagi, karena ada perkiraan salju lebat di sekitar Aviemore.",
+      "A9 selatan Inverness: lajur sempit antara Tomatin dan Moy, dan satu lajur ditutup di Daviot arah utara."
      ]
     }
    }
